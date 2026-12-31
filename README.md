@@ -10,7 +10,7 @@ A Debian APT source generator. Pick a release, an architecture and repositories,
 ## Using the site
 
 1. **System**: pick the Debian release, architecture, components and suites.
-2. **Software**: browse a category or All software, or search, and switch on what you want.
+2. **Software**: browse a category or All software, or search, narrow the list with filters (publisher, origin, support level, compatible, without notes), and switch on what you want.
 3. **Review**: check the selection, download the files and copy the install commands.
 
 Style and language are under Preferences in the main menu. Keyboard shortcuts:

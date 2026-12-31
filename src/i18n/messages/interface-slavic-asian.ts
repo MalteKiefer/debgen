@@ -27,7 +27,8 @@ export const interfaceRu = {
   vendor: {
     eyebrow: 'Шаг 2 из 3', heading: 'Официальное ПО', description: 'Выберите проверенные источники пакетов, совместимые с вашей системой Debian.',
     searchLabel: 'Поиск ПО', searchPlaceholder: 'Например, Docker или Firefox', categoryGroup: 'Категории ПО', allCategories: 'Все категории', categoryAria: 'Категория {category}', catalog: 'Каталог продуктов', empty: 'Нет продуктов, соответствующих поиску и фильтрам.',
-    filters: { originLabel: 'Происхождение источника', compatibilityLabel: 'Совместимость', allOrigins: 'Любое происхождение', allCompatibility: 'Любая совместимость', compatible: 'Совместимо', incompatible: 'Несовместимо' },
+    filters: { title: 'Фильтры', publisherLabel: 'Издатель', supportLabel: 'Поддержка', withoutNotes: 'Без примечаний', clear: 'Сбросить фильтры',
+      originLabel: 'Происхождение источника', compatibilityLabel: 'Совместимость', allOrigins: 'Любое происхождение', allCompatibility: 'Любая совместимость', compatible: 'Совместимо', incompatible: 'Несовместимо' },
     origins: { manufacturer: 'Производитель', upstream: 'Основной проект', communityEndorsed: 'Одобренное сообщество', maintainer: 'Сопровождающий DebGen', debianNative: 'Из Debian' },
     support: { explicit: 'Явная поддержка', genericDebian: 'Общая поддержка Debian', repositoryOnly: 'Только наличие репозитория' },
   },
@@ -103,7 +104,8 @@ export const interfacePl = {
   vendor: {
     eyebrow: 'Krok 2 z 3', heading: 'Oficjalne oprogramowanie', description: 'Wybierz zweryfikowane źródła pakietów zgodne z systemem Debian.',
     searchLabel: 'Szukaj oprogramowania', searchPlaceholder: 'Na przykład Docker lub Firefox', categoryGroup: 'Kategorie oprogramowania', allCategories: 'Wszystkie kategorie', categoryAria: 'Kategoria {category}', catalog: 'Katalog produktów', empty: 'Żaden produkt nie pasuje do wyszukiwania i filtrów.',
-    filters: { originLabel: 'Pochodzenie źródła', compatibilityLabel: 'Zgodność', allOrigins: 'Dowolne pochodzenie', allCompatibility: 'Dowolna zgodność', compatible: 'Zgodne', incompatible: 'Niezgodne' },
+    filters: { title: 'Filtry', publisherLabel: 'Wydawca', supportLabel: 'Wsparcie', withoutNotes: 'Bez uwag', clear: 'Wyczyść filtry',
+      originLabel: 'Pochodzenie źródła', compatibilityLabel: 'Zgodność', allOrigins: 'Dowolne pochodzenie', allCompatibility: 'Dowolna zgodność', compatible: 'Zgodne', incompatible: 'Niezgodne' },
     origins: { manufacturer: 'Producent', upstream: 'Projekt źródłowy', communityEndorsed: 'Zatwierdzona społeczność', maintainer: 'Opiekun DebGen', debianNative: 'Natywne dla Debiana' },
     support: { explicit: 'Wyraźne wsparcie', genericDebian: 'Ogólne wsparcie Debiana', repositoryOnly: 'Tylko dostępność repozytorium' },
   },
@@ -179,7 +181,8 @@ export const interfaceZhCN = {
   vendor: {
     eyebrow: '第 2 步，共 3 步', heading: '官方软件', description: '选择与 Debian 系统兼容且经过验证的软件包源。',
     searchLabel: '搜索软件', searchPlaceholder: '例如 Docker 或 Firefox', categoryGroup: '软件类别', allCategories: '所有类别', categoryAria: '类别 {category}', catalog: '产品目录', empty: '没有产品符合搜索和筛选条件。',
-    filters: { originLabel: '来源归属', compatibilityLabel: '兼容性', allOrigins: '所有来源', allCompatibility: '所有兼容性', compatible: '兼容', incompatible: '不兼容' },
+    filters: { title: '筛选', publisherLabel: '发布者', supportLabel: '支持级别', withoutNotes: '无注意事项', clear: '清除筛选',
+      originLabel: '来源归属', compatibilityLabel: '兼容性', allOrigins: '所有来源', allCompatibility: '所有兼容性', compatible: '兼容', incompatible: '不兼容' },
     origins: { manufacturer: '制造商', upstream: '上游项目', communityEndorsed: '官方认可的社区', maintainer: 'DebGen 维护者', debianNative: 'Debian 原生' },
     support: { explicit: '明确支持', genericDebian: '通用 Debian 支持', repositoryOnly: '仅仓库可用' },
   },
@@ -255,7 +258,8 @@ export const interfaceJa = {
   vendor: {
     eyebrow: '手順 2/3', heading: '公式ソフトウェア', description: 'Debian システムと互換性のある検証済みパッケージソースを選択します。',
     searchLabel: 'ソフトウェアを検索', searchPlaceholder: '例: Docker または Firefox', categoryGroup: 'ソフトウェアカテゴリー', allCategories: 'すべてのカテゴリー', categoryAria: 'カテゴリー {category}', catalog: '製品カタログ', empty: '検索条件とフィルターに一致する製品はありません。',
-    filters: { originLabel: 'ソースの提供元', compatibilityLabel: '互換性', allOrigins: 'すべての提供元', allCompatibility: 'すべての互換性', compatible: '互換', incompatible: '非互換' },
+    filters: { title: 'フィルター', publisherLabel: '発行元', supportLabel: 'サポート', withoutNotes: '注意事項なし', clear: 'フィルターを解除',
+      originLabel: 'ソースの提供元', compatibilityLabel: '互換性', allOrigins: 'すべての提供元', allCompatibility: 'すべての互換性', compatible: '互換', incompatible: '非互換' },
     origins: { manufacturer: 'メーカー', upstream: 'アップストリームプロジェクト', communityEndorsed: '承認済みコミュニティ', maintainer: 'DebGen メンテナー', debianNative: 'Debian 標準' },
     support: { explicit: '明示的なサポート', genericDebian: '一般的な Debian サポート', repositoryOnly: 'リポジトリ提供のみ' },
   },
