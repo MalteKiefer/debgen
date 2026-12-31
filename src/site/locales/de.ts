@@ -17,7 +17,7 @@ export const de = {
     system: 'System',
     all: 'Alle Programme',
     selected: 'Ausgewählt',
-    review: 'Überprüfen',
+    review: 'Prüfen',
     menu: 'Hauptmenü',
     sidebar: 'Seitenleiste',
     preferences: 'Einstellungen',
@@ -50,5 +50,5 @@ export const de = {
     toggle: 'Programm umschalten',
     closeOverlay: 'Suche oder Dialog schließen',
   },
-  seo: { workbenchTitle: 'DebGen Workbench', workbenchDescription: 'Erstelle transparente Debian-Paketquellen und prüfe jedes Repository vor der Verwendung.', repositoryDescription: 'Prüfe Herkunft, Signaturschlüssel, Pakete und Debian-Kompatibilität eines Repositorys.', sourceDescription: 'Untersuche eine Paketquelle, ihren Signaturschlüssel und unterstützte Debian-Systeme.', categoryDescription: 'Entdecke geprüfte Debian-Paketquellen nach Kategorie.' },
+  seo: { workbenchTitle: 'DebGen - Generator für Debian-Paketquellen', workbenchDescription: 'Erzeuge sichere APT-Paketquellen und signierte Repository-Konfigurationen für Debian und über 100 Hersteller-Repositories und prüfe sie vor dem Anwenden.', repositoryDescription: 'Prüfe Herkunft, Signaturschlüssel, Pakete und Debian-Kompatibilität eines Repositorys.', sourceDescription: 'Untersuche eine Paketquelle, ihren Signaturschlüssel und unterstützte Debian-Systeme.', categoryDescription: 'Entdecke geprüfte Debian-Paketquellen nach Kategorie.' },
 } satisfies LocaleCopy

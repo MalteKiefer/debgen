@@ -35,6 +35,7 @@
 
 ### Fixed
 
+- Translation errors, mixed terms and outdated page titles in all ten languages.
 - Fingerprint checks reject added secret keys; package installs use `--no-remove`; the Steam source provides i386.
 - Current keys for Redis and R; `powershell-7-6` installs `powershell-lts`.
 - Risk warnings show on every file tab; the form no longer restores stale selections; selection is visible in forced-colors mode.
