@@ -215,7 +215,7 @@ async function writeVendorResources(outputRoot: string): Promise<VendorManifestE
         const sourceUrl = artifactRelativeUrl(product, release, architecture, source.filename)
         const installUrl = artifactRelativeUrl(product, release, architecture, 'install.sh')
         await writeArtifact(outputRoot, sourceUrl, source.content)
-        await writeArtifact(outputRoot, installUrl, generateInstallScript(config, artifacts).content)
+        await writeArtifact(outputRoot, installUrl, generateInstallScript(config, generateRepositoryArtifacts(config)).content)
         compatibility.push({
           release,
           architecture,

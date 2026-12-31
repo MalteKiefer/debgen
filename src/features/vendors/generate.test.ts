@@ -93,36 +93,36 @@ function config(overrides: Partial<VendorGenerationConfig> = {}): VendorGenerati
 describe('vendor artifact generation', () => {
   it('terminates apt-get option parsing before package names', () => {
     expect(generatePackageInstallCommand(config()))
-      .toBe("apt-get install -y -- 'example-tool'\n")
+      .toBe("apt-get install -y --no-remove -- 'example-tool'\n")
   })
 
   it('terminates apt-get option parsing before every install-script package list', () => {
     const script = generateInstallScript(config(), generateVendorArtifacts(config()))
 
     expect(script.content).toContain('apt-get install -y -- ca-certificates curl gpg')
-    expect(script.content).not.toMatch(/^apt-get install -y (?!-- )/m)
+    expect(script.content).not.toMatch(/^apt-get install -y (?!--no-remove -- )/m)
   })
 
   it.each([
     {
       productIds: ['mullvad-vpn', 'mullvad-browser'],
       sourceFilename: 'mullvad.sources',
-      packageCommand: "apt-get install -y -- 'mullvad-browser' 'mullvad-vpn'\n",
+      packageCommand: "apt-get install -y --no-remove -- 'mullvad-browser' 'mullvad-vpn'\n",
     },
     {
       productIds: ['hashicorp-terraform', 'hashicorp-vault', 'hashicorp-packer'],
       sourceFilename: 'hashicorp.sources',
-      packageCommand: "apt-get install -y -- 'packer' 'terraform' 'vault'\n",
+      packageCommand: "apt-get install -y --no-remove -- 'packer' 'terraform' 'vault'\n",
     },
     {
       productIds: ['grafana', 'grafana-alloy', 'grafana-enterprise'],
       sourceFilename: 'grafana.sources',
-      packageCommand: "apt-get install -y -- 'alloy' 'grafana' 'grafana-enterprise'\n",
+      packageCommand: "apt-get install -y --no-remove -- 'alloy' 'grafana' 'grafana-enterprise'\n",
     },
     {
       productIds: ['elastic-stack-9', 'elastic-agent-9'],
       sourceFilename: 'elastic-9.sources',
-      packageCommand: "apt-get install -y -- 'elastic-agent' 'elasticsearch' 'filebeat' 'kibana' 'logstash'\n",
+      packageCommand: "apt-get install -y --no-remove -- 'elastic-agent' 'elasticsearch' 'filebeat' 'kibana' 'logstash'\n",
     },
   ])('emits one $sourceFilename artifact and sorted packages for a shared source', ({
     productIds,
@@ -229,8 +229,8 @@ describe('vendor artifact generation', () => {
 
     expect(artifacts.filter(({ filename }) => filename.endsWith('.sources')).map(({ filename }) => filename))
       .toEqual(['netbird.sources', 'zerotier-one.sources'])
-    expect(generatePackageInstallCommand(selectedConfig)).toBe("apt-get install -y -- 'netbird' 'zerotier-one'\n")
-    expect(script.content).toContain("apt-get install -y -- 'netbird' 'zerotier-one'")
+    expect(generatePackageInstallCommand(selectedConfig)).toBe("apt-get install -y --no-remove -- 'netbird' 'zerotier-one'\n")
+    expect(script.content).toContain("apt-get install -y --no-remove -- 'netbird' 'zerotier-one'")
     expect(script.content).toContain('https://pkgs.netbird.io/debian/public.key')
     expect(script.content).toContain('https://download.zerotier.com/contact%40zerotier.com.gpg')
     expect(script.content).toContain('/usr/share/keyrings/netbird-archive-keyring.gpg')
@@ -253,7 +253,7 @@ describe('vendor artifact generation', () => {
     const artifacts = generateRepositoryArtifacts(selectedConfig)
     const script = generateInstallScript(selectedConfig, artifacts)
 
-    expect(generatePackageInstallCommand(selectedConfig)).toBe("apt-get install -y -- 'alpha' 'beta' 'shared'\n")
+    expect(generatePackageInstallCommand(selectedConfig)).toBe("apt-get install -y --no-remove -- 'alpha' 'beta' 'shared'\n")
     expect(script.content.match(/https:\/\/vendor\.example\/key\.asc/g)).toHaveLength(1)
     expect(script.content.match(/# Signing key for/g)).toHaveLength(1)
   })
@@ -430,7 +430,7 @@ describe('vendor artifact generation', () => {
     expect(script.content).toContain("expected_fingerprints='A1B2C3D4E5F60123456789ABCDEF0123456789AB'")
     expect(script.content).toContain('gpg --show-keys --with-colons "$temporary_key"')
     expect(script.content).toContain('if grep -q -- \'-----BEGIN PGP PUBLIC KEY BLOCK-----\' "$temporary_key"; then')
-    expect(script.content).toContain("apt-get install -y -- 'vendor-tool' 'vendor-tools-extra'")
+    expect(script.content).toContain("apt-get install -y --no-remove -- 'vendor-tool' 'vendor-tools-extra'")
     expect(script.content).toContain('# WARNING: Dienst aktiviert Netzwerkzugriff.')
     expect(script.content).not.toMatch(/curl[^\n]*\|\s*(ba)?sh/i)
     expect(script.content).not.toContain('apt-key')
@@ -456,7 +456,7 @@ describe('vendor artifact generation', () => {
     })
 
     expect(generatePackageInstallCommand(selectedConfig)).toBe(
-      "apt-get install -y -- 'alpha-tool-extra' 'example-tool'\n",
+      "apt-get install -y --no-remove -- 'alpha-tool-extra' 'example-tool'\n",
     )
     expect(generatePackageInstallCommand({ ...selectedConfig, productIds: [] })).toBe('')
   })
@@ -597,7 +597,7 @@ describe('vendor artifact generation', () => {
     const payload = entries.sort().join('\n====\n')
     expect(entries).toHaveLength(162)
     expect(createHash('sha256').update(payload).digest('hex'))
-      .toBe('793963293cc19e31d519514b6b78f4f97db1f62c0509f866df68ff42fcf44ac0')
+      .toBe('9ac47c058ac5aa32977f5da8f0da9c7f12942464d821c7da3b6b700abbb74381')
   })
 
   it.each([
@@ -670,5 +670,20 @@ describe('vendor artifact generation', () => {
       productIds: ['z-tool', 'a-tool'],
       catalog: catalog([zProduct, alphaProduct]),
     })).map(({ filename }) => filename)).toEqual(['a-tool.sources', 'z-tool.sources'])
+  })
+})
+
+describe('install script hardening', () => {
+  const config = { release: 'trixie', architecture: 'amd64', productIds: ['steam-launcher', 'brave-browser'] } as const
+  const script = generateInstallScript(config, generateRepositoryArtifacts(config)).content
+
+  it('counts secret-key packets against the pinned fingerprints', () => {
+    expect(script).toContain('$1 == "pub" || $1 == "sec"')
+  })
+
+  it('enables i386 for Steam and never removes installed packages', () => {
+    expect(script).toContain('Architectures: amd64 i386')
+    expect(script).toContain('dpkg --add-architecture i386\napt-get update')
+    expect(script).toContain('apt-get install -y --no-remove -- ')
   })
 })
