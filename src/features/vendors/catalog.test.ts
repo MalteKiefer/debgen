@@ -202,10 +202,6 @@ const expectedProducts = [
   { id: 'proxmox-ceph-tentacle-test', sourceId: 'proxmox-ceph-tentacle-test', name: 'Ceph Tentacle for Proxmox VE (test)', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['ceph-common'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['test-repository', 'ceph-one-release'] },
   { id: 'proxmox-ceph-umbrella', sourceId: 'proxmox-ceph-umbrella', name: 'Ceph Umbrella for Proxmox VE', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['ceph-common'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['ceph-one-release'] },
   { id: 'proxmox-ceph-umbrella-test', sourceId: 'proxmox-ceph-umbrella-test', name: 'Ceph Umbrella for Proxmox VE (test)', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['ceph-common'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['test-repository', 'ceph-one-release'] },
-  { id: 'proxmox-ve-dbgsym', sourceId: 'proxmox-ve-dbgsym', name: 'Proxmox VE debug symbols', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['qemu-server-dbgsym'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: false, warningKeys: [] },
-  { id: 'proxmox-backup-server-dbgsym', sourceId: 'proxmox-backup-server-dbgsym', name: 'Proxmox Backup Server debug symbols', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['proxmox-backup-server-dbgsym'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: false, warningKeys: [] },
-  { id: 'proxmox-mail-gateway-dbgsym', sourceId: 'proxmox-mail-gateway-dbgsym', name: 'Proxmox Mail Gateway debug symbols', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['pmg-log-tracker-dbgsym'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: false, warningKeys: [] },
-  { id: 'proxmox-datacenter-manager-dbgsym', sourceId: 'proxmox-datacenter-manager-dbgsym', name: 'Proxmox Datacenter Manager debug symbols', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['proxmox-datacenter-manager-dbgsym'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: false, warningKeys: [] },
   { id: 'proxmox-devel', sourceId: 'proxmox-devel', name: 'Proxmox development packages', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['debcargo'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'ceph-squid', sourceId: 'ceph-squid', name: 'Ceph Squid', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['cephadm', 'ceph-common'], supportedReleases: ['bookworm'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: ['ceph-one-release'] },
   { id: 'ceph-tentacle', sourceId: 'ceph-tentacle', name: 'Ceph Tentacle', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['cephadm', 'ceph-common'], supportedReleases: ['bookworm'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: ['ceph-one-release'] },
@@ -312,9 +308,9 @@ const expectedProducts = [
   { id: 'pyroscope', sourceId: 'grafana', name: 'Grafana Pyroscope', category: 'observability-logging', icon: 'mdi-code-tags', packages: ['pyroscope'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
 ] as const satisfies readonly VendorProduct[]
 
-describe('305-product vendor catalog', () => {
+describe('301-product vendor catalog', () => {
   it('matches the exact authoritative metadata table in approved order', () => {
-    expect(VENDOR_PRODUCTS).toHaveLength(305)
+    expect(VENDOR_PRODUCTS).toHaveLength(301)
     expect(VENDOR_PRODUCTS).toEqual(expectedProducts)
   })
 
@@ -366,7 +362,7 @@ describe('305-product vendor catalog', () => {
       'vpn-secure-networking': 25,
       'containers-kubernetes': 8,
       'cloud-edge': 5,
-      'developer-workstation': 39,
+      'developer-workstation': 35,
       'infrastructure-automation': 16,
       'data-platforms': 30,
       'observability-logging': 31,
