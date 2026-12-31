@@ -25,7 +25,7 @@ export const interfaceEn = {
     formats: { deb822: 'DEB822 (.sources)', legacy: 'Classic sources.list (.list, deprecated)' },
     groups: { packageIndexes: 'Package indexes', repositoryComponents: 'Repository components', additionalSuites: 'Additional suites' },
     options: { sourcePackages: 'Source packages', contrib: 'Contrib', nonFree: 'Non-free', nonFreeFirmware: 'Non-free firmware', security: 'Security', updates: 'Updates', backports: 'Backports' },
-    availability: {
+    availability: { i386: 'i386: Debian 13 and later have no i386 kernel or installer. Use it only for multiarch or chroots.',
       bullseye: 'Bullseye provides neither non-free-firmware nor Backports. These controls are disabled. The classic sources.list format is deprecated.',
       bookworm: 'Bookworm supports DEB822 and the deprecated classic sources.list format. Backports support ended on 2026-08-09, so this control is disabled.',
       baseOnly: '{release} contains only the base source. Security, Updates, and Backports are unavailable.',
@@ -150,7 +150,7 @@ export const interfaceDe = {
     formats: { deb822: 'DEB822 (.sources)', legacy: 'Klassische sources.list (.list, veraltet)' },
     groups: { packageIndexes: 'Paketindizes', repositoryComponents: 'Repository-Komponenten', additionalSuites: 'Zusätzliche Suiten' },
     options: { sourcePackages: 'Quellpakete', contrib: 'Contrib', nonFree: 'Non-free', nonFreeFirmware: 'Non-free firmware', security: 'Security', updates: 'Updates', backports: 'Backports' },
-    availability: {
+    availability: { i386: 'i386: Ab Debian 13 gibt es weder i386-Kernel noch Installer. Nur für Multiarch oder Chroots verwenden.',
       bullseye: 'Bullseye bietet weder non-free-firmware noch Backports. Diese Steuerelemente sind deaktiviert. Das klassische sources.list-Format ist veraltet.',
       bookworm: 'Bookworm unterstützt DEB822 und das veraltete klassische sources.list-Format. Die Backports-Unterstützung endete am 09.08.2026, deshalb ist dieses Steuerelement deaktiviert.',
       baseOnly: '{release} enthält nur die Basisquelle. Security, Updates und Backports sind nicht verfügbar.',

@@ -30,6 +30,8 @@ const isTypingTarget = (target: EventTarget | null): boolean => {
 }
 
 const focusSearchOnSlash = (event: KeyboardEvent): void => {
+  // AltGr reports Ctrl+Alt on Windows and some layouts need it to type "/".
+  if (event.metaKey || ((event.ctrlKey || event.altKey) && !event.getModifierState('AltGraph'))) return
   if (event.key !== '/' || isTypingTarget(event.target) || !searchInput.value) return
   event.preventDefault()
   searchInput.value.focus()
