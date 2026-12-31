@@ -7,6 +7,24 @@ A Debian APT source generator. Pick a release, an architecture and repositories,
 
 **Live at [debgen.org](https://debgen.org/).** Generation runs in the browser; nothing you select is sent to a server.
 
+## Using the site
+
+1. **System**: pick the Debian release, architecture, components and suites.
+2. **Software**: browse a category or All software, or search, and switch on what you want.
+3. **Review**: check the selection, download the files and copy the install commands.
+
+Style and language are under Preferences in the main menu. Keyboard shortcuts:
+
+| Keys | Action |
+| --- | --- |
+| `Ctrl F` or `/` | Search |
+| `Alt 1`, `Alt 2`, `Alt 3` | System, All software, Selected |
+| `Alt Up`, `Alt Down` | Previous or next section |
+| `Ctrl Enter` | Review |
+| `Alt Left` | Sidebar |
+| `Ctrl ,` | Preferences |
+| `Ctrl ?` | All shortcuts |
+
 ## Features
 
 - Trixie, Bookworm, Bullseye (end of life), Forky and Sid, in DEB822; legacy list format for Bookworm and Bullseye
