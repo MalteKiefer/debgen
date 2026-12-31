@@ -139,8 +139,8 @@ describe('Workbench export stays consistent with state', () => {
     await change(pick(root, 'file', 'mozilla-firefox.pref'))
     expect(shownFile(root)).toContain('Pin: origin packages.mozilla.org')
     await change(pick(root, 'file', 'install-vendor-repositories.sh'))
-    expect(shownFile(root)).not.toContain("apt-get install -y -- 'firefox'")
-    expect(root.querySelector('.install')?.textContent).toContain("sudo apt-get install -y -- 'firefox'")
+    expect(shownFile(root)).not.toContain("apt-get install -y --no-remove -- 'firefox'")
+    expect(root.querySelector('.install')?.textContent).toContain("sudo apt-get install -y --no-remove -- 'firefox'")
   })
 
   it('adds and removes software from the files', async () => {
