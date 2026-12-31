@@ -204,7 +204,7 @@ export async function buildSite({ outputDir, baseUrl, renderer }: BuildSiteOptio
     await writeFile(join(resolvedOutputDir, 'index.html'), await renderPage('en', true), 'utf8')
     await writeFile(
       join(resolvedOutputDir, 'sitemap.xml'),
-      renderSitemap(locales.map(locale => ({ path: sitePath(locale) }))),
+      renderSitemap(['/', ...locales.map(locale => sitePath(locale))].map(path => ({ path }))),
       'utf8',
     )
     await writeFile(join(resolvedOutputDir, 'robots.txt'), renderRobots(), 'utf8')

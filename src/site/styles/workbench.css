@@ -674,6 +674,8 @@ legend {
 .files-column {
   position: sticky;
   top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -878,6 +880,7 @@ legend {
 
   .files-column {
     position: static;
+    max-height: none;
   }
 }
 
@@ -911,5 +914,27 @@ legend {
   .pick__off,
   .pick__on {
     border: 1px solid CanvasText;
+  }
+
+  .chip input:checked + span,
+  .file-tab input:checked + span,
+  .switch input:checked {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .chip input:checked + span small {
+    color: HighlightText;
+  }
+
+  .switch input::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .switch input:checked::after {
+    background: HighlightText;
   }
 }

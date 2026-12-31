@@ -121,6 +121,7 @@ const toggleRepository = (id: string, checked: boolean): void => {
       class="setup"
       :action="initialState.path"
       method="get"
+      autocomplete="off"
       @submit.prevent
     >
       <section class="card system" aria-labelledby="system-title">

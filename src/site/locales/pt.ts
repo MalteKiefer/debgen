@@ -4,7 +4,7 @@ export const pt = {
   skipLink: 'Ir para a configuração',
   hero: { title: 'Vamos configurar o {release}.', lead: 'Escolha sua versão do Debian e o software que deseja. O DebGen escreve os arquivos de fontes e mostra cada comando antes de você executá-lo.' },
   sections: { system: 'Seu sistema', software: 'Seu software', files: 'Seus arquivos', install: 'Como instalar' },
-  software: { selected: '{count} selecionados' },
+  software: { selected: 'Selecionados: {count}' },
   files: { downloadAll: 'Baixar todos os arquivos (.tar)' },
   install: { debian: 'Instalar as fontes do Debian', vendor: 'Adicionar os repositórios dos fabricantes', packages: 'Atualizar e instalar' },
   footer: { notAffiliated: 'Feito para usuários do Debian. Sem vínculo com o projeto Debian.', catalog: '{products} aplicativos de {sources} repositórios de fabricantes.', source: 'Código-fonte no GitHub', report: 'Relatar um problema' },

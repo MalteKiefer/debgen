@@ -4,7 +4,7 @@ export const it = {
   skipLink: 'Vai alla configurazione',
   hero: { title: 'Configuriamo {release}.', lead: 'Scegli la tua versione di Debian e il software che desideri. DebGen scrive i file delle sorgenti e mostra ogni comando prima che tu lo esegua.' },
   sections: { system: 'Il tuo sistema', software: 'Il tuo software', files: 'I tuoi file', install: 'Come installare' },
-  software: { selected: '{count} selezionati' },
+  software: { selected: 'Selezionati: {count}' },
   files: { downloadAll: 'Scarica tutti i file (.tar)' },
   install: { debian: 'Installa le sorgenti Debian', vendor: 'Aggiungi i repository dei produttori', packages: 'Aggiorna e installa' },
   footer: { notAffiliated: 'Creato per gli utenti Debian. Non affiliato al progetto Debian.', catalog: '{products} applicazioni da {sources} repository dei produttori.', source: 'Codice sorgente su GitHub', report: 'Segnala un problema' },

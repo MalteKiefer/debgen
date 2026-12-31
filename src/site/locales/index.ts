@@ -14,7 +14,7 @@ import { zhCN } from './zh-CN'
 export type { LocaleCopy } from './en'
 
 // The Workbench reuses the already translated catalog texts instead of duplicating them per locale.
-const UI_GROUPS = ['locale', 'counts', 'controls', 'categories', 'vendor', 'vendorCard', 'compatibility', 'selection', 'warnings', 'install'] as const
+const UI_GROUPS = ['locale', 'counts', 'controls', 'categories', 'vendor', 'vendorCard', 'compatibility', 'selection', 'warnings', 'install', 'meta'] as const
 
 export type InterfaceCopy = Pick<MessageSchema, typeof UI_GROUPS[number]>
 

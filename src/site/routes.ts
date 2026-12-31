@@ -22,5 +22,5 @@ export const canonicalUrl = (path: string): string => {
 
 export const buildAlternates = (segments: readonly string[] = []) => [
   ...SUPPORTED_LOCALES.map(locale => ({ lang: locale, href: canonicalUrl(sitePath(locale, segments)) })),
-  { lang: 'x-default', href: canonicalUrl(sitePath('en', segments)) },
+  { lang: 'x-default', href: canonicalUrl(segments.length ? sitePath('en', segments) : '/') },
 ] as const

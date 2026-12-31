@@ -92,7 +92,6 @@ const reportIssueUrl = (product: WorkbenchHydrationProduct): string => {
       '',
       'Expected behavior:',
     ].join('\n'),
-    labels: 'catalog',
   })
   return `https://github.com/MalteKiefer/debgen/issues/new?${params.toString()}`
 }
