@@ -51,6 +51,9 @@ const availabilityNote = computed(() => {
   return null
 })
 
+// Debian 13 kept i386 only as a multiarch architecture.
+const showI386Note = computed(() => state.value.architecture === 'i386' && !['bookworm', 'bullseye'].includes(currentRelease.value.codename))
+
 const componentLabel = (component: string): string => {
   const options = ui.value.controls.options as Readonly<Record<string, string>>
   return options[camelKey(component)] ?? component
@@ -121,6 +124,7 @@ const toggleRepository = (id: string, checked: boolean): void => {
       class="setup"
       :action="initialState.path"
       method="get"
+      autocomplete="off"
       @submit.prevent
     >
       <section class="card system" aria-labelledby="system-title">
@@ -184,6 +188,7 @@ const toggleRepository = (id: string, checked: boolean): void => {
             </label>
           </fieldset>
           <p v-if="availabilityNote" class="hint">{{ availabilityNote }}</p>
+          <p v-if="showI386Note" class="hint">{{ ui.controls.availability.i386 }}</p>
           <fieldset class="switches">
             <legend>{{ ui.controls.groups.repositoryComponents }}</legend>
             <label v-for="component in currentRelease.components" :key="component" class="switch">

@@ -12,7 +12,7 @@ export const interfaceRu = {
     formats: { deb822: 'DEB822 (.sources)', legacy: 'Классический sources.list (.list, устарел)' },
     groups: { packageIndexes: 'Индексы пакетов', repositoryComponents: 'Компоненты репозитория', additionalSuites: 'Дополнительные наборы' },
     options: { sourcePackages: 'Пакеты исходного кода', contrib: 'Contrib', nonFree: 'Non-free', nonFreeFirmware: 'Non-free firmware', security: 'Security', updates: 'Updates', backports: 'Backports' },
-    availability: {
+    availability: { i386: 'i386: в Debian 13 и новее нет ядра и установщика i386. Используйте только для multiarch или chroot.',
       bullseye: 'Bullseye не предоставляет ни non-free-firmware, ни Backports. Эти элементы отключены. Классический формат sources.list устарел.',
       bookworm: 'Bookworm поддерживает DEB822 и устаревший классический формат sources.list. Поддержка Backports завершилась 09.08.2026, поэтому этот элемент отключён.',
       baseOnly: '{release} содержит только базовый источник. Security, Updates и Backports недоступны.',
@@ -82,7 +82,7 @@ export const interfacePl = {
     formats: { deb822: 'DEB822 (.sources)', legacy: 'Klasyczny sources.list (.list, przestarzały)' },
     groups: { packageIndexes: 'Indeksy pakietów', repositoryComponents: 'Komponenty repozytorium', additionalSuites: 'Dodatkowe zestawy' },
     options: { sourcePackages: 'Pakiety źródłowe', contrib: 'Contrib', nonFree: 'Non-free', nonFreeFirmware: 'Non-free firmware', security: 'Security', updates: 'Updates', backports: 'Backports' },
-    availability: {
+    availability: { i386: 'i386: Debian 13 i nowsze nie mają jądra ani instalatora i386. Używaj tylko do multiarch lub chroot.',
       bullseye: 'Bullseye nie udostępnia ani non-free-firmware, ani Backports. Te elementy są wyłączone. Klasyczny format sources.list jest przestarzały.',
       bookworm: 'Bookworm obsługuje DEB822 i przestarzały klasyczny format sources.list. Obsługa Backports zakończyła się 09.08.2026, dlatego ten element jest wyłączony.',
       baseOnly: '{release} zawiera tylko źródło podstawowe. Security, Updates i Backports są niedostępne.',
@@ -152,7 +152,7 @@ export const interfaceZhCN = {
     formats: { deb822: 'DEB822 (.sources)', legacy: '传统 sources.list（.list，已弃用）' },
     groups: { packageIndexes: '软件包索引', repositoryComponents: '仓库组件', additionalSuites: '附加套件' },
     options: { sourcePackages: '源码包', contrib: 'Contrib', nonFree: 'Non-free', nonFreeFirmware: 'Non-free firmware', security: 'Security', updates: 'Updates', backports: 'Backports' },
-    availability: {
+    availability: { i386: 'i386：Debian 13 及更高版本没有 i386 内核和安装程序，仅用于 multiarch 或 chroot。',
       bullseye: 'Bullseye 不提供 non-free-firmware 或 Backports。这些控件已禁用。传统 sources.list 格式已弃用。',
       bookworm: 'Bookworm 支持 DEB822 和已弃用的传统 sources.list 格式。Backports 支持已于 2026-08-09 结束，因此该控件已禁用。',
       baseOnly: '{release} 仅包含基础源。Security、Updates 和 Backports 不可用。',
@@ -222,7 +222,7 @@ export const interfaceJa = {
     formats: { deb822: 'DEB822 (.sources)', legacy: '従来の sources.list（.list、非推奨）' },
     groups: { packageIndexes: 'パッケージインデックス', repositoryComponents: 'リポジトリコンポーネント', additionalSuites: '追加スイート' },
     options: { sourcePackages: 'ソースパッケージ', contrib: 'Contrib', nonFree: 'Non-free', nonFreeFirmware: 'Non-free firmware', security: 'Security', updates: 'Updates', backports: 'Backports' },
-    availability: {
+    availability: { i386: 'i386: Debian 13 以降には i386 のカーネルもインストーラーもありません。multiarch または chroot でのみ使用してください。',
       bullseye: 'Bullseye は non-free-firmware と Backports を提供しません。これらの操作は無効です。従来の sources.list 形式は非推奨です。',
       bookworm: 'Bookworm は DEB822 と非推奨の従来の sources.list 形式をサポートします。Backports のサポートは 2026-08-09 に終了したため、この操作は無効です。',
       baseOnly: '{release} には基本ソースのみが含まれます。Security、Updates、Backports は利用できません。',

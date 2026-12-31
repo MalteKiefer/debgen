@@ -12,7 +12,7 @@ export const interfaceEs = {
     formats: { deb822: 'DEB822 (.sources)', legacy: 'sources.list clásica (.list, obsoleta)' },
     groups: { packageIndexes: 'Índices de paquetes', repositoryComponents: 'Componentes del repositorio', additionalSuites: 'Suites adicionales' },
     options: { sourcePackages: 'Paquetes fuente', contrib: 'Contrib', nonFree: 'Non-free', nonFreeFirmware: 'Non-free firmware', security: 'Security', updates: 'Updates', backports: 'Backports' },
-    availability: {
+    availability: { i386: 'i386: Debian 13 y posteriores no incluyen kernel ni instalador i386. Úsalo solo para multiarch o chroots.',
       bullseye: 'Bullseye no ofrece non-free-firmware ni Backports. Estos controles están desactivados. El formato clásico sources.list está obsoleto.',
       bookworm: 'Bookworm admite DEB822 y el formato clásico obsoleto sources.list. La compatibilidad con Backports terminó el 09-08-2026, por lo que este control está desactivado.',
       baseOnly: '{release} solo contiene la fuente base. Security, Updates y Backports no están disponibles.',
@@ -76,7 +76,7 @@ export const interfaceIt = {
     formats: { deb822: 'DEB822 (.sources)', legacy: 'sources.list classico (.list, deprecato)' },
     groups: { packageIndexes: 'Indici dei pacchetti', repositoryComponents: 'Componenti del repository', additionalSuites: 'Suite aggiuntive' },
     options: { sourcePackages: 'Pacchetti sorgente', contrib: 'Contrib', nonFree: 'Non-free', nonFreeFirmware: 'Non-free firmware', security: 'Security', updates: 'Updates', backports: 'Backports' },
-    availability: {
+    availability: { i386: 'i386: Debian 13 e successivi non hanno kernel né installer i386. Usalo solo per multiarch o chroot.',
       bullseye: 'Bullseye non fornisce né non-free-firmware né Backports. Questi controlli sono disabilitati. Il formato classico sources.list è deprecato.',
       bookworm: 'Bookworm supporta DEB822 e il formato classico deprecato sources.list. Il supporto per Backports è terminato il 09/08/2026, quindi questo controllo è disabilitato.',
       baseOnly: '{release} contiene solo la fonte di base. Security, Updates e Backports non sono disponibili.',
@@ -140,7 +140,7 @@ export const interfaceFr = {
     formats: { deb822: 'DEB822 (.sources)', legacy: 'sources.list classique (.list, obsolète)' },
     groups: { packageIndexes: 'Index des paquets', repositoryComponents: 'Composants du dépôt', additionalSuites: 'Suites supplémentaires' },
     options: { sourcePackages: 'Paquets sources', contrib: 'Contrib', nonFree: 'Non-free', nonFreeFirmware: 'Non-free firmware', security: 'Security', updates: 'Updates', backports: 'Backports' },
-    availability: {
+    availability: { i386: 'i386 : Debian 13 et les versions suivantes n’ont ni noyau ni installateur i386. À réserver au multiarch ou aux chroots.',
       bullseye: 'Bullseye ne fournit ni non-free-firmware ni Backports. Ces contrôles sont désactivés. Le format classique sources.list est obsolète.',
       bookworm: 'Bookworm prend en charge DEB822 et le format classique obsolète sources.list. La prise en charge de Backports a pris fin le 09/08/2026, ce contrôle est donc désactivé.',
       baseOnly: '{release} ne contient que la source de base. Security, Updates et Backports ne sont pas disponibles.',
@@ -204,7 +204,7 @@ export const interfacePt = {
     formats: { deb822: 'DEB822 (.sources)', legacy: 'sources.list clássica (.list, obsoleta)' },
     groups: { packageIndexes: 'Índices de pacotes', repositoryComponents: 'Componentes do repositório', additionalSuites: 'Suites adicionais' },
     options: { sourcePackages: 'Pacotes de código-fonte', contrib: 'Contrib', nonFree: 'Non-free', nonFreeFirmware: 'Non-free firmware', security: 'Security', updates: 'Updates', backports: 'Backports' },
-    availability: {
+    availability: { i386: 'i386: o Debian 13 e posteriores não têm kernel nem instalador i386. Use apenas para multiarch ou chroots.',
       bullseye: 'Bullseye não disponibiliza non-free-firmware nem Backports. Estes controlos estão desativados. O formato clássico sources.list está obsoleto.',
       bookworm: 'Bookworm suporta DEB822 e o formato clássico obsoleto sources.list. O suporte a Backports terminou em 09/08/2026, pelo que este controlo está desativado.',
       baseOnly: '{release} contém apenas a fonte base. Security, Updates e Backports não estão disponíveis.',

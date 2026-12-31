@@ -118,9 +118,12 @@ interface Feedback {
 const feedback = ref<Feedback | null>(null)
 
 // Feedback describes content that was copied or downloaded; once the files change it is no longer true.
-watch(files, () => {
+watch([files, chosenName], () => {
   feedback.value = null
 })
+
+// Risk notes belong next to the sudo commands, whichever file tab is open.
+const riskNotes = computed(() => [...new Set(files.value.flatMap(file => file.notes))])
 
 const copyActive = async (): Promise<void> => {
   if (!activeFile.value) return
@@ -175,9 +178,6 @@ const downloadAll = (): void => download(
           </label>
         </fieldset>
         <pre class="files__code" tabindex="0" :aria-label="activeFile.name"><code><template v-for="(line, index) in highlighted" :key="index"><span v-if="line.key" class="files__key">{{ line.key }}</span>{{ line.rest }}{{ '\n' }}</template></code></pre>
-        <ul v-if="activeFile.notes.length" class="files__notes">
-          <li v-for="note in activeFile.notes" :key="note">{{ note }}</li>
-        </ul>
         <div class="files__actions">
           <button type="button" class="link-button" @click="copyActive"><span v-html="renderIcon('copy')" />{{ copy.actions.copy }}</button>
           <button type="button" class="link-button" @click="downloadActive"><span v-html="renderIcon('download')" />{{ copy.actions.download }}</button>
@@ -190,6 +190,9 @@ const downloadAll = (): void => download(
     <section class="card install" aria-labelledby="install-title">
       <h2 id="install-title">{{ copy.sections.install }}</h2>
       <p class="hint">{{ ui.install.warning }}</p>
+      <ul v-if="riskNotes.length" class="files__notes">
+        <li v-for="note in riskNotes" :key="note">{{ note }}</li>
+      </ul>
       <ol class="install__steps">
         <li v-for="step in installSteps" :key="step.title">
           <span class="install__title">{{ step.title }}</span>

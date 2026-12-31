@@ -66,6 +66,7 @@ export const renderWorkbenchPage = ({
 <nav class="site-nav" aria-label="DebGen"><a href="${REPOSITORY_URL}#readme">Docs</a><a href="/api/v1/catalog.json">API</a><a href="${REPOSITORY_URL}">GitHub ${renderIcon('external')}</a></nav>
 ${renderLanguageControl(locale, copy, root)}
 </header>
+<noscript><p class="notice">${escapeHtml(copy.ui.meta.noScript)}</p></noscript>
 <div id="workbench">${workbenchHtml}</div>
 <footer class="site-footer"><p>${escapeHtml(copy.footer.notAffiliated)}</p><p>${escapeHtml(catalog)}</p><p><a href="${REPOSITORY_URL}">${escapeHtml(copy.footer.source)}</a></p><p><a href="${REPOSITORY_URL}/issues/new">${escapeHtml(copy.footer.report)}</a></p></footer>
 <script id="workbench-state" type="application/json">${serializedState}</script>`
