@@ -10,10 +10,13 @@ describe('Workbench SSR boundary', () => {
     const result = await renderWorkbenchApp(testPayload)
     const headings = [...result.html.matchAll(/<h2 id="([^"]+)"/gu)].map(match => match[1])
 
-    expect(headings).toEqual(['system-title', 'software-title', 'files-title', 'install-title'])
+    expect(headings).toEqual([
+      'system-title', 'software-title', 'selection-title', 'install-title', 'files-title',
+      'prefs-title', 'keys-title', 'about-title',
+    ])
     expect(result.html).toContain('<form id="setup"')
     expect(result.html).toContain('Brave Browser')
-    expect(result.html).toContain('value="brave-browser.sources"')
+    expect(result.html).toContain('data-file="brave-browser.sources"')
     expect(result.html).toContain('sudo bash install-vendor-repositories.sh')
     expect(result.html).not.toContain('data-enhanced')
     expect(result.html).not.toContain(' hidden')
@@ -42,7 +45,7 @@ describe('Workbench SSR boundary', () => {
     const { renderWorkbenchApp } = await import('../../src/workbench/server')
 
     await expect(renderWorkbenchApp(testPayload)).resolves.toMatchObject({
-      html: expect.stringContaining('<main class="workbench"'),
+      html: expect.stringContaining('<main class="workbench pane"'),
       serializedState: expect.any(String),
     })
   })

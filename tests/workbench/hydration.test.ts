@@ -1,6 +1,8 @@
 import { nextTick } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
+import packageJson from '../../package.json'
 import { hydrateWorkbench } from '../../src/workbench/client'
+import { categoryGroups } from '../../src/workbench/text'
 import { renderWorkbenchApp } from '../../src/workbench/server'
 import { testPayload } from './fixtures'
 
@@ -93,7 +95,14 @@ describe('Workbench export stays consistent with state', () => {
 
   const shownFile = (root: Element): string => root.querySelector('.files__code')?.textContent ?? ''
 
-  const fileNames = (root: Element): string[] => [...root.querySelectorAll<HTMLInputElement>('input[name="file"]')].map(input => input.value)
+  const fileNames = (root: Element): string[] => [...root.querySelectorAll<HTMLElement>('details[data-file]')].map(file => file.dataset.file!)
+
+  const content = (root: Element, name: string): string => root.querySelector(`details[data-file="${name}"] pre`)?.textContent ?? ''
+
+  const click = async (root: Element, selector: string): Promise<void> => {
+    root.querySelector<HTMLElement>(selector)!.click()
+    await settle()
+  }
 
   it('updates the shown file when the release changes', async () => {
     const root = await mount()
@@ -136,10 +145,8 @@ describe('Workbench export stays consistent with state', () => {
     const root = await mount({ repositories: ['mozilla-firefox'] })
 
     expect(fileNames(root)).toEqual(['debian.sources', 'mozilla.sources', 'mozilla-firefox.pref', 'install-vendor-repositories.sh'])
-    await change(pick(root, 'file', 'mozilla-firefox.pref'))
-    expect(shownFile(root)).toContain('Pin: origin packages.mozilla.org')
-    await change(pick(root, 'file', 'install-vendor-repositories.sh'))
-    expect(shownFile(root)).not.toContain("apt-get install -y --no-remove -- 'firefox'")
+    expect(content(root, 'mozilla-firefox.pref')).toContain('Pin: origin packages.mozilla.org')
+    expect(content(root, 'install-vendor-repositories.sh')).not.toContain("apt-get install -y --no-remove -- 'firefox'")
     expect(root.querySelector('.install')?.textContent).toContain("sudo apt-get install -y --no-remove -- 'firefox'")
   })
 
@@ -175,11 +182,11 @@ describe('Workbench export stays consistent with state', () => {
       root.querySelector<HTMLButtonElement>('.files__actions button')!.click()
       await settle()
       expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Types: deb'))
-      expect(root.querySelector('.files')?.textContent).toContain('Copied.')
+      expect(root.querySelector('.toast')?.textContent).toContain('Copied.')
 
       await change(root.querySelector<HTMLInputElement>('input[name="source"]')!)
 
-      expect(root.querySelector('.files')?.textContent).not.toContain('Copied.')
+      expect(root.querySelector('.toast')?.textContent).not.toContain('Copied.')
     } finally {
       vi.unstubAllGlobals()
     }
@@ -192,7 +199,7 @@ describe('Workbench export stays consistent with state', () => {
     Object.assign(URL, { createObjectURL, revokeObjectURL })
     try {
       const root = await mount()
-      root.querySelector<HTMLButtonElement>('button.primary-button')!.click()
+      root.querySelector<HTMLButtonElement>('[data-action="download-all"]')!.click()
 
       expect(click).toHaveBeenCalledOnce()
       expect((click.mock.contexts[0] as HTMLAnchorElement).download).toBe('debgen-trixie-amd64.tar')
@@ -202,5 +209,96 @@ describe('Workbench export stays consistent with state', () => {
     } finally {
       click.mockRestore()
     }
+  })
+
+  const shown = (root: Element): string[] => [...root.querySelectorAll<HTMLElement>('[data-repository-id]:not(.is-off)')].map(row => row.dataset.repositoryId!)
+
+  const press = async (key: string, modifiers: KeyboardEventInit = {}, target: EventTarget = window): Promise<void> => {
+    target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, ...modifiers }))
+    await settle()
+  }
+
+  const heading = (root: Element): string | undefined => root.querySelector('main .headerbar__title')?.textContent?.trim()
+
+  it('filters the software list by sidebar page, search and selection', async () => {
+    const root = await mount({ repositories: ['mozilla-firefox'] })
+    expect(heading(root)).toBe('System')
+    expect(root.querySelector('#page-software')?.classList).toContain('is-off')
+
+    await click(root, 'a[data-page="web-browsers"]')
+    expect(heading(root)).toBe('Web browsers')
+    expect(shown(root)).toContain('mozilla-firefox')
+    expect(shown(root)).not.toContain('docker-engine')
+
+    await click(root, 'a[data-page="selected"]')
+    expect(shown(root)).toEqual(['mozilla-firefox'])
+
+    await click(root, '.search-toggle')
+    const search = root.querySelector<HTMLInputElement>('#software-search')!
+    search.value = 'docker'
+    search.dispatchEvent(new Event('input'))
+    await settle()
+    expect(shown(root)).toContain('docker-engine')
+    expect(shown(root)).not.toContain('mozilla-firefox')
+  })
+
+  it('removes software from the review page', async () => {
+    const root = await mount({ repositories: ['docker-engine'] })
+
+    await click(root, '[data-remove="docker-engine"]')
+
+    expect(fileNames(root)).toEqual(['debian.sources'])
+    expect(root.querySelector('.selection')?.textContent).toContain('No software selected')
+  })
+
+  it('follows the keyboard shortcuts', async () => {
+    const root = await mount({ repositories: [] })
+
+    await press('2', { altKey: true })
+    expect(heading(root)).toBe('All software')
+    await press('ArrowUp', { altKey: true })
+    expect(heading(root)).toBe('System')
+    await press('Enter', { ctrlKey: true })
+    expect(heading(root)).toBe('Review')
+    await press('/')
+    expect(root.querySelector('.searchbar')?.classList).not.toContain('is-off')
+    await press('Escape')
+    expect(root.querySelector('.searchbar')?.classList).toContain('is-off')
+  })
+
+  it('applies and stores the style preference', async () => {
+    const root = await mount()
+    try {
+      await change(pick(root, 'style', 'dark'))
+      expect(document.documentElement.dataset.theme).toBe('dark')
+      expect(window.localStorage.getItem('debgen.theme')).toBe('dark')
+
+      await change(pick(root, 'style', 'system'))
+      expect(document.documentElement.dataset.theme).toBeUndefined()
+
+      await click(root, 'a[data-language="system"]')
+      expect(window.localStorage.getItem('debgen.locale')).toBeNull()
+    } finally {
+      window.localStorage.clear()
+    }
+  })
+
+  it('shows the package version', async () => {
+    const root = await mount()
+
+    expect(root.querySelector('aside footer')?.textContent).toBe(`DebGen ${packageJson.version}`)
+  })
+})
+
+describe('sidebar categories', () => {
+  it('sorts categories and products by their localized names', () => {
+    const groups = categoryGroups(
+      [{ name: 'b', category: 'web-browsers' }, { name: 'A', category: 'web-browsers' }, { name: 'c', category: 'games' }],
+      { webBrowsers: 'Ärger', games: 'Zebra' },
+      'de',
+    )
+
+    expect(groups.map(group => group.title)).toEqual(['Ärger', 'Zebra'])
+    expect(groups[0]!.products.map(product => product.name)).toEqual(['A', 'b'])
   })
 })

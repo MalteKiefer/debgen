@@ -38,7 +38,7 @@ Locale resolution is deliberately deterministic:
 4. Map supported Chinese variants to `zh-CN`.
 5. Fall back to `en`.
 
-Invalid or stale storage must not block startup. Each locale is a prerendered page; a language change stores the choice and navigates to that page. The selector must remain keyboard accessible and available in the header.
+Invalid or stale storage must not block startup. Each locale is a prerendered page; a language change stores the choice and navigates to that page. The selector is in Preferences and must remain keyboard accessible. The root page `/` redirects to the stored or browser language; the language URLs never redirect.
 
 ## Translation review checklist
 

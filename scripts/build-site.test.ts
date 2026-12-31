@@ -51,7 +51,7 @@ describe('static site build', () => {
     await prepareBundles(outputDir)
     await buildSite({ outputDir, baseUrl: 'https://debgen.org/', renderer: renderWorkbenchApp })
     const html = await readFile(join(outputDir, 'index.html'), 'utf8')
-    expect(html).toContain('<div id="workbench"><main class="workbench" tabindex="-1">')
+    expect(html).toContain('<div id="workbench"><div class="split">')
     expect(html).toContain('<form id="setup"')
     expect(html).toContain('<script id="workbench-state" type="application/json">')
     expect(html).toMatch(/<script type="module" src="\/assets\/client-[^"]+\.js" defer><\/script>/u)
@@ -63,7 +63,7 @@ describe('static site build', () => {
     expect(html).toContain('<link rel="alternate" hreflang="x-default" href="https://debgen.org/">')
     expect(html).toContain('"url":"https://debgen.org/"')
     expect(html).toContain('<nav aria-label="Select language">')
-    expect(html).not.toContain('aria-current="page"')
+    expect(html).not.toMatch(/hreflang="[^"]+" lang="[^"]+" aria-current/u)
   }, 60_000)
 
   it('builds useful localized HTML and preserves the versioned API', async () => {
@@ -85,8 +85,8 @@ describe('static site build', () => {
     expect(rootHtml).toContain('<script type="module"')
     await expect(access(join(outputDir, '.ssr'))).rejects.toThrow()
     expect(manifest.locales).toHaveLength(10)
-    expect(manifest.assets).toContain('assets/fonts/fraunces-latin.woff2')
-    await expect(access(join(outputDir, 'assets', 'fonts', 'nunito-sans-cyrillic.woff2'))).resolves.toBeUndefined()
+    expect(manifest.assets.filter(asset => asset.includes('font'))).toEqual([])
+    await expect(access(join(outputDir, 'assets', 'site.css'))).resolves.toBeUndefined()
 
     await prepareBundles(outputDir)
     await buildSite({ outputDir, baseUrl: 'https://debgen.org/', renderer: renderWorkbenchApp })

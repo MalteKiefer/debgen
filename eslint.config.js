@@ -30,6 +30,11 @@ export default tseslint.config(
         EventTarget: 'readonly',
         HTMLTableSectionElement: 'readonly',
         HTMLSelectElement: 'readonly',
+        Element: 'readonly',
+        HTMLDialogElement: 'readonly',
+        MouseEvent: 'readonly',
+        Storage: 'readonly',
+        navigator: 'readonly',
       },
     },
     rules: {
