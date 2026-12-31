@@ -10,7 +10,7 @@
 - Official repositories for Cursor, Devin Desktop (Windsurf), Antigravity, Keybase, Plex Media Server.
 - Official repositories for ChatGPT, Wine (WineHQ), LLVM 21, Jellyfin, ngrok, Doppler CLI, Infisical CLI, Stripe CLI, Heroku CLI, OpenResty, Varnish Cache, WeeChat, NextDNS CLI, Enpass, Intel oneAPI Toolkit, AMD ROCm 10.2, NVIDIA CUDA Toolkit, Proxmox Backup Client.
 - Zen Browser, from the maintainer's own signed repository (repo.kiefer-networks.de). It is repackaged from the upstream release, not endorsed by upstream, and labelled with a warning.
-- Program logos in the software lists for every program except Enpass and Sonic, which keep the category symbol.
+- Program logos in the software lists for every program except Enpass, Sonic, witr and migrate, which keep the category symbol.
 - GNOME style interface: sidebar with categories, system, software, selection and review pages, search, keyboard shortcuts, and a layout for narrow screens.
 - Style preference (follow system, light, dark) and language preference (follow system or a fixed language).
 - Claude Code, Claude Desktop, Mattermost Desktop, Bruno, electerm, Freelens, Tabby, Throne, Yazi and Zettlr.
