@@ -13,7 +13,7 @@ A Debian APT source generator. Pick a release, an architecture and repositories,
 - 126 products from 94 vendor and upstream repositories: no PPAs, no unsigned repositories, no `apt-key`
 - One keyring per source, referenced by `Signed-By`, checked against the vendor's published fingerprint where one exists; the script reports keys without one
 - A static versioned API under `/api/v1/` with the same data
-- Ten languages
+- Ten languages, light and dark style, keyboard shortcuts and a layout for phones
 
 ## Quick curl
 
@@ -43,3 +43,5 @@ Node `>=24.15.0 <25`.
 - [Catalog maintenance](docs/catalog-maintenance.md): product matrix, admission policy, key rotation, vendor audits
 - [Translations](docs/translations.md): locale schema, fallback, plural rules
 - [Static API](docs/api.md): manifests, canonical sources, curl safety, relative URL resolution
+
+Icons are from the GNOME Adwaita icon theme, see [NOTICE.md](NOTICE.md).

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, watch } from 'vue'
 import { copyText, downloadText } from '../../features/sources/download'
 import { generateSources, getOutputFilename } from '../../features/sources/generate'
 import { createTar } from '../../features/sources/tar'
@@ -11,15 +11,27 @@ import {
 import { formatPlural } from '../../i18n/format'
 import type { SupportedLocale } from '../../i18n/locales'
 import { interfaceEn } from '../../i18n/messages/interface'
-import { renderIcon } from '../../site/icons'
 import type { SiteCopy } from '../../site/locales'
 import type { WorkbenchState } from '../state'
+import { compareCodePoints, fill, tileStyle } from '../text'
+import type { WorkbenchHydrationProduct } from '../types'
 
 const props = defineProps<{
   copy: SiteCopy
   locale: SupportedLocale
   state: WorkbenchState
+  products: readonly WorkbenchHydrationProduct[]
 }>()
+
+const emit = defineEmits<{
+  feedback: [feedback: { kind: 'success' | 'error', message: string } | null]
+  remove: [id: string]
+  go: [page: string]
+}>()
+
+const chosen = computed(() => props.products
+  .filter(product => props.state.repositories.includes(product.id))
+  .sort((left, right) => compareCodePoints(left.name, right.name)))
 
 interface PanelFile {
   readonly name: string
@@ -82,70 +94,61 @@ const generated = computed<{ files: PanelFile[], packages: string } | { error: s
 const files = computed(() => 'files' in generated.value ? generated.value.files : [])
 const hasVendorFiles = computed(() => files.value.length > 1)
 
-const chosenName = ref('')
-const activeFile = computed(() => files.value.find(file => file.name === chosenName.value) ?? files.value[0])
-
-const highlighted = computed(() => {
-  const file = activeFile.value
-  if (!file) return []
+const highlight = (file: PanelFile): { key: string, rest: string }[] => {
   const structured = file.name.endsWith('.sources') || file.name.endsWith('.pref')
   return file.content.replace(/\n$/u, '').split('\n').map((line) => {
     const match = structured ? /^([A-Za-z-]+:)(.*)$/u.exec(line) : null
     return match ? { key: match[1]!, rest: match[2]! } : { key: '', rest: line }
   })
-})
+}
+
+const directory = (name: string): string | null => /\.(?:sources|list)$/u.test(name)
+  ? '/etc/apt/sources.list.d'
+  : name.endsWith('.pref') ? '/etc/apt/preferences.d' : null
 
 const installSteps = computed(() => {
   const packages = 'files' in generated.value ? generated.value.packages : ''
   return [
-    { title: props.copy.install.debian, description: '', command: `sudo install -m 0644 ${debianFilename.value} /etc/apt/sources.list.d/` },
+    { title: props.copy.install.debian, description: '', file: debianFilename.value, command: `sudo install -m 0644 ${debianFilename.value} /etc/apt/sources.list.d/` },
     ...(hasVendorFiles.value
-      ? [{ title: props.copy.install.vendor, description: ui.value.install.setupDescription, command: 'sudo bash install-vendor-repositories.sh' }]
+      ? [{ title: props.copy.install.vendor, description: ui.value.install.setupDescription, file: 'install-vendor-repositories.sh', command: 'sudo bash install-vendor-repositories.sh' }]
       : []),
     {
       title: props.copy.install.packages,
       description: packages ? ui.value.install.packagesDescription : '',
+      file: '',
       command: ['sudo apt-get update', ...(packages ? [`sudo ${packages}`] : [])].join('\n'),
     },
   ]
 })
 
-interface Feedback {
-  readonly kind: 'success' | 'error'
-  readonly message: string
-}
-
-const feedback = ref<Feedback | null>(null)
-
 // Feedback describes content that was copied or downloaded; once the files change it is no longer true.
-watch([files, chosenName], () => {
-  feedback.value = null
-})
+watch(files, () => emit('feedback', null))
 
-// Risk notes belong next to the sudo commands, whichever file tab is open.
+// Risk notes belong next to the sudo commands, whether or not a file is expanded.
 const riskNotes = computed(() => [...new Set(files.value.flatMap(file => file.notes))])
 
-const copyActive = async (): Promise<void> => {
-  if (!activeFile.value) return
+const copyContent = async (content: string): Promise<void> => {
   try {
-    await copyText(activeFile.value.content)
-    feedback.value = { kind: 'success', message: props.copy.actions.copied }
+    await copyText(content)
+    emit('feedback', { kind: 'success', message: props.copy.actions.copied })
   } catch {
-    feedback.value = { kind: 'error', message: props.copy.errors.copyFailed }
+    emit('feedback', { kind: 'error', message: props.copy.errors.copyFailed })
   }
 }
 
 const download = (filename: string, content: string | Uint8Array<ArrayBuffer>, mediaType: string): void => {
   try {
     downloadText(filename, content, undefined, mediaType)
-    feedback.value = { kind: 'success', message: props.copy.actions.downloaded }
+    emit('feedback', { kind: 'success', message: props.copy.actions.downloaded })
   } catch {
-    feedback.value = { kind: 'error', message: props.copy.errors.downloadFailed }
+    emit('feedback', { kind: 'error', message: props.copy.errors.downloadFailed })
   }
 }
 
-const downloadActive = (): void => {
-  if (activeFile.value) download(activeFile.value.name, activeFile.value.content, activeFile.value.mediaType)
+const downloadFile = (name: string): void => {
+  const file = files.value.find(entry => entry.name === name)
+  if (file) download(file.name, file.content, file.mediaType)
 }
 
 const downloadAll = (): void => download(
@@ -156,51 +159,68 @@ const downloadAll = (): void => download(
 </script>
 
 <template>
-  <aside class="files-column" :aria-label="copy.sections.files">
-    <section class="files" aria-labelledby="files-title">
-      <div class="card__head">
-        <h2 id="files-title">{{ copy.sections.files }}</h2>
-        <span class="files__count">{{ formatPlural(locale, files.length, ui.counts.files) }}</span>
-      </div>
-      <p v-if="'error' in generated" class="notice" role="alert">{{ generated.error }}</p>
-      <template v-else-if="activeFile">
-        <fieldset class="files__tabs">
-          <legend class="visually-hidden">{{ copy.sections.files }}</legend>
-          <label v-for="file in files" :key="file.name" class="file-tab">
-            <input
-              type="radio"
-              name="file"
-              :value="file.name"
-              :checked="file.name === activeFile.name"
-              @change="chosenName = file.name"
-            >
-            <span>{{ file.name }}</span>
-          </label>
-        </fieldset>
-        <pre class="files__code" tabindex="0" :aria-label="activeFile.name"><code><template v-for="(line, index) in highlighted" :key="index"><span v-if="line.key" class="files__key">{{ line.key }}</span>{{ line.rest }}{{ '\n' }}</template></code></pre>
-        <div class="files__actions">
-          <button type="button" class="link-button" @click="copyActive"><span v-html="renderIcon('copy')" />{{ copy.actions.copy }}</button>
-          <button type="button" class="link-button" @click="downloadActive"><span v-html="renderIcon('download')" />{{ copy.actions.download }}</button>
-        </div>
-        <button type="button" class="primary-button" @click="downloadAll">{{ copy.files.downloadAll }}</button>
-        <p v-if="feedback" class="files__feedback" :role="feedback.kind === 'error' ? 'alert' : 'status'">{{ feedback.message }}</p>
-      </template>
+  <div>
+    <section class="group selection" aria-labelledby="selection-title">
+      <h2 id="selection-title">{{ copy.shell.selection }}</h2>
+      <ul class="boxed">
+        <li class="row">
+          <span class="sym sym--system" aria-hidden="true" />
+          <span class="row__title">Debian {{ state.release }}<small>{{ state.architecture }}</small></span>
+          <button type="button" class="btn" @click="emit('go', 'system')">{{ copy.shell.change }}</button>
+        </li>
+        <li v-for="product in chosen" :key="product.id" class="row">
+          <span class="tile" :style="tileStyle(product.name)" aria-hidden="true"><span class="sym" :class="`sym--${product.category}`" /></span>
+          <span class="row__title">{{ product.name }}<small>{{ product.packages.join(' ') }}</small></span>
+          <button type="button" class="btn flat" :data-remove="product.id" :aria-label="fill(copy.shell.remove, { product: product.name })" @click="emit('remove', product.id)"><span class="sym sym--close" aria-hidden="true" /></button>
+        </li>
+        <li v-if="chosen.length === 0" class="row">
+          <span class="row__title">{{ copy.shell.noSoftware }}<small>{{ copy.shell.onlyDebian }}</small></span>
+          <button type="button" class="btn" @click="emit('go', 'all')">{{ copy.shell.choose }}</button>
+        </li>
+      </ul>
     </section>
 
-    <section class="card install" aria-labelledby="install-title">
-      <h2 id="install-title">{{ copy.sections.install }}</h2>
-      <p class="hint">{{ ui.install.warning }}</p>
-      <ul v-if="riskNotes.length" class="files__notes">
-        <li v-for="note in riskNotes" :key="note">{{ note }}</li>
-      </ul>
-      <ol class="install__steps">
-        <li v-for="step in installSteps" :key="step.title">
-          <span class="install__title">{{ step.title }}</span>
-          <span v-if="step.description" class="hint">{{ step.description }}</span>
-          <pre class="install__command"><code>{{ step.command }}</code></pre>
-        </li>
-      </ol>
-      <p class="install__review">{{ copy.trust.review }}</p>
-    </section>
-  </aside>
+    <p v-if="'error' in generated" class="notice" role="alert">{{ generated.error }}</p>
+    <template v-else>
+      <section class="group install" aria-labelledby="install-title">
+        <h2 id="install-title">{{ copy.sections.install }}</h2>
+        <p class="desc">{{ ui.install.warning }}</p>
+        <ul v-if="riskNotes.length" class="files__notes">
+          <li v-for="note in riskNotes" :key="note" class="notice">{{ note }}</li>
+        </ul>
+        <ol class="boxed">
+          <li v-for="(step, index) in installSteps" :key="step.title">
+            <div class="row">
+              <span class="step" aria-hidden="true">{{ index + 1 }}</span>
+              <span class="row__title">{{ step.title }}<small v-if="step.description">{{ step.description }}</small></span>
+              <button v-if="step.file" type="button" class="btn suggested" :data-download="step.file" :aria-label="`${copy.actions.download} ${step.file}`" @click="downloadFile(step.file)">{{ copy.actions.download }}</button>
+            </div>
+            <div class="command">
+              <pre><code>{{ step.command }}</code></pre>
+              <button type="button" class="btn flat" :aria-label="`${copy.actions.copy}: ${step.title}`" :title="copy.actions.copy" @click="copyContent(step.command)"><span class="sym sym--copy" aria-hidden="true" /></button>
+            </div>
+          </li>
+        </ol>
+        <p class="desc">{{ copy.trust.review }}</p>
+      </section>
+
+      <section class="group files" aria-labelledby="files-title">
+        <h2 id="files-title">{{ copy.sections.files }}</h2>
+        <p class="desc">{{ formatPlural(locale, files.length, ui.counts.files) }}</p>
+        <ul class="boxed">
+          <li v-for="file in files" :key="file.name">
+            <details :data-file="file.name">
+              <summary class="row"><span class="row__title">{{ file.name }}<small v-if="directory(file.name)">{{ directory(file.name) }}</small></span><span class="sym sym--down" aria-hidden="true" /></summary>
+              <pre class="files__code" tabindex="0" :aria-label="file.name"><code><template v-for="(line, index) in highlight(file)" :key="index"><span v-if="line.key" class="files__key">{{ line.key }}</span>{{ line.rest }}{{ '\n' }}</template></code></pre>
+              <div class="files__actions">
+                <button type="button" class="btn" data-action="copy" @click="copyContent(file.content)">{{ copy.actions.copy }}</button>
+                <button type="button" class="btn" data-action="download" @click="downloadFile(file.name)">{{ copy.actions.download }}</button>
+              </div>
+            </details>
+          </li>
+        </ul>
+        <button type="button" class="btn" data-action="download-all" @click="downloadAll">{{ copy.files.downloadAll }}</button>
+      </section>
+    </template>
+  </div>
 </template>

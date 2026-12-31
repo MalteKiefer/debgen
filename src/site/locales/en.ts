@@ -40,6 +40,45 @@ export interface LocaleCopy {
   trust: {
     review: string
   }
+  shell: {
+    sections: string
+    software: string
+    system: string
+    all: string
+    selected: string
+    review: string
+    menu: string
+    sidebar: string
+    preferences: string
+    shortcuts: string
+    about: string
+    close: string
+    appearance: string
+    style: string
+    followSystem: string
+    light: string
+    dark: string
+    fitHint: string
+    nothingSelected: string
+    nothingSelectedHint: string
+    selection: string
+    noSoftware: string
+    onlyDebian: string
+    choose: string
+    change: string
+    remove: string
+    mainHint: string
+    contribHint: string
+    nonFreeHint: string
+    firmwareHint: string
+    tagline: string
+    website: string
+    previousNext: string
+    backToSections: string
+    moveRows: string
+    toggle: string
+    closeOverlay: string
+  }
   seo: {
     workbenchTitle: string
     workbenchDescription: string
@@ -60,5 +99,44 @@ export const en = {
   actions: { copy: 'Copy', download: 'Download', copied: 'Copied.', downloaded: 'Downloaded.' },
   errors: { copyFailed: 'Copy failed. Copy the content manually.', downloadFailed: 'Download failed. Save the file manually.' },
   trust: { review: 'Review every source, key, and command before use.' },
+  shell: {
+    sections: 'Sections',
+    software: 'Software',
+    system: 'System',
+    all: 'All software',
+    selected: 'Selected',
+    review: 'Review',
+    menu: 'Main menu',
+    sidebar: 'Sidebar',
+    preferences: 'Preferences',
+    shortcuts: 'Keyboard shortcuts',
+    about: 'About DebGen',
+    close: 'Close',
+    appearance: 'Appearance',
+    style: 'Style',
+    followSystem: 'Follow system',
+    light: 'Light',
+    dark: 'Dark',
+    fitHint: 'Software that does not fit your system is greyed out.',
+    nothingSelected: 'Nothing selected',
+    nothingSelectedHint: 'Turn on software in a category.',
+    selection: 'Your selection',
+    noSoftware: 'No software selected',
+    onlyDebian: 'Only the Debian sources are written.',
+    choose: 'Choose',
+    change: 'Change',
+    remove: 'Remove {product}',
+    mainHint: 'Free software, always enabled',
+    contribHint: 'Free software that needs non-free parts',
+    nonFreeHint: 'Software without a free licence',
+    firmwareHint: 'Firmware for Wi-Fi, graphics and more',
+    tagline: 'Debian APT sources, generated in your browser',
+    website: 'Website',
+    previousNext: 'Previous or next section',
+    backToSections: 'Back to sections',
+    moveRows: 'Move between rows',
+    toggle: 'Toggle software',
+    closeOverlay: 'Close search or dialog',
+  },
   seo: { workbenchTitle: 'DebGen - Debian Sources List Generator', workbenchDescription: 'Generate secure Debian APT sources lists and signed repository configurations for Debian and 80+ vendor repositories, reviewed before you apply them.', repositoryDescription: 'Review repository provenance, signing keys, packages, and Debian compatibility.', sourceDescription: 'Inspect a package source, its signing key, and supported Debian systems.', categoryDescription: 'Explore verified Debian package sources by category.' },
 } satisfies LocaleCopy

@@ -1,11 +1,17 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { version } from '../../package.json'
 import type { ReleaseCodename, SourceFormat } from '../features/sources/model'
 import type { SystemArchitecture } from '../features/vendors/model'
+import { readStoredLocale, resolveLocale, LOCALE_STORAGE_KEY, writeStoredLocale, type SupportedLocale } from '../i18n/locales'
+import { sitePath } from '../site/routes'
+import AppDialogs, { type Theme } from './components/AppDialogs.vue'
+import ComboRow from './components/ComboRow.vue'
 import FilesPanel from './components/FilesPanel.vue'
 import SoftwarePicker from './components/SoftwarePicker.vue'
+import { placePopover } from './popover'
 import { reduceWorkbenchState, type WorkbenchAction, type WorkbenchState } from './state'
-import { camelKey, fill } from './text'
+import { camelKey, categoryGroups, fill } from './text'
 import type { WorkbenchHydrationPayload } from './types'
 
 const props = defineProps<{
@@ -110,128 +116,349 @@ const toggleRepository = (id: string, checked: boolean): void => {
       : state.value.repositories.filter(repository => repository !== id),
   })
 }
+
+
+const shell = computed(() => copy.value.shell)
+const COMPONENT_HINTS: Readonly<Record<string, keyof WorkbenchHydrationPayload['copy']['shell']>> = {
+  'main': 'mainHint', 'contrib': 'contribHint', 'non-free': 'nonFreeHint', 'non-free-firmware': 'firmwareHint',
+}
+const SUITES = [
+  { value: 'security', key: 'includeSecurity' },
+  { value: 'updates', key: 'includeUpdates' },
+  { value: 'backports', key: 'includeBackports' },
+] as const
+
+const categories = computed(() => categoryGroups(props.initialState.manifest.products, ui.value.categories, props.initialState.locale))
+const PAGES = ['system', 'all', 'selected'] as const
+const pageOrder = computed(() => [...PAGES, ...categories.value.map(group => group.category)])
+
+const page = ref('system')
+const query = ref('')
+const searchOpen = ref(false)
+const sidebarOpen = ref(false)
+const view = computed(() => query.value.trim() ? 'search' : page.value)
+const isSoftware = computed(() => view.value !== 'system' && view.value !== 'review')
+
+const title = computed(() => {
+  if (view.value === 'search') return ui.value.vendor.searchLabel
+  const fixed: Record<string, string> = { system: shell.value.system, all: shell.value.all, selected: shell.value.selected, review: shell.value.review }
+  return fixed[view.value] ?? categories.value.find(group => group.category === view.value)?.title ?? view.value
+})
+
+const picked = (category?: string): number => category === undefined
+  ? state.value.repositories.length
+  : categories.value.find(group => group.category === category)!.products.filter(product => state.value.repositories.includes(product.id)).length
+
+const reviewLabel = computed(() => picked() ? `${shell.value.review} (${picked()})` : shell.value.review)
+
+const element = (selector: string): HTMLElement | null => document.querySelector<HTMLElement>(selector)
+
+const isNarrow = (): boolean => window.matchMedia?.('(max-width: 720px)').matches ?? false
+
+const setSidebar = async (open: boolean): Promise<void> => {
+  sidebarOpen.value = open && isNarrow()
+  await nextTick()
+  if (sidebarOpen.value || (open && !isNarrow())) element('.sidenav [aria-current], .sidenav a')?.focus()
+  else element('.back')?.focus()
+}
+
+const closeSearch = (): void => {
+  searchOpen.value = false
+  query.value = ''
+}
+
+const openSearch = async (): Promise<void> => {
+  searchOpen.value = true
+  sidebarOpen.value = false
+  await nextTick()
+  element('#software-search')?.focus()
+}
+
+const go = async (next: string): Promise<void> => {
+  const fromOverlay = sidebarOpen.value
+  page.value = next
+  closeSearch()
+  sidebarOpen.value = false
+  feedback.value = null
+  await nextTick()
+  element('#content')?.scrollTo?.(0, 0)
+  if (fromOverlay) element('.back')?.focus()
+}
+
+const openDialog = (id: string): void => {
+  element('#menu')?.hidePopover?.()
+  if (!document.querySelector('dialog[open]')) (element(`#${id}`) as HTMLDialogElement).showModal()
+}
+
+const onQueryInput = (event: Event): void => {
+  query.value = (event.currentTarget as unknown as { value: string }).value
+}
+
+// Toast for copy and download results.
+const feedback = ref<{ kind: 'success' | 'error', message: string } | null>(null)
+
+const theme = ref<Theme>('system')
+// The root page has no locale of its own; every other page is the language it was opened in.
+const isRoot = props.initialState.path === props.initialState.basePath
+const language = ref<SupportedLocale | 'system'>(isRoot ? 'system' : props.initialState.locale)
+const THEME_STORAGE_KEY = 'debgen.theme'
+
+const storage = (): Storage | null => {
+  try {
+    return window.localStorage
+  } catch {
+    return null
+  }
+}
+
+const applyTheme = (next: Theme): void => {
+  theme.value = next
+  if (next === 'system') delete document.documentElement.dataset.theme
+  else document.documentElement.dataset.theme = next
+}
+
+const setTheme = (next: Theme): void => {
+  applyTheme(next)
+  try {
+    storage()?.setItem(THEME_STORAGE_KEY, next)
+  } catch { /* blocked storage: the choice lasts for this visit */ }
+}
+
+const setLanguage = (next: SupportedLocale | 'system'): void => {
+  language.value = next
+  if (next !== 'system') {
+    writeStoredLocale(storage(), next)
+    return
+  }
+  try {
+    storage()?.removeItem(LOCALE_STORAGE_KEY)
+  } catch { /* nothing was stored */ }
+}
+
+const restorePreferences = (): void => {
+  let stored: string | null = null
+  try {
+    stored = storage()?.getItem(THEME_STORAGE_KEY) ?? null
+  } catch { /* blocked storage: follow the system */ }
+  if (stored === 'light' || stored === 'dark') applyTheme(stored)
+  if (!isRoot) return
+  const locale = resolveLocale(readStoredLocale(storage()), navigator.languages)
+  const chosen = readStoredLocale(storage())
+  if (chosen !== null) language.value = locale
+  if (locale !== props.initialState.locale) window.location.replace(`${props.initialState.basePath}${sitePath(locale).slice(1)}`)
+}
+
+const isTypingTarget = (target: EventTarget | null): boolean => {
+  if (!(target instanceof HTMLElement)) return false
+  if (target instanceof HTMLInputElement) return target.type !== 'checkbox' && target.type !== 'radio'
+  return target.isContentEditable || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA'
+}
+
+const onKeydown = (event: KeyboardEvent): void => {
+  if (document.querySelector('dialog[open]')) return
+  const target = event.target instanceof Element ? event.target : null
+  if (target?.closest('[popover]')) return
+  // AltGr reports Ctrl+Alt on Windows and some layouts need it to type "/".
+  const altGraph = event.getModifierState('AltGraph')
+  const control = !altGraph && !event.altKey && (event.ctrlKey || event.metaKey)
+  const alt = !altGraph && event.altKey && !event.ctrlKey && !event.metaKey
+  const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
+  let action: (() => unknown) | undefined
+
+  if (control && event.key === 'f') action = openSearch
+  else if (control && (event.key === '?' || event.key === '/')) action = () => openDialog('keys')
+  else if (control && event.key === ',') action = () => openDialog('prefs')
+  else if (control && event.key === 'Enter') action = () => go('review')
+  else if (alt && ['1', '2', '3'].includes(event.key)) action = () => go(PAGES[Number(event.key) - 1]!)
+  else if (alt && event.key === 'ArrowLeft') action = () => setSidebar(true)
+  else if (alt && step) {
+    const order = pageOrder.value
+    action = () => go(order[(order.indexOf(page.value) + step + order.length) % order.length]!)
+  } else if (step && !alt && !control && target?.matches('.switch')) {
+    const switches = [...document.querySelectorAll<HTMLElement>('.switch:enabled')].filter(node => !node.closest('.is-off'))
+    action = () => switches[switches.indexOf(target as HTMLElement) + step]?.focus()
+  } else if (event.key === '/' && !control && !alt && !event.metaKey && !isTypingTarget(event.target)) action = openSearch
+  else if (event.key === 'Escape' && sidebarOpen.value) action = () => setSidebar(false)
+  else if (event.key === 'Escape' && searchOpen.value) {
+    action = () => {
+      closeSearch()
+      element('.search-toggle')?.focus()
+    }
+  }
+
+  if (!action) return
+  event.preventDefault()
+  void action()
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  restorePreferences()
+})
+onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <main class="workbench" tabindex="-1">
-    <section class="hero">
-      <h1>{{ heroParts[0] }}<span class="hero__release">{{ state.release }}</span>{{ heroParts.slice(1).join(state.release) }}</h1>
-      <p class="hero__lead">{{ copy.hero.lead }}</p>
-    </section>
+  <div class="split" :class="{ 'show-sidebar': sidebarOpen }">
+    <div v-if="sidebarOpen" class="scrim" @click="setSidebar(false)" />
 
-    <form
-      id="setup"
-      class="setup"
-      :action="initialState.path"
-      method="get"
-      autocomplete="off"
-      @submit.prevent
-    >
-      <section class="card system" aria-labelledby="system-title">
-        <div class="system__choices">
-          <h2 id="system-title">{{ copy.sections.system }}</h2>
-          <fieldset class="chips">
-            <legend>{{ ui.controls.fields.release }}</legend>
-            <label v-for="release in initialState.manifest.releases" :key="release.codename" class="chip">
-              <input
-                type="radio"
-                name="release"
-                :value="release.codename"
-                :checked="state.release === release.codename"
-                @change="setSystem({ release: release.codename })"
-              >
-              <span>{{ release.codename }} <small>{{ statusLabel(release.status) }}</small></span>
-            </label>
-          </fieldset>
-          <fieldset class="chips">
-            <legend>{{ ui.controls.fields.architecture }}</legend>
-            <label v-for="architecture in ARCHITECTURES" :key="architecture" class="chip">
-              <input
-                type="radio"
-                name="architecture"
-                :value="architecture"
-                :checked="state.architecture === architecture"
-                @change="setSystem({ architecture })"
-              >
-              <span>{{ ui.controls.architectures[architecture] }}</span>
-            </label>
-          </fieldset>
-          <fieldset v-if="currentRelease.formats.length > 1" class="chips">
-            <legend>{{ ui.controls.fields.format }}</legend>
-            <label v-for="format in currentRelease.formats" :key="format" class="chip">
-              <input
-                type="radio"
-                name="format"
-                :value="format"
-                :checked="state.format === format"
-                @change="setSystem({ format })"
-              >
-              <span>{{ ui.controls.formats[format] }}</span>
-            </label>
-          </fieldset>
-        </div>
+    <aside class="pane sidebar">
+      <header class="headerbar">
+        <span><img class="logo" alt="" :src="`${initialState.basePath}favicon.svg`"></span>
+        <strong class="headerbar__title">DebGen</strong>
+        <span><button type="button" class="btn flat" popovertarget="menu" :aria-label="shell.menu" :title="shell.menu"><span class="sym sym--menu" aria-hidden="true" /></button></span>
+      </header>
+      <nav class="sidenav scroll" :aria-label="shell.sections">
+        <a v-for="id in PAGES" :key="id" :href="id === 'system' ? '#page-system' : '#page-software'" :data-page="id" :aria-current="page === id ? 'page' : undefined" @click.prevent="go(id)">
+          <span class="sym" :class="`sym--${id}`" aria-hidden="true" />
+          <span>{{ shell[id] }}</span>
+          <span v-if="id === 'all'" class="count">{{ initialState.manifest.products.length }}</span>
+          <span v-else-if="id === 'selected' && picked()" class="count">{{ picked() }}</span>
+        </a>
+        <h2>{{ shell.software }}</h2>
+        <a v-for="group in categories" :key="group.category" href="#page-software" :data-page="group.category" :aria-current="page === group.category ? 'page' : undefined" @click.prevent="go(group.category)">
+          <span class="sym" :class="`sym--${group.category}`" aria-hidden="true" />
+          <span>{{ group.title }}</span>
+          <span v-if="picked(group.category)" class="count">{{ picked(group.category) }}</span>
+        </a>
+      </nav>
+      <footer>DebGen {{ version }}</footer>
+    </aside>
 
-        <div class="system__debian">
-          <fieldset class="switches">
-            <legend>{{ ui.controls.groups.additionalSuites }}</legend>
-            <label class="switch">
-              <input type="checkbox" role="switch" name="suite" value="security" :checked="state.includeSecurity" :disabled="!currentRelease.capabilities.security" @change="setOfficialSources({ includeSecurity: checkedOf($event) })">
-              {{ ui.controls.options.security }}
-            </label>
-            <label class="switch">
-              <input type="checkbox" role="switch" name="suite" value="updates" :checked="state.includeUpdates" :disabled="!currentRelease.capabilities.updates" @change="setOfficialSources({ includeUpdates: checkedOf($event) })">
-              {{ ui.controls.options.updates }}
-            </label>
-            <label class="switch">
-              <input type="checkbox" role="switch" name="suite" value="backports" :checked="state.includeBackports" :disabled="!currentRelease.capabilities.backports" @change="setOfficialSources({ includeBackports: checkedOf($event) })">
-              {{ ui.controls.options.backports }}
-            </label>
-          </fieldset>
-          <p v-if="availabilityNote" class="hint">{{ availabilityNote }}</p>
-          <p v-if="showI386Note" class="hint">{{ ui.controls.availability.i386 }}</p>
-          <fieldset class="switches">
-            <legend>{{ ui.controls.groups.repositoryComponents }}</legend>
-            <label v-for="component in currentRelease.components" :key="component" class="switch">
-              <input
-                type="checkbox"
-                role="switch"
-                name="component"
-                :value="component"
-                :checked="state.components.includes(component)"
-                :disabled="component === 'main'"
-                @change="setComponent(component, $event)"
-              >
-              {{ componentLabel(component) }}
-            </label>
-          </fieldset>
-          <fieldset class="switches">
-            <legend>{{ ui.controls.groups.packageIndexes }}</legend>
-            <label class="switch">
-              <input type="checkbox" role="switch" name="source" value="1" :checked="state.includeSource" @change="setOfficialSources({ includeSource: checkedOf($event) })">
-              {{ ui.controls.options.sourcePackages }}
-            </label>
-          </fieldset>
-        </div>
-      </section>
-
-      <div class="notice-region" role="status" aria-live="polite">
-        <p v-if="removalNotice" class="notice">{{ removalNotice }}</p>
+    <main class="workbench pane" tabindex="-1" :inert="sidebarOpen">
+      <header class="headerbar">
+        <span><button type="button" class="btn flat back" :aria-label="shell.sidebar" :aria-expanded="sidebarOpen" @click="setSidebar(true)"><span class="sym sym--sidebar" aria-hidden="true" /></button></span>
+        <p class="headerbar__title">{{ title }}</p>
+        <span>
+          <button type="button" class="btn flat search-toggle" :aria-label="ui.vendor.searchLabel" :title="`${ui.vendor.searchLabel} (Ctrl+F)`" :aria-pressed="searchOpen" @click="searchOpen ? closeSearch() : openSearch()"><span class="sym sym--search" aria-hidden="true" /></button>
+          <button type="button" class="btn suggested review-button" :class="{ 'is-off': view === 'review' }" @click="go('review')">{{ reviewLabel }}</button>
+        </span>
+      </header>
+      <div class="searchbar" :class="{ 'is-off': !searchOpen }">
+        <label for="software-search" class="visually-hidden">{{ ui.vendor.searchLabel }}</label>
+        <input id="software-search" type="search" name="q" :placeholder="ui.vendor.searchPlaceholder" autocomplete="off" :value="query" @input="onQueryInput">
       </div>
 
-      <div class="workspace">
-        <SoftwarePicker
-          :copy="copy"
-          :locale="initialState.locale"
-          :products="initialState.manifest.products"
-          :state="state"
-          @toggle="toggleRepository"
-        />
-        <FilesPanel
-          :copy="copy"
-          :locale="initialState.locale"
-          :state="state"
-        />
+      <form id="setup" class="setup scroll" :action="initialState.path" method="get" autocomplete="off" @submit.prevent>
+        <div id="content" class="clamp">
+          <div class="notice-region" role="status" aria-live="polite">
+            <p v-if="removalNotice" class="notice">{{ removalNotice }}</p>
+          </div>
+
+          <div id="page-system" class="system" :class="{ 'is-off': view !== 'system' }">
+            <div class="hero">
+              <h1>{{ heroParts[0] }}<span class="hero__release">{{ state.release }}</span>{{ heroParts.slice(1).join(state.release) }}</h1>
+              <p>{{ copy.hero.lead }}</p>
+            </div>
+
+            <section class="group" aria-labelledby="system-title">
+              <h2 id="system-title">{{ copy.sections.system }}</h2>
+              <ul class="boxed">
+                <ComboRow id="combo-release" :label="ui.controls.fields.release" :value="state.release">
+                  <template #sub>{{ statusLabel(currentRelease.status) }} · <code>cat /etc/os-release</code></template>
+                  <label v-for="release in initialState.manifest.releases" :key="release.codename" class="item">
+                    <span>{{ release.codename }} <small>{{ statusLabel(release.status) }}</small></span>
+                    <input type="radio" name="release" :value="release.codename" :checked="state.release === release.codename" @change="setSystem({ release: release.codename })">
+                    <span class="sym sym--selected" aria-hidden="true" />
+                  </label>
+                </ComboRow>
+                <ComboRow id="combo-architecture" :label="ui.controls.fields.architecture" :value="state.architecture">
+                  <template #sub><code>dpkg --print-architecture</code></template>
+                  <label v-for="architecture in ARCHITECTURES" :key="architecture" class="item">
+                    <span>{{ ui.controls.architectures[architecture] }}</span>
+                    <input type="radio" name="architecture" :value="architecture" :checked="state.architecture === architecture" @change="setSystem({ architecture })">
+                    <span class="sym sym--selected" aria-hidden="true" />
+                  </label>
+                </ComboRow>
+                <ComboRow v-if="currentRelease.formats.length > 1" id="combo-format" :label="ui.controls.fields.format" :value="ui.controls.formats[state.format]">
+                  <label v-for="format in currentRelease.formats" :key="format" class="item">
+                    <span>{{ ui.controls.formats[format] }}</span>
+                    <input type="radio" name="format" :value="format" :checked="state.format === format" @change="setSystem({ format })">
+                    <span class="sym sym--selected" aria-hidden="true" />
+                  </label>
+                </ComboRow>
+              </ul>
+            </section>
+            <p v-if="showI386Note" class="hint">{{ ui.controls.availability.i386 }}</p>
+
+            <fieldset class="group">
+              <legend class="visually-hidden">{{ ui.controls.groups.repositoryComponents }}</legend>
+              <h2 aria-hidden="true">{{ ui.controls.groups.repositoryComponents }}</h2>
+              <ul class="boxed">
+                <li v-for="component in currentRelease.components" :key="component">
+                  <label class="row">
+                    <span class="row__title">{{ componentLabel(component) }}<small>{{ shell[COMPONENT_HINTS[component]!] }}</small></span>
+                    <input type="checkbox" role="switch" class="switch" name="component" :value="component" :checked="state.components.includes(component)" :disabled="component === 'main'" @change="setComponent(component, $event)">
+                  </label>
+                </li>
+              </ul>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend class="visually-hidden">{{ ui.controls.groups.additionalSuites }}</legend>
+              <h2 aria-hidden="true">{{ ui.controls.groups.additionalSuites }}</h2>
+              <ul class="boxed">
+                <li v-for="suite in SUITES" :key="suite.value">
+                  <label class="row" :class="{ off: !currentRelease.capabilities[suite.value] }">
+                    <span class="row__title">{{ ui.controls.options[suite.value] }}<small>{{ state.release }}-{{ suite.value }}</small></span>
+                    <input type="checkbox" role="switch" class="switch" name="suite" :value="suite.value" :checked="state[suite.key]" :disabled="!currentRelease.capabilities[suite.value]" @change="setOfficialSources({ [suite.key]: checkedOf($event) })">
+                  </label>
+                </li>
+                <li>
+                  <label class="row">
+                    <span class="row__title">{{ ui.controls.options.sourcePackages }}<small>deb-src</small></span>
+                    <input type="checkbox" role="switch" class="switch" name="source" value="1" :checked="state.includeSource" @change="setOfficialSources({ includeSource: checkedOf($event) })">
+                  </label>
+                </li>
+              </ul>
+            </fieldset>
+            <p v-if="availabilityNote" class="hint">{{ availabilityNote }}</p>
+          </div>
+
+          <SoftwarePicker
+            id="page-software"
+            :class="{ 'is-off': !isSoftware }"
+            :copy="copy"
+            :locale="initialState.locale"
+            :products="initialState.manifest.products"
+            :state="state"
+            :view="view"
+            :query="query"
+            @toggle="toggleRepository"
+          />
+          <FilesPanel
+            id="page-review"
+            :class="{ 'is-off': view !== 'review' }"
+            :copy="copy"
+            :locale="initialState.locale"
+            :state="state"
+            :products="initialState.manifest.products"
+            @feedback="feedback = $event"
+            @remove="toggleRepository($event, false)"
+            @go="go"
+          />
+        </div>
+      </form>
+
+      <p class="toast" :role="feedback?.kind === 'error' ? 'alert' : 'status'">{{ feedback?.message }}</p>
+      <div class="bottombar" :class="{ 'is-off': view === 'review' }">
+        <button type="button" class="btn suggested pill" @click="go('review')">{{ reviewLabel }}</button>
       </div>
-    </form>
-  </main>
+    </main>
+
+    <div id="menu" popover="auto" class="popover" @toggle="placePopover">
+      <button type="button" class="item" data-dialog="prefs" @click="openDialog('prefs')"><span>{{ shell.preferences }}</span><kbd>Ctrl ,</kbd></button>
+      <button type="button" class="item" data-dialog="keys" @click="openDialog('keys')"><span>{{ shell.shortcuts }}</span><kbd>Ctrl ?</kbd></button>
+      <button type="button" class="item" data-dialog="about" @click="openDialog('about')"><span>{{ shell.about }}</span></button>
+    </div>
+    <AppDialogs
+      :copy="copy"
+      :locale="initialState.locale"
+      :base-path="initialState.basePath"
+      :theme="theme"
+      :language="language"
+      @theme="setTheme"
+      @language="setLanguage"
+    />
+  </div>
 </template>

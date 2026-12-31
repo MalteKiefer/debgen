@@ -4,6 +4,8 @@
 
 ### Added
 
+- GNOME style interface: sidebar with categories, system, software, selection and review pages, search, keyboard shortcuts, and a layout for narrow screens.
+- Style preference (follow system, light, dark) and language preference (follow system or a fixed language).
 - Claude Code, Claude Desktop, Mattermost Desktop, Bruno, electerm, Freelens, Tabby, Throne, Yazi and Zettlr.
 - JDK 25 from Azul Zulu and BellSoft Liberica.
 - arm64 for Google Chrome and TeamViewer; trixie for NetBird and Microsoft OpenJDK 25.
@@ -16,6 +18,9 @@
 
 ### Changed
 
+- The version is 1.0.0 and is shown in the sidebar and the About dialog.
+- The root page now opens the stored or browser language; `/en/` and the other language pages are unchanged.
+- Web fonts were removed in favor of system fonts.
 - Removed the unused Vuetify app and its dependencies.
 
 ### Fixed

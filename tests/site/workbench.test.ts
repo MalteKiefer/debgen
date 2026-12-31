@@ -5,7 +5,6 @@ import { RELEASES } from '../../src/features/sources/releases'
 import { SUPPORTED_LOCALES } from '../../src/i18n/locales'
 import { getSiteCopyForBuild, type SiteCopy } from '../../src/site/locales'
 import { renderWorkbenchPage } from '../../src/site/pages/workbench'
-import { renderIcon } from '../../src/site/icons'
 import { renderDocument } from '../../src/site/render'
 import { sitePath } from '../../src/site/routes'
 import { renderWorkbenchApp } from '../../src/workbench/server'
@@ -51,11 +50,12 @@ describe('Workbench page', () => {
     const html = await renderPage()
 
     expect(html).toContain('<a class="skip-link" href="#setup">Skip to setup</a>')
-    expect(html).toContain('<header class="site-header">')
-    expect(html).toContain('<main class="workbench" tabindex="-1">')
-    expect(html).toContain('<form id="setup" class="setup" action="/en/" method="get" autocomplete="off">')
+    expect(html).toContain('<header class="headerbar">')
+    expect(html).toContain('<aside class="pane sidebar">')
+    expect(html).toContain('<main class="workbench pane" tabindex="-1">')
+    expect(html).toContain('<form id="setup" class="setup scroll" action="/en/" method="get" autocomplete="off">')
     expect(html).toContain('<noscript>')
-    expect(html).toContain('<footer class="site-footer">')
+    expect(html).toContain('<footer>DebGen ')
     for (const heading of Object.values(en.sections)) expect(html).toContain(`>${heading}</h2>`)
     expect(html).toContain('<script type="module" src="/assets/client-test.js" defer></script>')
     expect(html).not.toMatch(/<script[^>]+src="(?:https?:)?\/\//u)
@@ -94,8 +94,8 @@ describe('Workbench page', () => {
   it('links utilities to published documentation and the concrete API catalog', async () => {
     const html = await renderPage()
 
-    expect(html).toContain('<a href="https://github.com/MalteKiefer/debgen#readme">Docs</a>')
-    expect(html).toContain('<a href="/api/v1/catalog.json">API</a>')
+    expect(html).toMatch(/<a class="row" href="https:\/\/github\.com\/MalteKiefer\/debgen#readme"[^>]*><span class="row__title">Docs</u)
+    expect(html).toMatch(/<a class="row" href="\/api\/v1\/catalog\.json"[^>]*><span class="row__title">API</u)
   })
 
   it('localizes the page and links every supported language natively', async () => {
@@ -103,12 +103,11 @@ describe('Workbench page', () => {
 
     expect(html).toContain(`>${de.sections.software}</h2>`)
     expect(html).toContain(`<legend>${de.ui.controls.fields.architecture}</legend>`)
-    expect(html).toContain('<details class="language-control">')
     for (const locale of SUPPORTED_LOCALES) {
       const current = locale === 'de' ? ' aria-current="page"' : ''
-      expect(html).toContain(`<a href="${sitePath(locale)}" hreflang="${locale}" lang="${locale}"${current}>${de.ui.locale.names[locale]}</a>`)
+      expect(html).toContain(`<a class="item" href="${sitePath(locale)}" hreflang="${locale}" lang="${locale}"${current}><span>${de.ui.locale.names[locale]}</span>`)
     }
-    expect(html.match(/aria-current="page"/gu)).toHaveLength(1)
+    expect(html.match(/hreflang="[^"]+" lang="[^"]+" aria-current="page"/gu)).toHaveLength(1)
   })
 
   it('escapes localized copy before placing it in text and attributes', async () => {
@@ -124,20 +123,22 @@ describe('Workbench page', () => {
     expect(html).not.toContain('<img src=x onerror=alert(1)>')
   })
 
-  it('renders only the small local decorative SVG allowlist', () => {
-    expect(renderIcon('search')).toMatch(/^<svg aria-hidden="true"/u)
-    expect(renderIcon('external')).toContain('<path')
-    expect(renderIcon('check')).not.toContain('<use')
-    expect(() => (renderIcon as (name: string) => string)('mdi-menu')).toThrow('Unknown Workbench icon')
+  it('has a local icon for every sidebar entry and embeds them as data URIs only', () => {
+    const css = readFileSync(resolve('src/site/styles/workbench.css'), 'utf8')
+    const icons = new Set(DEFAULT_WORKBENCH_MANIFEST.products.map(product => product.category as string))
+
+    for (const name of [...icons, 'system', 'all', 'selected', 'menu', 'search', 'sidebar', 'down', 'close', 'copy', 'report']) {
+      expect(css).toContain(`.sym--${name} { --icon: url("data:image/svg+xml,`)
+    }
+    expect([...css.matchAll(/url\("([^"]+)"\)/gu)].filter(match => !match[1]!.startsWith('data:image/svg+xml,'))).toEqual([])
   })
 
-  it('self-hosts its fonts and keeps focus and motion safeguards', () => {
+  it('uses system fonts and keeps focus and motion safeguards', () => {
     const css = readFileSync(resolve('src/site/styles/workbench.css'), 'utf8')
-    const urls = [...css.matchAll(/url\("([^"]+)"\)/gu)].map(match => match[1])
 
-    expect(urls.length).toBeGreaterThan(0)
-    expect(urls.every(url => /^fonts\/[a-z-]+\.woff2$/u.test(url!))).toBe(true)
+    expect(css).not.toContain('@font-face')
     expect(css).not.toContain('@import')
+    expect(css).toContain('"Adwaita Sans"')
     expect(css).toContain('color-scheme: light')
     expect(css).toContain(':focus-visible')
     expect(css).toContain('prefers-reduced-motion: reduce')
