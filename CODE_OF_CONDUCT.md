@@ -22,7 +22,7 @@ This Code of Conduct applies in project spaces and when someone is representing 
 
 ## Reporting
 
-Report concerns privately to the repository owner through the [GitHub profile](https://github.com/MalteKiefer). Do not post sensitive details in a public issue. Reports will be handled with discretion and reviewed fairly.
+Report concerns privately to the repository owner through the [private report form](https://github.com/MalteKiefer/debgen/security/advisories/new). Do not post sensitive details in a public issue. Reports will be handled with discretion and reviewed fairly.
 
 ## Attribution
 

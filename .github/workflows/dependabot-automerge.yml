@@ -1,0 +1,51 @@
+# Patch and minor updates merge themselves once every required check passed.
+# Major updates stay open for review.
+name: Dependabot auto-merge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    name: Auto-merge
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # merge
+      pull-requests: write # arm auto-merge
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+    steps:
+      - name: Fetch Dependabot metadata
+        id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      # Without required checks, --auto merges at once.
+      - name: Require status checks on the base branch
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/rules/branches/$BASE" \
+            --jq 'any(.[]; .type == "required_status_checks")')" = true
+
+      - name: Enable auto-merge for patch and minor updates
+        if: >-
+          steps.meta.outputs.update-type == 'version-update:semver-patch' ||
+          steps.meta.outputs.update-type == 'version-update:semver-minor'
+        run: gh pr merge --auto --squash "$PR_URL"
+
+      # A grouped pull request can grow from minor to major.
+      - name: Disarm auto-merge for major updates
+        if: steps.meta.outputs.update-type == 'version-update:semver-major'
+        run: gh pr merge --disable-auto "$PR_URL" || true

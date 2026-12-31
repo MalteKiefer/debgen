@@ -19,7 +19,7 @@ export const interfaceEn = {
   },
   controls: {
     title: 'Configure package sources',
-    releaseStatus: { stable: 'stable', oldstableLts: 'previous stable release / LTS', oldoldstableLts: 'older stable release / LTS', testing: 'testing', unstable: 'unstable' },
+    releaseStatus: { stable: 'stable', oldstableLts: 'previous stable release / LTS', oldoldstableEol: 'older release / end of life', testing: 'testing', unstable: 'unstable' },
     fields: { release: 'Debian release', architecture: 'Architecture', format: 'Output format' },
     architectures: { amd64: 'amd64 (64-bit PC)', arm64: 'arm64 (64-bit ARM)', armhf: 'armhf (32-bit ARM)', i386: 'i386 (32-bit PC)' },
     formats: { deb822: 'DEB822 (.sources)', legacy: 'Classic sources.list (.list, deprecated)' },
@@ -144,7 +144,7 @@ export const interfaceDe = {
   system: { eyebrow: 'Schritt 1 von 3', heading: 'Debian-System', description: 'Lege Debian-Version, Architektur und die gewünschten Paketquellen fest.', currentSystem: 'Aktuelles System' },
   controls: {
     title: 'Paketquellen konfigurieren',
-    releaseStatus: { stable: 'stabil', oldstableLts: 'vorherige stabile Version / LTS', oldoldstableLts: 'ältere stabile Version / LTS', testing: 'Testversion', unstable: 'instabil' },
+    releaseStatus: { stable: 'stabil', oldstableLts: 'vorherige stabile Version / LTS', oldoldstableEol: 'ältere Version / Support beendet', testing: 'Testversion', unstable: 'instabil' },
     fields: { release: 'Debian-Version', architecture: 'Architektur', format: 'Ausgabeformat' },
     architectures: { amd64: 'amd64 (64-Bit-PC)', arm64: 'arm64 (64-Bit-ARM)', armhf: 'armhf (32-Bit-ARM)', i386: 'i386 (32-Bit-PC)' },
     formats: { deb822: 'DEB822 (.sources)', legacy: 'Klassische sources.list (.list, veraltet)' },

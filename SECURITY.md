@@ -6,7 +6,7 @@ Security fixes are applied to the current `master` branch. The deployed GitHub P
 
 ## Reporting a vulnerability
 
-Please report a suspected vulnerability privately through [GitHub Private Vulnerability Reporting](https://github.com/MalteKiefer/debgen/security/advisories/new). If private reporting is unavailable, contact the repository owner through the [GitHub profile](https://github.com/MalteKiefer). Do not open a public issue for security-sensitive findings.
+Please report a suspected vulnerability privately through [GitHub Private Vulnerability Reporting](https://github.com/MalteKiefer/debgen/security/advisories/new). Do not open a public issue for security-sensitive findings.
 
 Include a clear description, affected component or generated artifact, reproduction steps, impact, and any proof of concept that is safe to share. Do not include credentials, private keys, access tokens, or unnecessary personal data.
 

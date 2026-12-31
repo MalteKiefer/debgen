@@ -106,11 +106,13 @@ function riskNotes(product: VendorProduct, source: RepositorySource): readonly s
 function sourceContent(source: RepositorySource, config: VendorGenerationConfig): string {
   const location = locationFor(source, config)
   const keyringPaths = keysFor(source, config.release).map((key) => key.keyringPath)
+  // Valve ships the Steam client's 32-bit libraries only in the i386 index.
+  const architectures = source.id === 'steam' ? `${config.architecture} i386` : config.architecture
   return trailing([
     'Types: deb',
     `URIs: ${location.uri}`,
     `Suites: ${location.suite}`,
-    `Architectures: ${config.architecture}`,
+    `Architectures: ${architectures}`,
     ...(location.suite.endsWith('/') ? [] : [`Components: ${location.components.join(' ')}`]),
     `Signed-By: ${keyringPaths.join(' ')}`,
   ].join('\n'))
@@ -241,16 +243,12 @@ export function generateRepositoryArtifacts(config: VendorGenerationConfig): Gen
 
 function packageCommand(products: readonly VendorProduct[]): string {
   const packages = [...new Set(products.flatMap((product) => product.packages))].sort(compare)
-  return packages.length ? `apt-get install -y -- ${packages.map(quote).join(' ')}\n` : ''
-}
-function legacyPackageCommand(products: readonly VendorProduct[]): string {
-  const packages = products.flatMap((product) => product.packages)
-  return packages.length ? `apt-get install -y -- ${packages.map(quote).join(' ')}\n` : ''
+  return packages.length ? `apt-get install -y --no-remove -- ${packages.map(quote).join(' ')}\n` : ''
 }
 export function generatePackageInstallCommand(config: VendorGenerationConfig): string { const catalog = generationCatalog(config); return packageCommand(selectedProducts(config, catalog.products)) }
 function keyCommands(key: RepositoryKey, productName: string, index: number): string[] {
   const lines = [`# Signing key for ${comment(productName)}`, ...(key.fingerprints.length ? [] : ['# WARNING: no published fingerprint; this key is trusted on first use over HTTPS.']), `temporary_key="$temporary_directory/key-${index}"`, `curl --fail --location --proto '=https' --tlsv1.2 --output "$temporary_key" ${quote(key.url)}`]
-  if (key.fingerprints.length) { const expected = key.fingerprints.map(normalizeOpenPgpFingerprint).sort(compare).join('\n'); lines.push(`expected_fingerprints=${quote(expected)}`, 'key_metadata="$(gpg --show-keys --with-colons "$temporary_key")"', 'actual_fingerprints="$(printf \'%s\\n\' "$key_metadata" | awk -F: \'$1 == "pub" { want_fingerprint = 1; next } $1 == "sub" { want_fingerprint = 0 } $1 == "fpr" && want_fingerprint { print toupper($10); want_fingerprint = 0 }\' | LC_ALL=C sort -u)"', 'if [ "$actual_fingerprints" != "$expected_fingerprints" ]; then', '  echo "The signing key fingerprints do not match the expected values." >&2', '  exit 1', 'fi') }
+  if (key.fingerprints.length) { const expected = key.fingerprints.map(normalizeOpenPgpFingerprint).sort(compare).join('\n'); lines.push(`expected_fingerprints=${quote(expected)}`, 'key_metadata="$(gpg --show-keys --with-colons "$temporary_key")"', 'actual_fingerprints="$(printf \'%s\\n\' "$key_metadata" | awk -F: \'$1 == "pub" || $1 == "sec" { want_fingerprint = 1; next } $1 == "sub" || $1 == "ssb" { want_fingerprint = 0 } $1 == "fpr" && want_fingerprint { print toupper($10); want_fingerprint = 0 }\' | LC_ALL=C sort -u)"', 'if [ "$actual_fingerprints" != "$expected_fingerprints" ]; then', '  echo "The signing key fingerprints do not match the expected values." >&2', '  exit 1', 'fi') }
   if (key.keyringPath.endsWith('.gpg')) lines.push('if grep -q -- \'-----BEGIN PGP PUBLIC KEY BLOCK-----\' "$temporary_key"; then', `  dearmored_key="$temporary_directory/key-${index}.gpg"`, '  gpg --dearmor --yes --output "$dearmored_key" "$temporary_key"', `  install -m 0644 "$dearmored_key" ${quote(key.keyringPath)}`, 'else', `  install -m 0644 "$temporary_key" ${quote(key.keyringPath)}`, 'fi')
   else lines.push(`install -m 0644 "$temporary_key" ${quote(key.keyringPath)}`)
   return [...lines, '']
@@ -307,7 +305,7 @@ function auxiliaryTrustCommands(sources: readonly RepositorySource[]): string[] 
         lines.push(
           `expected_fingerprints=${quote(normalizeOpenPgpFingerprint(file.fingerprint))}`,
           'auxiliary_key_metadata="$(gpg --show-keys --with-colons "$temporary_auxiliary")"',
-          'actual_fingerprints="$(printf \'%s\\n\' "$auxiliary_key_metadata" | awk -F: \'$1 == "pub" { want_fingerprint = 1; next } $1 == "sub" { want_fingerprint = 0 } $1 == "fpr" && want_fingerprint { print toupper($10); want_fingerprint = 0 }\' | LC_ALL=C sort -u)"',
+          'actual_fingerprints="$(printf \'%s\\n\' "$auxiliary_key_metadata" | awk -F: \'$1 == "pub" || $1 == "sec" { want_fingerprint = 1; next } $1 == "sub" || $1 == "ssb" { want_fingerprint = 0 } $1 == "fpr" && want_fingerprint { print toupper($10); want_fingerprint = 0 }\' | LC_ALL=C sort -u)"',
           'if [ "$actual_fingerprints" != "$expected_fingerprints" ]; then',
           '  echo "The auxiliary trust file fingerprint does not match the expected value." >&2',
           '  exit 1',
@@ -335,12 +333,6 @@ export function generateInstallScript(config: VendorGenerationConfig, artifacts:
     return riskNotesFor([product], source) ?? []
   }))]
   const hasRepositorySetup = selections.length > 0 || artifacts.length > 0
-  const legacyProduct = products.length === 1 ? products[0] : undefined
-  const usesLegacyAliasArtifact = legacyProduct !== undefined
-    && legacyProduct.sourceId !== null
-    && artifacts.some((artifact) => artifact.filename === `${legacyProduct.id}.sources`
-      && (artifact as GeneratedRepositoryArtifact).sourceId === undefined)
-  const installPackages = usesLegacyAliasArtifact ? legacyPackageCommand(products) : packageCommand(products)
   const repositorySetup = hasRepositorySetup
     ? [
         // Refreshing lists only when prerequisites are missing keeps an unrelated broken source from aborting a repair run.
@@ -366,8 +358,9 @@ export function generateInstallScript(config: VendorGenerationConfig, artifacts:
     ...warnings.map((warning) => `# WARNING: ${comment(warning)}`),
     ...(warnings.length ? [''] : []),
     ...repositorySetup,
+    ...(selections.some(({ source }) => source.id === 'steam') ? ['dpkg --add-architecture i386'] : []),
     'apt-get update',
-    ...(products.length && options.includePackageInstallation !== false ? [installPackages.trimEnd()] : []),
+    ...(products.length && options.includePackageInstallation !== false ? [packageCommand(products).trimEnd()] : []),
   ].join('\n'))
   return { filename: 'install-vendor-repositories.sh', mediaType: 'text/x-shellscript', description: 'Installation steps for the selected vendor sources', content, ...(warnings.length ? { riskNotes: warnings } : {}) }
 }

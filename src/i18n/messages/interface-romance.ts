@@ -6,7 +6,7 @@ export const interfaceEs = {
   system: { eyebrow: 'Paso 1 de 3', heading: 'Sistema Debian', description: 'Elige la versión de Debian, la arquitectura y las fuentes de paquetes que necesitas.', currentSystem: 'Sistema actual' },
   controls: {
     title: 'Configurar fuentes de paquetes',
-    releaseStatus: { stable: 'estable', oldstableLts: 'versión estable anterior / LTS', oldoldstableLts: 'versión estable más antigua / LTS', testing: 'en pruebas', unstable: 'inestable' },
+    releaseStatus: { stable: 'estable', oldstableLts: 'versión estable anterior / LTS', oldoldstableEol: 'versión antigua / sin soporte', testing: 'en pruebas', unstable: 'inestable' },
     fields: { release: 'Versión de Debian', architecture: 'Arquitectura', format: 'Formato de salida' },
     architectures: { amd64: 'amd64 (PC de 64 bits)', arm64: 'arm64 (ARM de 64 bits)', armhf: 'armhf (ARM de 32 bits)', i386: 'i386 (PC de 32 bits)' },
     formats: { deb822: 'DEB822 (.sources)', legacy: 'sources.list clásica (.list, obsoleta)' },
@@ -70,7 +70,7 @@ export const interfaceIt = {
   system: { eyebrow: 'Passaggio 1 di 3', heading: 'Sistema Debian', description: 'Scegli la versione di Debian, l\'architettura e le fonti dei pacchetti necessarie.', currentSystem: 'Sistema attuale' },
   controls: {
     title: 'Configura le fonti dei pacchetti',
-    releaseStatus: { stable: 'stabile', oldstableLts: 'versione stabile precedente / LTS', oldoldstableLts: 'versione stabile più datata / LTS', testing: 'testing', unstable: 'unstable' },
+    releaseStatus: { stable: 'stabile', oldstableLts: 'versione stabile precedente / LTS', oldoldstableEol: 'versione precedente / fine supporto', testing: 'testing', unstable: 'unstable' },
     fields: { release: 'Versione di Debian', architecture: 'Architettura', format: 'Formato di output' },
     architectures: { amd64: 'amd64 (PC a 64 bit)', arm64: 'arm64 (ARM a 64 bit)', armhf: 'armhf (ARM a 32 bit)', i386: 'i386 (PC a 32 bit)' },
     formats: { deb822: 'DEB822 (.sources)', legacy: 'sources.list classico (.list, deprecato)' },
@@ -134,7 +134,7 @@ export const interfaceFr = {
   system: { eyebrow: 'Étape 1 sur 3', heading: 'Système Debian', description: 'Choisissez la version de Debian, l\'architecture et les sources de paquets dont vous avez besoin.', currentSystem: 'Système actuel' },
   controls: {
     title: 'Configurer les sources de paquets',
-    releaseStatus: { stable: 'stable', oldstableLts: 'version stable précédente / LTS', oldoldstableLts: 'ancienne version stable / LTS', testing: 'testing', unstable: 'unstable' },
+    releaseStatus: { stable: 'stable', oldstableLts: 'version stable précédente / LTS', oldoldstableEol: 'ancienne version / fin de vie', testing: 'testing', unstable: 'unstable' },
     fields: { release: 'Version de Debian', architecture: 'Architecture', format: 'Format de sortie' },
     architectures: { amd64: 'amd64 (PC 64 bits)', arm64: 'arm64 (ARM 64 bits)', armhf: 'armhf (ARM 32 bits)', i386: 'i386 (PC 32 bits)' },
     formats: { deb822: 'DEB822 (.sources)', legacy: 'sources.list classique (.list, obsolète)' },
@@ -198,7 +198,7 @@ export const interfacePt = {
   system: { eyebrow: 'Passo 1 de 3', heading: 'Sistema Debian', description: 'Escolha a versão do Debian, a arquitetura e as fontes de pacotes de que necessita.', currentSystem: 'Sistema atual' },
   controls: {
     title: 'Configurar fontes de pacotes',
-    releaseStatus: { stable: 'estável', oldstableLts: 'versão estável anterior / LTS', oldoldstableLts: 'versão estável mais antiga / LTS', testing: 'em testes', unstable: 'instável' },
+    releaseStatus: { stable: 'estável', oldstableLts: 'versão estável anterior / LTS', oldoldstableEol: 'versão antiga / fim de vida', testing: 'em testes', unstable: 'instável' },
     fields: { release: 'Versão do Debian', architecture: 'Arquitetura', format: 'Formato de saída' },
     architectures: { amd64: 'amd64 (PC de 64 bits)', arm64: 'arm64 (ARM de 64 bits)', armhf: 'armhf (ARM de 32 bits)', i386: 'i386 (PC de 32 bits)' },
     formats: { deb822: 'DEB822 (.sources)', legacy: 'sources.list clássica (.list, obsoleta)' },
