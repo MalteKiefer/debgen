@@ -38,7 +38,7 @@ Auxiliary trust files use a closed destination kind, never an arbitrary filesyst
 6. Verify whether the product shares a source before creating a new one. Add source-wide data once and product-specific packages or warnings to the product.
 7. Run focused catalog, compatibility, source, generator, and API tests, then `npm run check`.
 
-## Current 114-product matrix
+## Current 116-product matrix
 
 Columns are product ID, source, package set, supported releases, architectures, support level, provenance, and security-critical status. This is the authoritative maintenance snapshot; changes belong in `src/features/vendors/catalog.ts` and `src/features/vendors/sources.ts` together.
 
@@ -48,7 +48,7 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | brave-browser | brave-browser | brave-browser | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
 | mozilla-firefox | mozilla | firefox | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
-| google-chrome | google-chrome | google-chrome-stable | trixie, bookworm, bullseye, forky, sid | amd64 | explicit | manufacturer | yes |
+| google-chrome | google-chrome | google-chrome-stable | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
 | microsoft-edge | microsoft-edge | microsoft-edge-stable | trixie, bookworm, bullseye, forky, sid | amd64 | explicit | manufacturer | yes |
 | vivaldi | vivaldi | vivaldi-stable | trixie, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
 | opera | opera | opera-stable | trixie, bookworm, bullseye, forky, sid | amd64 | explicit | manufacturer | yes |
@@ -98,7 +98,7 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | caddy | caddy | caddy | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | upstream | yes |
 | zerotier-one | zerotier-one | zerotier-one | trixie, bookworm, bullseye | amd64, arm64, armhf, i386 | explicit | manufacturer | yes |
 | yarn-classic-1 | yarn | yarn | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf, i386 | generic-debian | upstream | yes |
-| netbird | netbird | netbird | bookworm | amd64, arm64, armhf | explicit | manufacturer | yes |
+| netbird | netbird | netbird | trixie, bookworm | amd64, arm64, armhf | explicit | manufacturer | yes |
 | mozilla-thunderbird | mozilla-thunderbird | thunderbird | trixie, bookworm, bullseye | amd64 | explicit | upstream | yes |
 | firefox-developer-edition | mozilla | firefox-devedition | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
 | onepassword-cli | onepassword | 1password-cli | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
@@ -112,7 +112,7 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | elastic-agent-9 | elastic-9 | elastic-agent | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | kubernetes-node-tools-v1-36 | kubernetes-v1-36 | kubelet, kubeadm | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | upstream | yes |
 | microsoft-openjdk-21 | microsoft-prod | msopenjdk-21 | bookworm | amd64, arm64 | explicit | manufacturer | yes |
-| microsoft-openjdk-25 | microsoft-prod | msopenjdk-25 | bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| microsoft-openjdk-25 | microsoft-prod | msopenjdk-25 | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | eclipse-temurin-8 | adoptium | temurin-8-jdk | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
 | eclipse-temurin-11 | adoptium | temurin-11-jdk | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
 | eclipse-temurin-17 | adoptium | temurin-17-jdk | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
@@ -123,7 +123,7 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | amazon-corretto-25 | corretto | java-25-amazon-corretto-jdk | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 | azul-zulu-jdk-21 | azul-zulu | zulu21-jdk | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 | bellsoft-liberica-jdk-21 | bellsoft-liberica | bellsoft-java21 | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
-| teamviewer | teamviewer | teamviewer | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
+| teamviewer | teamviewer | teamviewer | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 | steam-launcher | steam | steam-launcher | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | no |
 | google-earth-pro | google-earth | google-earth-pro-stable | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | no |
 | sublime-merge | sublime | sublime-merge | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | no |
@@ -160,6 +160,8 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | r-cran | r-cran | r-base | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
 | angie | angie | angie | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
 | hashicorp-vagrant | hashicorp | vagrant | trixie, bookworm | amd64 | explicit | manufacturer | yes |
+| azul-zulu-jdk-25 | azul-zulu | zulu25-jdk | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| bellsoft-liberica-jdk-25 | bellsoft-liberica | bellsoft-java25 | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 
 ## Explicit exclusions
 

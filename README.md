@@ -10,7 +10,7 @@ A Debian APT source generator. Pick a release, an architecture and repositories,
 ## Features
 
 - Trixie, Bookworm, Bullseye (end of life), Forky and Sid, in DEB822; legacy list format for Bookworm and Bullseye
-- 114 products from 84 vendor and upstream repositories: no PPAs, no unsigned repositories, no `apt-key`
+- 116 products from 84 vendor and upstream repositories: no PPAs, no unsigned repositories, no `apt-key`
 - One keyring per source, referenced by `Signed-By`, checked against the vendor's published fingerprint where one exists; the script reports keys without one
 - A static versioned API under `/api/v1/` with the same data
 - Ten languages

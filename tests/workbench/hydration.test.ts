@@ -156,12 +156,12 @@ describe('Workbench export stays consistent with state', () => {
   })
 
   it('names removed repositories in a localized notice', async () => {
-    const root = await mount({ repositories: ['google-chrome'] })
+    const root = await mount({ repositories: ['microsoft-edge'] })
     const notice = () => root.querySelector('.notice-region')?.textContent?.trim() ?? ''
 
     await change(pick(root, 'architecture', 'arm64'))
-    expect(notice()).toBe('Google Chrome was removed from the selection because it is not compatible.')
-    expect(pick(root, 'repository', 'google-chrome').disabled).toBe(true)
+    expect(notice()).toBe('Microsoft Edge was removed from the selection because it is not compatible.')
+    expect(pick(root, 'repository', 'microsoft-edge').disabled).toBe(true)
 
     await change(pick(root, 'architecture', 'amd64'))
     expect(notice()).toBe('')
