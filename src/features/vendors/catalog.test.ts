@@ -121,11 +121,21 @@ const expectedProducts = [
   { id: 'hashicorp-vagrant', sourceId: 'hashicorp', name: 'HashiCorp Vagrant', category: 'virtualization', icon: 'mdi-terraform', packages: ['vagrant'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'azul-zulu-jdk-25', sourceId: 'azul-zulu', name: 'Azul Zulu JDK 25', category: 'runtimes-sdks', icon: 'mdi-code-tags', packages: ['zulu25-jdk'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'bellsoft-liberica-jdk-25', sourceId: 'bellsoft-liberica', name: 'BellSoft Liberica JDK 25', category: 'runtimes-sdks', icon: 'mdi-code-tags', packages: ['bellsoft-java25'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'mattermost-desktop', sourceId: 'mattermost', name: 'Mattermost Desktop', category: 'messaging-email', icon: 'mdi-message-text-outline', packages: ['mattermost-desktop'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'bruno', sourceId: 'bruno', name: 'Bruno', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['bruno'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'claude-code', sourceId: 'claude-code', name: 'Claude Code', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['claude-code'], supportedReleases: ['trixie', 'bookworm', 'bullseye'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'claude-desktop', sourceId: 'claude-desktop', name: 'Claude Desktop', category: 'developer-workstation', icon: 'mdi-message-text-outline', packages: ['claude-desktop'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'electerm', sourceId: 'electerm', name: 'electerm', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['electerm'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'generic-debian', provenance: 'upstream', securityCritical: true, warningKeys: [] },
+  { id: 'freelens', sourceId: 'freelensapp', name: 'Freelens', category: 'containers-kubernetes', icon: 'mdi-ship-wheel', packages: ['freelens'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: [] },
+  { id: 'tabby', sourceId: 'tabby', name: 'Tabby', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['tabby-terminal'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'upstream', securityCritical: true, warningKeys: [] },
+  { id: 'throne', sourceId: 'throne', name: 'Throne', category: 'vpn-secure-networking', icon: 'mdi-vpn', packages: ['throne'], supportedReleases: ['trixie', 'bookworm', 'bullseye'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: [] },
+  { id: 'yazi', sourceId: 'yazi', name: 'Yazi', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['yazi'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'upstream', securityCritical: false, warningKeys: [] },
+  { id: 'zettlr', sourceId: 'zettlr', name: 'Zettlr', category: 'desktop-productivity', icon: 'mdi-leaf', packages: ['zettlr'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'upstream', securityCritical: false, warningKeys: [] },
 ] as const satisfies readonly VendorProduct[]
 
-describe('116-product vendor catalog', () => {
+describe('126-product vendor catalog', () => {
   it('matches the exact authoritative metadata table in approved order', () => {
-    expect(VENDOR_PRODUCTS).toHaveLength(116)
+    expect(VENDOR_PRODUCTS).toHaveLength(126)
     expect(VENDOR_PRODUCTS).toEqual(expectedProducts)
   })
 
@@ -172,11 +182,11 @@ describe('116-product vendor catalog', () => {
       VENDOR_PRODUCTS.filter((product) => product.category === category).length,
     ]))).toEqual({
       'web-browsers': 9,
-      'messaging-email': 3,
-      'vpn-secure-networking': 12,
-      'containers-kubernetes': 4,
+      'messaging-email': 4,
+      'vpn-secure-networking': 13,
+      'containers-kubernetes': 5,
       'cloud-edge': 4,
-      'developer-workstation': 7,
+      'developer-workstation': 13,
       'infrastructure-automation': 6,
       'data-platforms': 11,
       'observability-logging': 13,
@@ -188,7 +198,7 @@ describe('116-product vendor catalog', () => {
       'web-servers': 4,
       'file-synchronization': 1,
       games: 2,
-      'desktop-productivity': 2,
+      'desktop-productivity': 3,
     })
   })
 

@@ -1,6 +1,6 @@
 # Catalog maintenance
 
-The catalog is a checked, static snapshot. Its verification date is `2026-08-29`. Do not treat a successful download as evidence that a product is still admissible. Before changing it, repeat the audit below and run the catalog validation and the complete check suite.
+The catalog is a checked, static snapshot. Its verification date is `2026-08-29`; sources added later carry their own date in `verifiedAt`. Do not treat a successful download as evidence that a product is still admissible. Before changing it, repeat the audit below and run the catalog validation and the complete check suite.
 
 ## Data model
 
@@ -38,7 +38,7 @@ Auxiliary trust files use a closed destination kind, never an arbitrary filesyst
 6. Verify whether the product shares a source before creating a new one. Add source-wide data once and product-specific packages or warnings to the product.
 7. Run focused catalog, compatibility, source, generator, and API tests, then `npm run check`.
 
-## Current 116-product matrix
+## Current 126-product matrix
 
 Columns are product ID, source, package set, supported releases, architectures, support level, provenance, and security-critical status. This is the authoritative maintenance snapshot; changes belong in `src/features/vendors/catalog.ts` and `src/features/vendors/sources.ts` together.
 
@@ -162,6 +162,16 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | hashicorp-vagrant | hashicorp | vagrant | trixie, bookworm | amd64 | explicit | manufacturer | yes |
 | azul-zulu-jdk-25 | azul-zulu | zulu25-jdk | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 | bellsoft-liberica-jdk-25 | bellsoft-liberica | bellsoft-java25 | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| mattermost-desktop | mattermost | mattermost-desktop | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| bruno | bruno | bruno | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
+| claude-code | claude-code | claude-code | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| claude-desktop | claude-desktop | claude-desktop | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| electerm | electerm | electerm | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | upstream | yes |
+| freelens | freelensapp | freelens | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| tabby | tabby | tabby-terminal | trixie, bookworm, bullseye, forky | amd64, arm64 | generic-debian | upstream | yes |
+| throne | throne | throne | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| yazi | yazi | yazi | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | no |
+| zettlr | zettlr | zettlr | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | no |
 
 ## Explicit exclusions
 

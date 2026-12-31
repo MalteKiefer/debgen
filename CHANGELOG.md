@@ -4,6 +4,7 @@
 
 ### Added
 
+- Claude Code, Claude Desktop, Mattermost Desktop, Bruno, electerm, Freelens, Tabby, Throne, Yazi and Zettlr.
 - JDK 25 from Azul Zulu and BellSoft Liberica.
 - arm64 for Google Chrome and TeamViewer; trixie for NetBird and Microsoft OpenJDK 25.
 - Zabbix and Wazuh link to the documentation of the configured version.
