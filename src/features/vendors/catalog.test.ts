@@ -154,11 +154,12 @@ const expectedProducts = [
   { id: 'antigravity', sourceId: 'antigravity', name: 'Antigravity', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['antigravity-app'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'keybase', sourceId: 'keybase', name: 'Keybase', category: 'messaging-email', icon: 'mdi-code-tags', packages: ['keybase'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'plex', sourceId: 'plex', name: 'Plex Media Server', category: 'web-servers', icon: 'mdi-code-tags', packages: ['plexmediaserver'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64', 'armhf'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'filebot', sourceId: 'filebot', name: 'FileBot', category: 'desktop-productivity', icon: 'mdi-code-tags', packages: ['filebot'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
 ] as const satisfies readonly VendorProduct[]
 
-describe('149-product vendor catalog', () => {
+describe('150-product vendor catalog', () => {
   it('matches the exact authoritative metadata table in approved order', () => {
-    expect(VENDOR_PRODUCTS).toHaveLength(149)
+    expect(VENDOR_PRODUCTS).toHaveLength(150)
     expect(VENDOR_PRODUCTS).toEqual(expectedProducts)
   })
 
@@ -222,7 +223,7 @@ describe('149-product vendor catalog', () => {
       'web-servers': 8,
       'file-synchronization': 2,
       games: 2,
-      'desktop-productivity': 5,
+      'desktop-productivity': 6,
     })
   })
 
