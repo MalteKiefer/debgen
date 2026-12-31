@@ -52,29 +52,29 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | microsoft-edge | microsoft-edge | microsoft-edge-stable | trixie, bookworm, bullseye, forky, sid | amd64 | explicit | manufacturer | yes |
 | vivaldi | vivaldi | vivaldi-stable | trixie, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
 | opera | opera | opera-stable | trixie, bookworm, bullseye, forky, sid | amd64 | explicit | manufacturer | yes |
-| signal-desktop | signal | signal-desktop | trixie, bookworm, bullseye, forky, sid | amd64 | explicit | manufacturer | yes |
+| signal-desktop | signal | signal-desktop | trixie, bookworm, forky, sid | amd64 | explicit | manufacturer | yes |
 | proton-vpn | proton-vpn | proton-vpn-gnome-desktop | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | mullvad-vpn | mullvad | mullvad-vpn | trixie, bookworm, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
 | tor | tor | tor | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
-| docker-engine | docker | docker-ce, docker-ce-cli, containerd.io, docker-buildx-plugin, docker-compose-plugin | trixie, bookworm, bullseye | amd64, arm64, armhf | explicit | manufacturer | yes |
+| docker-engine | docker | docker-ce, docker-ce-cli, containerd.io, docker-buildx-plugin, docker-compose-plugin | trixie, bookworm | amd64, arm64, armhf | explicit | manufacturer | yes |
 | kubernetes-tools-v1-36 | kubernetes-v1-36 | kubectl | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | upstream | yes |
 | google-cloud-cli | google-cloud | google-cloud-cli | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
-| azure-cli | microsoft-azure-cli | azure-cli | bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| azure-cli | microsoft-azure-cli | azure-cli | bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | github-cli | github-cli | gh | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
 | hashicorp-terraform | hashicorp | terraform | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | postgresql-pgdg | postgresql-pgdg | postgresql | trixie, bookworm, forky, sid | amd64, arm64 | explicit | upstream | yes |
 | mongodb-community-8-0 | mongodb-community-8-0 | mongodb-org | bookworm | amd64 | explicit | manufacturer | yes |
 | grafana | grafana | grafana | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
 | nvidia-container-toolkit | nvidia-container-toolkit | nvidia-container-toolkit | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
-| mariadb-community-11-8 | mariadb-community-11-8 | mariadb-server | trixie, bookworm, bullseye, sid | amd64, arm64 | explicit | manufacturer | yes |
+| mariadb-community-11-8 | mariadb-community-11-8 | mariadb-server | trixie, bookworm, sid | amd64, arm64 | explicit | manufacturer | yes |
 | redis-open-source | redis-open-source | redis | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | clickhouse | clickhouse | clickhouse-server, clickhouse-client | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 | influxdb-3-core | influxdb-3-core | influxdb3-core | trixie, bookworm, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
 | zabbix-7-4 | zabbix-7-4 | zabbix-agent2 | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | mullvad-browser | mullvad | mullvad-browser | trixie, bookworm | amd64 | explicit | manufacturer | yes |
 | onepassword | onepassword | 1password | trixie, bookworm, bullseye | amd64 | explicit | manufacturer | yes |
-| visual-studio-code | visual-studio-code | code | trixie, bookworm, bullseye | amd64, arm64, armhf | explicit | manufacturer | yes |
-| powershell-7-6 | microsoft-prod | powershell | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| visual-studio-code | visual-studio-code | code | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| powershell-7-6 | microsoft-prod | powershell-lts | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | dotnet-sdk-10 | microsoft-prod | dotnet-sdk-10.0 | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | tailscale | tailscale | tailscale | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf, i386 | explicit | manufacturer | yes |
 | cloudflare-warp | cloudflare-warp | cloudflare-warp | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
@@ -87,7 +87,7 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | gitlab-ce | gitlab-ce | gitlab-ce | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
 | gitlab-runner | gitlab-runner | gitlab-runner | trixie, bookworm, bullseye, forky | amd64, arm64 | explicit | manufacturer | yes |
 | jenkins-lts | jenkins-lts | jenkins | trixie | amd64, arm64 | explicit | upstream | yes |
-| nginx-stable | nginx-stable | nginx | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| nginx-stable | nginx-stable | nginx | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | hashicorp-vault | hashicorp | vault | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | hashicorp-packer | hashicorp | packer | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | elastic-stack-9 | elastic-9 | elasticsearch, kibana, logstash, filebeat | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
@@ -104,7 +104,7 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | onepassword-cli | onepassword | 1password-cli | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
 | gitlab-ee | gitlab-ee | gitlab-ee | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
 | jenkins-weekly | jenkins-weekly | jenkins | trixie | amd64, arm64 | explicit | upstream | yes |
-| nginx-mainline | nginx-mainline | nginx | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| nginx-mainline | nginx-mainline | nginx | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | grafana-enterprise | grafana | grafana-enterprise | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
 | hashicorp-consul | hashicorp | consul | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | hashicorp-nomad | hashicorp | nomad | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
@@ -129,14 +129,14 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | sublime-merge | sublime | sublime-merge | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | no |
 | typora | typora | typora | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | no |
 | warp-terminal | warp | warp-terminal | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | no |
-| nordvpn | nordvpn | nordvpn | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| nordvpn | nordvpn | nordvpn | trixie, bookworm, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 | ivpn | ivpn | ivpn | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 | teleport-community-18 | teleport-18 | teleport | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
 | wazuh-agent | wazuh | wazuh-agent | trixie, bookworm, bullseye, forky, sid | amd64, arm64, i386 | generic-debian | manufacturer | yes |
-| apache-couchdb-3-5 | apache-couchdb | couchdb | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
-| neo4j-community | neo4j | neo4j | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
-| icinga2 | icinga | icinga2 | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
-| mysql-community-server-8-4-lts | mysql-8-4 | mysql-server | trixie, bookworm, bullseye | amd64 | explicit | manufacturer | yes |
+| apache-couchdb-3-5 | apache-couchdb | couchdb | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| neo4j-community | neo4j | neo4j | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| icinga2 | icinga | icinga2 | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| mysql-community-server-8-4-lts | mysql-8-4 | mysql-server | trixie, bookworm | amd64 | explicit | manufacturer | yes |
 | opensearch-3 | opensearch-3 | opensearch | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
 | datadog-agent-7 | datadog | datadog-agent | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 | falco | falco | falco | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
@@ -146,7 +146,7 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | dbeaver-community | dbeaver | dbeaver-ce | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | no |
 | buildkite-agent | buildkite-agent | buildkite-agent | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 | buildkite-cli | buildkite-cli | bk | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
-| openvpn-community | openvpn-community | openvpn | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| openvpn-community | openvpn-community | openvpn | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
 | librewolf | librewolf | librewolf | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
 | lutris | lutris | lutris | trixie | amd64 | explicit | community-endorsed | no |
 | pritunl-client | pritunl-client | pritunl-client | trixie, bookworm | amd64 | explicit | manufacturer | yes |

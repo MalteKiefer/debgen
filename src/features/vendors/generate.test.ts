@@ -595,9 +595,9 @@ describe('vendor artifact generation', () => {
     }
 
     const payload = entries.sort().join('\n====\n')
-    expect(entries).toHaveLength(162)
+    expect(entries).toHaveLength(154)
     expect(createHash('sha256').update(payload).digest('hex'))
-      .toBe('9ac47c058ac5aa32977f5da8f0da9c7f12942464d821c7da3b6b700abbb74381')
+      .toBe('a63ca7909f2051cc54528c34f2fa11f738f3afdce09100b9fc85ff82285bf465')
   })
 
   it.each([

@@ -188,7 +188,7 @@ describe('versioned static API generation', () => {
       },
       {
         codename: 'bullseye',
-        status: 'oldoldstable / LTS',
+        status: 'oldoldstable / EOL',
         formats: ['deb822', 'legacy'],
         files: [
           { format: 'deb822', filename: 'debian.sources', url: 'bullseye/debian.sources' },
