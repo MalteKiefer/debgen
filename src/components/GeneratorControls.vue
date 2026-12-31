@@ -23,7 +23,7 @@ const releaseStatus = computed(() => {
   const statuses: Record<string, string> = {
     stable: 'controls.releaseStatus.stable',
     'oldstable / LTS': 'controls.releaseStatus.oldstableLts',
-    'oldoldstable / LTS': 'controls.releaseStatus.oldoldstableLts',
+    'oldoldstable / EOL': 'controls.releaseStatus.oldoldstableEol',
     testing: 'controls.releaseStatus.testing',
     unstable: 'controls.releaseStatus.unstable',
   }

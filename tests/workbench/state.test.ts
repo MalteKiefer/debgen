@@ -31,13 +31,13 @@ describe('Workbench state', () => {
       ...createDefaultState(),
       release: 'bookworm' as const,
       format: 'legacy' as const,
-      repositories: ['docker-engine'],
+      repositories: ['github-cli'],
     }
 
     const transition = reduceWorkbenchState({
       ...previous,
       includeBackports: true,
-      repositories: ['docker-engine', 'proton-vpn'],
+      repositories: ['github-cli', 'proton-vpn'],
     }, {
       type: 'set-system',
       release: 'bullseye',
@@ -51,7 +51,7 @@ describe('Workbench state', () => {
       format: 'legacy',
       includeBackports: false,
       components: ['main'],
-      repositories: ['docker-engine'],
+      repositories: ['github-cli'],
     }))
     expect(transition.removed).toEqual([
       expect.objectContaining({ id: 'proton-vpn', code: 'unsupported-release' }),
@@ -62,7 +62,7 @@ describe('Workbench state', () => {
       release: 'bookworm',
       architecture: 'amd64',
       format: 'legacy',
-      repositories: ['docker-engine'],
+      repositories: ['github-cli'],
     }))
   })
 

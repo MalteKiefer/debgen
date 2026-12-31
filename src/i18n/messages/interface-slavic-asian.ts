@@ -6,7 +6,7 @@ export const interfaceRu = {
   system: { eyebrow: 'Шаг 1 из 3', heading: 'Система Debian', description: 'Выберите выпуск Debian, архитектуру и необходимые источники пакетов.', currentSystem: 'Текущая система' },
   controls: {
     title: 'Настройка источников пакетов',
-    releaseStatus: { stable: 'стабильный', oldstableLts: 'предыдущий стабильный выпуск / LTS', oldoldstableLts: 'более старый стабильный выпуск / LTS', testing: 'тестовый', unstable: 'нестабильный' },
+    releaseStatus: { stable: 'стабильный', oldstableLts: 'предыдущий стабильный выпуск / LTS', oldoldstableEol: 'старый выпуск / поддержка прекращена', testing: 'тестовый', unstable: 'нестабильный' },
     fields: { release: 'Выпуск Debian', architecture: 'Архитектура', format: 'Формат вывода' },
     architectures: { amd64: 'amd64 (64-битный ПК)', arm64: 'arm64 (64-битный ARM)', armhf: 'armhf (32-битный ARM)', i386: 'i386 (32-битный ПК)' },
     formats: { deb822: 'DEB822 (.sources)', legacy: 'Классический sources.list (.list, устарел)' },
@@ -76,7 +76,7 @@ export const interfacePl = {
   system: { eyebrow: 'Krok 1 z 3', heading: 'System Debian', description: 'Wybierz wydanie Debiana, architekturę i potrzebne źródła pakietów.', currentSystem: 'Bieżący system' },
   controls: {
     title: 'Konfiguruj źródła pakietów',
-    releaseStatus: { stable: 'stabilne', oldstableLts: 'poprzednie stabilne wydanie / LTS', oldoldstableLts: 'starsze stabilne wydanie / LTS', testing: 'testowe', unstable: 'niestabilne' },
+    releaseStatus: { stable: 'stabilne', oldstableLts: 'poprzednie stabilne wydanie / LTS', oldoldstableEol: 'starsze wydanie / koniec wsparcia', testing: 'testowe', unstable: 'niestabilne' },
     fields: { release: 'Wydanie Debiana', architecture: 'Architektura', format: 'Format wyjściowy' },
     architectures: { amd64: 'amd64 (64-bitowy PC)', arm64: 'arm64 (64-bitowy ARM)', armhf: 'armhf (32-bitowy ARM)', i386: 'i386 (32-bitowy PC)' },
     formats: { deb822: 'DEB822 (.sources)', legacy: 'Klasyczny sources.list (.list, przestarzały)' },
@@ -146,7 +146,7 @@ export const interfaceZhCN = {
   system: { eyebrow: '第 1 步，共 3 步', heading: 'Debian 系统', description: '选择 Debian 版本、架构和所需的软件包源。', currentSystem: '当前系统' },
   controls: {
     title: '配置软件包源',
-    releaseStatus: { stable: '稳定版', oldstableLts: '上一稳定版 / LTS', oldoldstableLts: '较早稳定版 / LTS', testing: '测试版', unstable: '不稳定版' },
+    releaseStatus: { stable: '稳定版', oldstableLts: '上一稳定版 / LTS', oldoldstableEol: '旧版本 / 已停止支持', testing: '测试版', unstable: '不稳定版' },
     fields: { release: 'Debian 版本', architecture: '架构', format: '输出格式' },
     architectures: { amd64: 'amd64（64 位 PC）', arm64: 'arm64（64 位 ARM）', armhf: 'armhf（32 位 ARM）', i386: 'i386（32 位 PC）' },
     formats: { deb822: 'DEB822 (.sources)', legacy: '传统 sources.list（.list，已弃用）' },
@@ -216,7 +216,7 @@ export const interfaceJa = {
   system: { eyebrow: '3 手順中 1', heading: 'Debian システム', description: 'Debian リリース、アーキテクチャ、必要なパッケージソースを選択します。', currentSystem: '現在のシステム' },
   controls: {
     title: 'パッケージソースを設定',
-    releaseStatus: { stable: '安定版', oldstableLts: '以前の安定版 / LTS', oldoldstableLts: '旧安定版 / LTS', testing: 'テスト版', unstable: '不安定版' },
+    releaseStatus: { stable: '安定版', oldstableLts: '以前の安定版 / LTS', oldoldstableEol: '旧版 / サポート終了', testing: 'テスト版', unstable: '不安定版' },
     fields: { release: 'Debian リリース', architecture: 'アーキテクチャ', format: '出力形式' },
     architectures: { amd64: 'amd64（64 ビット PC）', arm64: 'arm64（64 ビット ARM）', armhf: 'armhf（32 ビット ARM）', i386: 'i386（32 ビット PC）' },
     formats: { deb822: 'DEB822 (.sources)', legacy: '従来の sources.list（.list、非推奨）' },

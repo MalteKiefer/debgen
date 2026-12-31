@@ -35,7 +35,7 @@ describe('vendor compatibility', () => {
     ['brave-browser', 'trixie', 'amd64'],
     ['mozilla-firefox', 'bullseye', 'arm64'],
     ['mullvad-vpn', 'bookworm', 'amd64'],
-    ['docker-engine', 'bullseye', 'armhf'],
+    ['docker-engine', 'bookworm', 'armhf'],
     ['azure-cli', 'bookworm', 'arm64'],
     ['postgresql-pgdg', 'sid', 'amd64'],
     ['mongodb-community-8-0', 'bookworm', 'amd64'],
@@ -91,7 +91,7 @@ describe('vendor compatibility', () => {
         code: 'unsupported-release',
         productId: 'azure-cli',
         release: 'trixie',
-        supportedReleases: ['bookworm', 'bullseye'],
+        supportedReleases: ['bookworm'],
       },
     })
   })

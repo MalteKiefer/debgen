@@ -44,7 +44,7 @@ function deepFreeze<T>(value: T): T {
 const catalog: DebianRelease[] = [
   release('trixie', 'stable', ['main', 'contrib', 'non-free', 'non-free-firmware'], ['main', 'non-free-firmware'], ['deb822'], PGP_KEYRING, { security: true, updates: true, backports: true }),
   release('bookworm', 'oldstable / LTS', ['main', 'contrib', 'non-free', 'non-free-firmware'], ['main', 'non-free-firmware'], ['deb822', 'legacy'], GPG_KEYRING, { security: true, updates: true, backports: false }),
-  release('bullseye', 'oldoldstable / LTS', ['main', 'contrib', 'non-free'], ['main'], ['deb822', 'legacy'], GPG_KEYRING, { security: true, updates: true, backports: false }),
+  release('bullseye', 'oldoldstable / EOL', ['main', 'contrib', 'non-free'], ['main'], ['deb822', 'legacy'], GPG_KEYRING, { security: true, updates: true, backports: false }),
   release('forky', 'testing', ['main', 'contrib', 'non-free', 'non-free-firmware'], ['main', 'non-free-firmware'], ['deb822'], PGP_KEYRING, { security: false, updates: false, backports: false }),
   release('sid', 'unstable', ['main', 'contrib', 'non-free', 'non-free-firmware'], ['main', 'non-free-firmware'], ['deb822'], PGP_KEYRING, { security: false, updates: false, backports: false }),
 ]

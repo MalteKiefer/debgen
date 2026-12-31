@@ -20,7 +20,7 @@ const ARCHITECTURES: readonly SystemArchitecture[] = ['amd64', 'arm64', 'armhf',
 const RELEASE_STATUS_KEYS: Readonly<Record<string, keyof WorkbenchHydrationPayload['copy']['ui']['controls']['releaseStatus']>> = {
   'stable': 'stable',
   'oldstable / LTS': 'oldstableLts',
-  'oldoldstable / LTS': 'oldoldstableLts',
+  'oldoldstable / EOL': 'oldoldstableEol',
   'testing': 'testing',
   'unstable': 'unstable',
 }
