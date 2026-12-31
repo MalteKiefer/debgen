@@ -150,11 +150,16 @@ const expectedProducts = [
   { id: 'amd-rocm', sourceId: 'amd-rocm', name: 'AMD ROCm 10.2', category: 'runtimes-sdks', icon: 'mdi-code-tags', packages: ['amdrocm10.2'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'nvidia-cuda', sourceId: 'nvidia-cuda', name: 'NVIDIA CUDA Toolkit', category: 'runtimes-sdks', icon: 'mdi-code-tags', packages: ['cuda-toolkit'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'proxmox-backup-client', sourceId: 'proxmox-backup-client', name: 'Proxmox Backup Client', category: 'file-synchronization', icon: 'mdi-code-tags', packages: ['proxmox-backup-client'], supportedReleases: ['trixie', 'bookworm', 'bullseye'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'cursor', sourceId: 'cursor', name: 'Cursor', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['cursor'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'devin-desktop', sourceId: 'devin-desktop', name: 'Devin Desktop (Windsurf)', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['devin-desktop'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: ['devin-adds-microsoft-repository'] },
+  { id: 'antigravity', sourceId: 'antigravity', name: 'Antigravity', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['antigravity-app'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'keybase', sourceId: 'keybase', name: 'Keybase', category: 'messaging-email', icon: 'mdi-code-tags', packages: ['keybase'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'plex', sourceId: 'plex', name: 'Plex Media Server', category: 'web-servers', icon: 'mdi-code-tags', packages: ['plexmediaserver'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64', 'armhf'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
 ] as const satisfies readonly VendorProduct[]
 
-describe('145-product vendor catalog', () => {
+describe('150-product vendor catalog', () => {
   it('matches the exact authoritative metadata table in approved order', () => {
-    expect(VENDOR_PRODUCTS).toHaveLength(145)
+    expect(VENDOR_PRODUCTS).toHaveLength(150)
     expect(VENDOR_PRODUCTS).toEqual(expectedProducts)
   })
 
@@ -202,11 +207,11 @@ describe('145-product vendor catalog', () => {
       VENDOR_PRODUCTS.filter((product) => product.category === category).length,
     ]))).toEqual({
       'web-browsers': 10,
-      'messaging-email': 5,
+      'messaging-email': 6,
       'vpn-secure-networking': 15,
       'containers-kubernetes': 5,
       'cloud-edge': 5,
-      'developer-workstation': 15,
+      'developer-workstation': 18,
       'infrastructure-automation': 6,
       'data-platforms': 11,
       'observability-logging': 13,
@@ -215,7 +220,7 @@ describe('145-product vendor catalog', () => {
       'remote-desktop': 2,
       'virtualization': 2,
       'development-platforms-cicd': 7,
-      'web-servers': 7,
+      'web-servers': 8,
       'file-synchronization': 2,
       games: 2,
       'desktop-productivity': 5,

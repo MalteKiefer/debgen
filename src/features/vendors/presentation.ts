@@ -26,6 +26,7 @@ const knownWarningKeys = new Set<WarningKey>([
   'steam-i386-multiarch',
   'tor-not-browser',
   'wine-needs-i386',
+  'devin-adds-microsoft-repository',
   'zen-browser-repackaged',
   'wazuh-manager-enrollment',
   'yarn-classic-only',

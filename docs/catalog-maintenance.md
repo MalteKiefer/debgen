@@ -40,7 +40,7 @@ Auxiliary trust files use a closed destination kind, never an arbitrary filesyst
 6. Verify whether the product shares a source before creating a new one. Add source-wide data once and product-specific packages or warnings to the product.
 7. Run focused catalog, compatibility, source, generator, and API tests, then `npm run check`.
 
-## Current 145-product matrix
+## Current 150-product matrix
 
 Columns are product ID, source, package set, supported releases, architectures, support level, provenance, and security-critical status. This is the authoritative maintenance snapshot; changes belong in `src/features/vendors/catalog.ts` and `src/features/vendors/sources.ts` together.
 
@@ -193,6 +193,11 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | amd-rocm | amd-rocm | amdrocm10.2 | trixie, bookworm | amd64 | explicit | manufacturer | yes |
 | nvidia-cuda | nvidia-cuda | cuda-toolkit | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | proxmox-backup-client | proxmox-backup-client | proxmox-backup-client | trixie, bookworm, bullseye | amd64 | explicit | manufacturer | yes |
+| cursor | cursor | cursor | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| devin-desktop | devin-desktop | devin-desktop | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
+| antigravity | antigravity | antigravity-app | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| keybase | keybase | keybase | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
+| plex | plex | plexmediaserver | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | yes |
 
 ## Explicit exclusions
 
