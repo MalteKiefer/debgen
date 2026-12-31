@@ -40,7 +40,7 @@ Auxiliary trust files use a closed destination kind, never an arbitrary filesyst
 6. Verify whether the product shares a source before creating a new one. Add source-wide data once and product-specific packages or warnings to the product.
 7. Run focused catalog, compatibility, source, generator, and API tests, then `npm run check`.
 
-## Current 127-product matrix
+## Current 126-product matrix
 
 Columns are product ID, source, package set, supported releases, architectures, support level, provenance, and security-critical status. This is the authoritative maintenance snapshot; changes belong in `src/features/vendors/catalog.ts` and `src/features/vendors/sources.ts` together.
 
@@ -136,7 +136,6 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | teleport-community-18 | teleport-18 | teleport | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
 | wazuh-agent | wazuh | wazuh-agent | trixie, bookworm, bullseye, forky, sid | amd64, arm64, i386 | generic-debian | manufacturer | yes |
 | apache-couchdb-3-5 | apache-couchdb | couchdb | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
-| neo4j-community | neo4j | neo4j | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | icinga2 | icinga | icinga2 | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
 | mysql-community-server-8-4-lts | mysql-8-4 | mysql-server | trixie, bookworm | amd64 | explicit | manufacturer | yes |
 | opensearch-3 | opensearch-3 | opensearch | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
