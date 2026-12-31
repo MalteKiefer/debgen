@@ -4,6 +4,7 @@
 
 ### Added
 
+- Zen Browser, from the maintainer's own signed repository (repo.kiefer-networks.de). It is repackaged from the upstream release, not endorsed by upstream, and labelled with a warning.
 - Program logos in the software lists; programs without one keep the category symbol.
 - GNOME style interface: sidebar with categories, system, software, selection and review pages, search, keyboard shortcuts, and a layout for narrow screens.
 - Style preference (follow system, light, dark) and language preference (follow system or a fixed language).

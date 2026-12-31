@@ -106,6 +106,7 @@ const expectedProducts = [
   { id: 'buildkite-agent', sourceId: 'buildkite-agent', name: 'Buildkite Agent', category: 'development-platforms-cicd', icon: 'mdi-code-tags', packages: ['buildkite-agent'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: ['buildkite-agent-token-required'] },
   { id: 'buildkite-cli', sourceId: 'buildkite-cli', name: 'Buildkite CLI', category: 'development-platforms-cicd', icon: 'mdi-code-tags', packages: ['bk'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'openvpn-community', sourceId: 'openvpn-community', name: 'OpenVPN Community', category: 'vpn-secure-networking', icon: 'mdi-vpn', packages: ['openvpn'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: [] },
+  { id: 'zen-browser', sourceId: 'kiefer-networks', name: 'Zen Browser', category: 'web-browsers', icon: 'mdi-web', packages: ['zen-browser'], supportedReleases: ['trixie', 'bookworm', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'maintainer', securityCritical: true, warningKeys: ['zen-browser-repackaged'] },
   { id: 'librewolf', sourceId: 'librewolf', name: 'LibreWolf', category: 'web-browsers', icon: 'mdi-web', packages: ['librewolf'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'upstream', securityCritical: true, warningKeys: [] },
   { id: 'lutris', sourceId: 'lutris', name: 'Lutris', category: 'games', icon: 'mdi-code-tags', packages: ['lutris'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'community-endorsed', securityCritical: false, warningKeys: [] },
   { id: 'pritunl-client', sourceId: 'pritunl-client', name: 'Pritunl Client', category: 'vpn-secure-networking', icon: 'mdi-vpn', packages: ['pritunl-client'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
@@ -133,9 +134,9 @@ const expectedProducts = [
   { id: 'zettlr', sourceId: 'zettlr', name: 'Zettlr', category: 'desktop-productivity', icon: 'mdi-leaf', packages: ['zettlr'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'upstream', securityCritical: false, warningKeys: [] },
 ] as const satisfies readonly VendorProduct[]
 
-describe('126-product vendor catalog', () => {
+describe('127-product vendor catalog', () => {
   it('matches the exact authoritative metadata table in approved order', () => {
-    expect(VENDOR_PRODUCTS).toHaveLength(126)
+    expect(VENDOR_PRODUCTS).toHaveLength(127)
     expect(VENDOR_PRODUCTS).toEqual(expectedProducts)
   })
 
@@ -148,6 +149,7 @@ describe('126-product vendor catalog', () => {
       expect(product.sourceId).toEqual(expect.any(String))
       expect(product.provenance).not.toBe('debian-native')
       if (product.securityCritical) expect(product.provenance).not.toBe('community-endorsed')
+      expect(product.provenance === 'maintainer').toBe(product.id === 'zen-browser')
       const source = REPOSITORY_SOURCES.find((candidate) => candidate.id === product.sourceId)
       expect(source?.locations.map((location) => location.supportLevel)).toContain(product.supportLevel)
     }
@@ -181,7 +183,7 @@ describe('126-product vendor catalog', () => {
       category,
       VENDOR_PRODUCTS.filter((product) => product.category === category).length,
     ]))).toEqual({
-      'web-browsers': 9,
+      'web-browsers': 10,
       'messaging-email': 4,
       'vpn-secure-networking': 13,
       'containers-kubernetes': 5,
