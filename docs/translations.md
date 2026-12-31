@@ -8,7 +8,7 @@ export const SUPPORTED_LOCALES = [
 ] as const
 ```
 
-English is the canonical typed message schema and production fallback. The other nine message modules must have exactly the same keys as English: no missing keys and no extra keys. Keep messages statically bundled and typed. A translation lookup failure is a development error; production falls back to English without showing a raw key.
+Page texts live in `src/site/locales`, catalog and control texts in `src/i18n/messages`. English is the canonical typed message schema and production fallback. The other nine message modules must have exactly the same keys as English: no missing keys and no extra keys. Keep messages statically bundled and typed. A translation lookup failure is a development error; production falls back to English without showing a raw key.
 
 ## What belongs in a message module
 
@@ -38,7 +38,7 @@ Locale resolution is deliberately deterministic:
 4. Map supported Chinese variants to `zh-CN`.
 5. Fall back to `en`.
 
-Invalid or stale storage must not block startup. A language change updates Vue I18n, the Vuetify locale, `document.documentElement.lang`, and persistent local storage. The selector must remain keyboard accessible and available in the header.
+Invalid or stale storage must not block startup. Each locale is a prerendered page; a language change stores the choice and navigates to that page. The selector must remain keyboard accessible and available in the header.
 
 ## Translation review checklist
 
