@@ -16,6 +16,8 @@ The validator rejects unknown or unselected sources, duplicate IDs and package n
 
 Use a manufacturer-operated or upstream-project-operated HTTPS repository by default. `community-endorsed` is permitted only if the manufacturer or upstream explicitly recommends that exact repository, the product is not security critical, and the product is labelled `community-endorsed`. Security-critical products never use community infrastructure.
 
+One exception: `maintainer` marks a package built by the DebGen maintainer in [apt-repo](https://github.com/MalteKiefer/apt-repo). It is used only for `zen-browser`, which upstream does not offer as a Debian repository, and always carries the `zen-browser-repackaged` warning. Upstream does not endorse it. Do not use this provenance for further products without a documented decision.
+
 Do not add PPAs, unendorsed mirrors, standalone DEB downloads, Snap, Flatpak, AppImage, HTTP repositories, opaque remote setup scripts, `apt-key`, or unsigned repositories. Yarn is specifically Yarn Classic 1.x; current Yarn is distributed through Corepack rather than a new APT source. NodeSource remains excluded.
 
 `explicit` means an official statement and repository availability cover the selected Debian release and architecture. `generic-debian` means a technically available Debian-generic repository without an explicit release statement. `repository-only` is reserved for a repository availability assertion with no stronger vendor-release support claim. Do not upgrade a support level based only on a successful installation.
@@ -38,7 +40,7 @@ Auxiliary trust files use a closed destination kind, never an arbitrary filesyst
 6. Verify whether the product shares a source before creating a new one. Add source-wide data once and product-specific packages or warnings to the product.
 7. Run focused catalog, compatibility, source, generator, and API tests, then `npm run check`.
 
-## Current 126-product matrix
+## Current 127-product matrix
 
 Columns are product ID, source, package set, supported releases, architectures, support level, provenance, and security-critical status. This is the authoritative maintenance snapshot; changes belong in `src/features/vendors/catalog.ts` and `src/features/vendors/sources.ts` together.
 
@@ -149,6 +151,7 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | openvpn-community | openvpn-community | openvpn | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
 | librewolf | librewolf | librewolf | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
 | lutris | lutris | lutris | trixie | amd64 | explicit | community-endorsed | no |
+| zen-browser | kiefer-networks | zen-browser | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
 | pritunl-client | pritunl-client | pritunl-client | trixie, bookworm | amd64 | explicit | manufacturer | yes |
 | azure-functions-core-tools-4 | microsoft-prod | azure-functions-core-tools-4 | bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | mysql-shell-8-4 | mysql-8-4 | mysql-shell | trixie, bookworm | amd64 | explicit | manufacturer | yes |

@@ -49,7 +49,7 @@ export function normalizeOpenPgpFingerprint(fingerprint: string): string {
 }
 
 const SUPPORT_LEVELS = new Set(['explicit', 'generic-debian', 'repository-only'])
-const PROVENANCE = new Set(['manufacturer', 'upstream', 'community-endorsed'])
+const PROVENANCE = new Set(['manufacturer', 'upstream', 'community-endorsed', 'maintainer'])
 const KEY_FORMATS = new Set(['ascii-armored', 'binary'])
 const AUXILIARY_DESTINATIONS = new Set<AuxiliaryTrustDestination>(['debsig-policy', 'debsig-keyring'])
 const AUXILIARY_DESTINATION_PATHS: Readonly<Record<string, {

@@ -27,7 +27,7 @@ export type OutputMode = 'perVendor' | 'combined' | 'byCategory'
 
 export type RepositorySupportLevel = 'explicit' | 'generic-debian' | 'repository-only'
 
-export type RepositoryProvenance = 'manufacturer' | 'upstream' | 'community-endorsed'
+export type RepositoryProvenance = 'manufacturer' | 'upstream' | 'community-endorsed' | 'maintainer'
 
 export type RepositoryKeyFormat = 'ascii-armored' | 'binary'
 
