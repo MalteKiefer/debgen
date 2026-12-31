@@ -40,7 +40,7 @@ Auxiliary trust files use a closed destination kind, never an arbitrary filesyst
 6. Verify whether the product shares a source before creating a new one. Add source-wide data once and product-specific packages or warnings to the product.
 7. Run focused catalog, compatibility, source, generator, and API tests, then `npm run check`.
 
-## Current 182-product matrix
+## Current 305-product matrix
 
 Columns are product ID, source, package set, supported releases, architectures, support level, provenance, and security-critical status. This is the authoritative maintenance snapshot; changes belong in `src/features/vendors/catalog.ts` and `src/features/vendors/sources.ts` together.
 
@@ -230,6 +230,129 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | crystal | crystal | crystal | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | explicit | upstream | no |
 | fish-shell | fish-shell | fish | trixie, bookworm, sid | amd64, arm64, armhf | explicit | upstream | no |
 | metasploit-framework | metasploit-framework | metasploit-framework | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| proxmox-ve | proxmox-ve | proxmox-ve | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| proxmox-ve-test | proxmox-ve-test | proxmox-ve | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| proxmox-backup-server | proxmox-backup-server | proxmox-backup-server | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-backup-server-test | proxmox-backup-server-test | proxmox-backup-server | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-mail-gateway | proxmox-mail-gateway | proxmox-mailgateway | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-mail-gateway-test | proxmox-mail-gateway-test | proxmox-mailgateway | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-datacenter-manager | proxmox-datacenter-manager | proxmox-datacenter-manager-meta | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-datacenter-manager-test | proxmox-datacenter-manager-test | proxmox-datacenter-manager-meta | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-backup-client-test | proxmox-backup-client-test | proxmox-backup-client | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| proxmox-ceph-squid | proxmox-ceph-squid | ceph-common | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-ceph-squid-test | proxmox-ceph-squid-test | ceph-common | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-ceph-tentacle | proxmox-ceph-tentacle | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| proxmox-ceph-tentacle-test | proxmox-ceph-tentacle-test | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| proxmox-ceph-umbrella | proxmox-ceph-umbrella | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| proxmox-ceph-umbrella-test | proxmox-ceph-umbrella-test | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| proxmox-ve-dbgsym | proxmox-ve-dbgsym | qemu-server-dbgsym | trixie | amd64, arm64 | explicit | manufacturer | no |
+| proxmox-backup-server-dbgsym | proxmox-backup-server-dbgsym | proxmox-backup-server-dbgsym | trixie | amd64 | explicit | manufacturer | no |
+| proxmox-mail-gateway-dbgsym | proxmox-mail-gateway-dbgsym | pmg-log-tracker-dbgsym | trixie | amd64 | explicit | manufacturer | no |
+| proxmox-datacenter-manager-dbgsym | proxmox-datacenter-manager-dbgsym | proxmox-datacenter-manager-dbgsym | trixie | amd64 | explicit | manufacturer | no |
+| proxmox-devel | proxmox-devel | debcargo | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| ceph-squid | ceph-squid | cephadm ceph-common | bookworm | amd64, arm64 | explicit | upstream | yes |
+| ceph-tentacle | ceph-tentacle | cephadm ceph-common | bookworm | amd64, arm64 | explicit | upstream | yes |
+| ceph-umbrella | ceph-umbrella | cephadm ceph-common | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| moosefs | moosefs | moosefs-client | trixie, bookworm, bullseye | amd64, arm64, armhf | explicit | manufacturer | yes |
+| microsoft-defender-endpoint | microsoft-prod | mdatp | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| microsoft-msodbcsql18 | microsoft-prod | msodbcsql18 mssql-tools18 | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| okta-sftd | okta-sftd | scaleft-server-tools | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| openbao | openbao | openbao | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | upstream | yes |
+| incus | incus | incus | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| haproxy-debian-3-2 | haproxy-debian-3-2 | haproxy | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| frrouting | frrouting | frr | trixie, bookworm, bullseye | amd64, arm64, armhf | explicit | upstream | yes |
+| bird2 | bird2 | bird2 | trixie, bookworm, bullseye, forky | amd64, arm64, armhf | explicit | upstream | yes |
+| knot-dns | knot-dns | knot | trixie, bookworm, bullseye | amd64, arm64, armhf | explicit | upstream | yes |
+| knot-resolver | knot-resolver | knot-resolver6 | trixie, bookworm, bullseye | amd64, arm64, armhf | explicit | upstream | yes |
+| powerdns-auth | powerdns-auth | pdns-server | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| powerdns-recursor | powerdns-recursor | pdns-recursor | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| dnsdist | dnsdist | dnsdist | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| netmaker-netclient | netmaker-netclient | netclient | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | yes |
+| firezone-client | firezone-client | firezone-client-gui | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| twingate-client | twingate-client | twingate | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| duo-unix | duo-unix | duo-unix | trixie, bookworm, bullseye | amd64 | explicit | manufacturer | yes |
+| emqx-enterprise | emqx-enterprise | emqx-enterprise | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| openvox-agent | openvox-agent | openvox-agent | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| rudder | rudder | rudder-agent | trixie, bookworm | amd64 | explicit | manufacturer | yes |
+| octopus-tentacle | octopus-tentacle | tentacle | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | yes |
+| collabora-code | collabora-code | coolwsd code-brand | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| onlyoffice-docs | onlyoffice-docs | onlyoffice-documentserver | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| openproject | openproject | openproject | bookworm, bullseye | amd64 | explicit | upstream | yes |
+| zammad | zammad | zammad | trixie, bookworm, bullseye | amd64 | explicit | upstream | yes |
+| matrix-synapse | matrix-synapse | matrix-synapse-py3 | trixie, bookworm, bullseye, sid | amd64 | explicit | upstream | yes |
+| rspamd | rspamd | rspamd | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| egroupware | egroupware | egroupware-docker | trixie, bookworm, bullseye | amd64 | explicit | upstream | yes |
+| zeek | zeek | zeek | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| opennms-horizon | opennms-horizon | opennms | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | upstream | yes |
+| fluent-package | fluent-package | fluent-package | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| bareos | bareos | bareos | trixie, bookworm | amd64 | explicit | manufacturer | yes |
+| cisofy-lynis | cisofy-lynis | lynis | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| lemonldap-ng | lemonldap-ng | lemonldap-ng | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | upstream | yes |
+| passbolt-ce | passbolt-ce | passbolt-ce-server | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| cloudstack | cloudstack | cloudstack-management | bookworm | amd64, arm64 | explicit | upstream | yes |
+| confluent-platform-8-4 | confluent-platform-8-4 | confluent-community-2.13 | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| rundeck | rundeck | rundeck | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| symas-openldap | symas-openldap | symas-openldap-server symas-openldap-clients | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| opensips-4-0 | opensips-4-0 | opensips | trixie, bookworm, bullseye | amd64 | explicit | upstream | yes |
+| dovecot-ce-2-4 | dovecot-ce-2-4 | dovecot-core | trixie, bookworm | amd64 | explicit | manufacturer | yes |
+| salt | salt | salt-minion salt-master | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| scylladb | scylladb | scylla | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| mariadb-maxscale | mariadb-maxscale | maxscale | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| isc-kea-3-2 | isc-kea-3-2 | isc-kea | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| cri-o | cri-o | cri-o | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| wazuh-manager | wazuh | wazuh-manager | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| opensearch-dashboards-3 | opensearch-dashboards-3 | opensearch-dashboards | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| veeam-agent-linux | veeam-agent-linux | veeam | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
+| netxms | netxms | netxms-server netxms-agent | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| sensu-go | sensu-go | sensu-go-backend sensu-go-agent | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| beegfs-8 | beegfs-8 | beegfs-mgmtd beegfs-storage | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| fai | fai | fai-server | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| cfengine-community | cfengine-community | cfengine-community | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| xwiki | xwiki | xwiki-tomcat10-pgsql | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| citus | citus | postgresql-18-citus-15.0 | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| nagios-ncpa | nagios-ncpa | ncpa | trixie, bookworm, bullseye | amd64 | explicit | manufacturer | yes |
+| linbit-drbd-proxmox | linbit-drbd-proxmox | linstor-proxmox drbd-dkms | trixie | amd64 | explicit | manufacturer | yes |
+| zabbix-server-7-4 | zabbix-7-4 | zabbix-server-pgsql zabbix-proxy-sqlite3 | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| zulip-desktop | zulip-desktop | zulip | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | upstream | no |
+| onlyoffice-desktop-editors | onlyoffice-docs | onlyoffice-desktopeditors | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | no |
+| softmaker-freeoffice | softmaker-freeoffice | softmaker-freeoffice-2024 | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | no |
+| ejabberd | ejabberd | ejabberd | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| prosody | prosody | prosody | trixie, bookworm | amd64, arm64, armhf | explicit | upstream | yes |
+| grommunio | grommunio | grommunio-setup | trixie, bookworm | amd64, arm64, armhf | explicit | manufacturer | yes |
+| group-office | group-office | groupoffice | trixie, bookworm, bullseye | amd64, arm64 | generic-debian | upstream | yes |
+| gocd-server | gocd-server | go-server | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | upstream | yes |
+| gocd-agent | gocd-server | go-agent | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | upstream | yes |
+| circleci-runner | circleci-runner | circleci-runner | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| mosquitto | mosquitto | mosquitto mosquitto-clients | trixie, bookworm, bullseye | amd64, armhf | explicit | upstream | yes |
+| redpanda | redpanda | redpanda | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| apache-apisix | apache-apisix | apisix | bookworm | amd64, arm64 | explicit | upstream | yes |
+| krakend | krakend | krakend | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
+| tyk-gateway | tyk-gateway | tyk-gateway | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| pomerium | pomerium | pomerium | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| sysdig-agent | sysdig-agent | draios-agent | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| opentelemetry-packages | opentelemetry-packages | opentelemetry | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| graylog-server | graylog-server | graylog-server | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| centreon-monitoring-agent | centreon-monitoring-agent | centreon-monitoring-agent | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| sensu-go-agent | sensu-go-agent | sensu-go-agent | bookworm, bullseye | amd64, arm64, armhf | explicit | manufacturer | yes |
+| syslog-ng-ose | syslog-ng-ose | syslog-ng | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| openvpn3-client | openvpn3-client | openvpn3-client | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| defguard-client | defguard-client | defguard-client | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| enclave | enclave | enclave | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | yes |
+| xpipe | xpipe | xpipe | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| turbovnc | turbovnc | turbovnc | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| etherpad | etherpad | etherpad | forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| witr | witr | witr | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | explicit | upstream | no |
+| golang-migrate | golang-migrate | migrate | bookworm, bullseye | amd64 | generic-debian | upstream | yes |
+| vhs | charm | vhs | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | no |
+| task | task | task | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | upstream | no |
+| scala | scala | scala3 | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | upstream | no |
+| anarlog | anarlog | anarlog | trixie, forky, sid | amd64, arm64 | explicit | upstream | yes |
+| quickemu | quickemu | quickemu | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | no |
+| clash-nyanpasu | clash-nyanpasu | clash-nyanpasu | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| spotifast | spotifast | spotifast | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | no |
+| sftpgo | sftpgo | sftpgo | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| arcane-cli | arcane-cli | arcane-cli | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | upstream | yes |
+| pyroscope | grafana | pyroscope | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
 
 ## Explicit exclusions
 
