@@ -160,6 +160,7 @@ const catalog: VendorProduct[] = [
   { id: 'antigravity', sourceId: 'antigravity', name: 'Antigravity', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['antigravity-app'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'keybase', sourceId: 'keybase', name: 'Keybase', category: 'messaging-email', icon: 'mdi-code-tags', packages: ['keybase'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'plex', sourceId: 'plex', name: 'Plex Media Server', category: 'web-servers', icon: 'mdi-code-tags', packages: ['plexmediaserver'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64', 'armhf'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'filebot', sourceId: 'filebot', name: 'FileBot', category: 'desktop-productivity', icon: 'mdi-code-tags', packages: ['filebot'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
 ]
 
 validateRepositoryCatalog(REPOSITORY_SOURCES, catalog)
