@@ -11,7 +11,7 @@ describe('project-facing configuration', () => {
     '.github/workflows/ci.yml',
     '.github/workflows/pages.yml',
   ])('fails %s for every npm vulnerability', (path) => {
-    const auditCommands = [...projectFile(path).matchAll(/^\s*run:\s*(npm audit[^\r\n]*)$/gm)]
+    const auditCommands = [...projectFile(path).matchAll(/^\s*run:\s*(npm audit(?! signatures)[^\r\n]*)$/gm)]
       .map((match) => match[1])
 
     expect(auditCommands).toEqual(['npm audit'])
