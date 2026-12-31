@@ -93,7 +93,6 @@ const expectedProducts = [
   { id: 'teleport-community-18', sourceId: 'teleport-18', name: 'Teleport Community Edition 18', category: 'vpn-secure-networking', icon: 'mdi-shield-lock-outline', packages: ['teleport'], supportedReleases: ['trixie', 'bookworm', 'bullseye'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: [] },
   { id: 'wazuh-agent', sourceId: 'wazuh', name: 'Wazuh Agent', category: 'security-secrets', icon: 'mdi-server-security', packages: ['wazuh-agent'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64', 'i386'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: ['wazuh-manager-enrollment'] },
   { id: 'apache-couchdb-3-5', sourceId: 'apache-couchdb', name: 'Apache CouchDB 3.5', category: 'data-platforms', icon: 'mdi-database-outline', packages: ['couchdb'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: ['couchdb-interactive-configuration'] },
-  { id: 'neo4j-community', sourceId: 'neo4j', name: 'Neo4j Community Edition', category: 'data-platforms', icon: 'mdi-database-outline', packages: ['neo4j'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'icinga2', sourceId: 'icinga', name: 'Icinga 2', category: 'observability-logging', icon: 'mdi-chart-line', packages: ['icinga2'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: [] },
   { id: 'mysql-community-server-8-4-lts', sourceId: 'mysql-8-4', name: 'MySQL Community Server 8.4 LTS', category: 'data-platforms', icon: 'mdi-database-outline', packages: ['mysql-server'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['mysql-interactive-configuration'] },
   { id: 'opensearch-3', sourceId: 'opensearch-3', name: 'OpenSearch 3', category: 'data-platforms', icon: 'mdi-database-outline', packages: ['opensearch'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'upstream', securityCritical: true, warningKeys: ['opensearch-security-bootstrap'] },
@@ -157,9 +156,9 @@ const expectedProducts = [
   { id: 'plex', sourceId: 'plex', name: 'Plex Media Server', category: 'web-servers', icon: 'mdi-code-tags', packages: ['plexmediaserver'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64', 'armhf'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
 ] as const satisfies readonly VendorProduct[]
 
-describe('150-product vendor catalog', () => {
+describe('149-product vendor catalog', () => {
   it('matches the exact authoritative metadata table in approved order', () => {
-    expect(VENDOR_PRODUCTS).toHaveLength(150)
+    expect(VENDOR_PRODUCTS).toHaveLength(149)
     expect(VENDOR_PRODUCTS).toEqual(expectedProducts)
   })
 
@@ -213,7 +212,7 @@ describe('150-product vendor catalog', () => {
       'cloud-edge': 5,
       'developer-workstation': 18,
       'infrastructure-automation': 6,
-      'data-platforms': 11,
+      'data-platforms': 10,
       'observability-logging': 13,
       'security-secrets': 11,
       'runtimes-sdks': 22,
