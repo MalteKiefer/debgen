@@ -39,7 +39,7 @@
     "eslint": "10.17.0",
     "eslint-plugin-vue": "10.14.0",
     "jsdom": "30.1.2",
-    "sass": "1.105.1",
+    "sass": "2.3.0",
     "tsx": "4.23.16",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
