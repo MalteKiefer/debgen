@@ -40,7 +40,7 @@ Auxiliary trust files use a closed destination kind, never an arbitrary filesyst
 6. Verify whether the product shares a source before creating a new one. Add source-wide data once and product-specific packages or warnings to the product.
 7. Run focused catalog, compatibility, source, generator, and API tests, then `npm run check`.
 
-## Current 150-product matrix
+## Current 182-product matrix
 
 Columns are product ID, source, package set, supported releases, architectures, support level, provenance, and security-critical status. This is the authoritative maintenance snapshot; changes belong in `src/features/vendors/catalog.ts` and `src/features/vendors/sources.ts` together.
 
@@ -198,6 +198,38 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | keybase | keybase | keybase | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
 | plex | plex | plexmediaserver | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | yes |
 | filebot | filebot | filebot | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
+| k6 | k6 | k6 | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | no |
+| ntfy | ntfy | ntfy | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | upstream | yes |
+| crush | charm | crush | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | yes |
+| orca-ide | orca-ide | orca-ide | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| sing-box | sing-box | sing-box | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | upstream | yes |
+| httpie | httpie | httpie | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | upstream | yes |
+| sunshine | sunshine | sunshine | trixie | amd64, arm64 | explicit | upstream | yes |
+| wezterm | wezterm | wezterm | trixie, bookworm, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| lightpanda | lightpanda | lightpanda | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| authelia | authelia | authelia | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | upstream | yes |
+| glow | charm | glow | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | no |
+| bazel | bazel | bazel | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | no |
+| mise | mise | mise | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | no |
+| jitsi-meet | jitsi-meet | jitsi-meet | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | upstream | yes |
+| gum | charm | gum | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | no |
+| nushell | nushell | nushell | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | no |
+| vector | vector | vector | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | no |
+| homebridge | homebridge | homebridge | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | upstream | yes |
+| beekeeper-studio | beekeeper-studio | beekeeper-studio | trixie, forky, sid | amd64, arm64 | generic-debian | manufacturer | no |
+| helium-browser | helium-browser | helium-bin | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| rethinkdb | rethinkdb | rethinkdb | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| goaccess | goaccess | goaccess | trixie, bookworm | amd64, arm64, armhf | explicit | upstream | no |
+| matomo | matomo | matomo-vanilla | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
+| sonic-search | sonic-search | sonic | bookworm | amd64 | explicit | upstream | no |
+| moonlight-qt | moonlight-qt | moonlight-qt | trixie, bookworm, bullseye | arm64, armhf | explicit | upstream | no |
+| gvisor | gvisor | runsc | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| odoo | odoo | odoo | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | yes |
+| eza | eza | eza | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | community-endorsed | no |
+| dokku | dokku | dokku | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| crystal | crystal | crystal | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | explicit | upstream | no |
+| fish-shell | fish-shell | fish | trixie, bookworm, sid | amd64, arm64, armhf | explicit | upstream | no |
+| metasploit-framework | metasploit-framework | metasploit-framework | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 
 ## Explicit exclusions
 

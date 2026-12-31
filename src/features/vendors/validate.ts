@@ -166,14 +166,15 @@ const validateLocation = (sourceId: string, location: RepositoryLocation): void 
       throw repositoryError(sourceId, 'exact-path locations must not define components')
     }
   } else {
-    if (!SAFE_REPOSITORY_SUITE.test(suite)) {
+    // Gemfury-style repositories publish a literal "*" suite and component.
+    if (suite !== '*' && !SAFE_REPOSITORY_SUITE.test(suite)) {
       throw repositoryError(sourceId, 'location suite must use a safe repository token grammar')
     }
     if (location.components.length === 0) {
       throw repositoryError(sourceId, 'normal locations must define at least one component')
     }
     if (location.components.some((component) => (
-      typeof component !== 'string' || !SAFE_REPOSITORY_COMPONENT.test(component)
+      typeof component !== 'string' || (component !== '*' && !SAFE_REPOSITORY_COMPONENT.test(component))
     ))) {
       throw repositoryError(sourceId, 'location components must use a safe repository token grammar')
     }
