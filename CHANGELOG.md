@@ -4,6 +4,7 @@
 
 ### Added
 
+- Program logos in the software lists; programs without one keep the category symbol.
 - GNOME style interface: sidebar with categories, system, software, selection and review pages, search, keyboard shortcuts, and a layout for narrow screens.
 - Style preference (follow system, light, dark) and language preference (follow system or a fixed language).
 - Claude Code, Claude Desktop, Mattermost Desktop, Bruno, electerm, Freelens, Tabby, Throne, Yazi and Zettlr.

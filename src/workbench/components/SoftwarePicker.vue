@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import AppTile from './AppTile.vue'
 import { computed } from 'vue'
 import { getVendorCompatibility } from '../../features/vendors/compatibility'
 import type { SupportedLocale } from '../../i18n/locales'
 import { matchesSearch } from '../../i18n/format'
 import type { SiteCopy } from '../../site/locales'
 import type { WorkbenchState } from '../state'
-import { camelKey, categoryGroups, fill, tileStyle } from '../text'
+import { camelKey, categoryGroups, fill } from '../text'
 import type { WorkbenchHydrationProduct } from '../types'
 
 const props = defineProps<{
@@ -94,7 +95,7 @@ const reportIssueUrl = (product: WorkbenchHydrationProduct): string => {
           :data-unavailable="reason ? 'true' : undefined"
         >
           <label class="row">
-            <span class="tile" :style="tileStyle(product.name)" aria-hidden="true"><span class="sym" :class="`sym--${product.category}`" /></span>
+            <AppTile :id="product.id" :name="product.name" :category="product.category" />
             <span class="row__title">
               {{ product.name }}
               <small v-if="reason">{{ reason }}</small>

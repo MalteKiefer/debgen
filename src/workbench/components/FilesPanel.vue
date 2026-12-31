@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppTile from './AppTile.vue'
 import { computed, watch } from 'vue'
 import { copyText, downloadText } from '../../features/sources/download'
 import { generateSources, getOutputFilename } from '../../features/sources/generate'
@@ -13,7 +14,7 @@ import type { SupportedLocale } from '../../i18n/locales'
 import { interfaceEn } from '../../i18n/messages/interface'
 import type { SiteCopy } from '../../site/locales'
 import type { WorkbenchState } from '../state'
-import { compareCodePoints, fill, tileStyle } from '../text'
+import { compareCodePoints, fill } from '../text'
 import type { WorkbenchHydrationProduct } from '../types'
 
 const props = defineProps<{
@@ -169,7 +170,7 @@ const downloadAll = (): void => download(
           <button type="button" class="btn" @click="emit('go', 'system')">{{ copy.shell.change }}</button>
         </li>
         <li v-for="product in chosen" :key="product.id" class="row">
-          <span class="tile" :style="tileStyle(product.name)" aria-hidden="true"><span class="sym" :class="`sym--${product.category}`" /></span>
+          <AppTile :id="product.id" :name="product.name" :category="product.category" />
           <span class="row__title">{{ product.name }}<small>{{ product.packages.join(' ') }}</small></span>
           <button type="button" class="btn flat" :data-remove="product.id" :aria-label="fill(copy.shell.remove, { product: product.name })" @click="emit('remove', product.id)"><span class="sym sym--close" aria-hidden="true" /></button>
         </li>
