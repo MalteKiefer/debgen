@@ -40,7 +40,7 @@ Auxiliary trust files use a closed destination kind, never an arbitrary filesyst
 6. Verify whether the product shares a source before creating a new one. Add source-wide data once and product-specific packages or warnings to the product.
 7. Run focused catalog, compatibility, source, generator, and API tests, then `npm run check`.
 
-## Current 305-product matrix
+## Current 301-product matrix
 
 Columns are product ID, source, package set, supported releases, architectures, support level, provenance, and security-critical status. This is the authoritative maintenance snapshot; changes belong in `src/features/vendors/catalog.ts` and `src/features/vendors/sources.ts` together.
 
@@ -245,10 +245,6 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | proxmox-ceph-tentacle-test | proxmox-ceph-tentacle-test | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | proxmox-ceph-umbrella | proxmox-ceph-umbrella | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | proxmox-ceph-umbrella-test | proxmox-ceph-umbrella-test | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
-| proxmox-ve-dbgsym | proxmox-ve-dbgsym | qemu-server-dbgsym | trixie | amd64, arm64 | explicit | manufacturer | no |
-| proxmox-backup-server-dbgsym | proxmox-backup-server-dbgsym | proxmox-backup-server-dbgsym | trixie | amd64 | explicit | manufacturer | no |
-| proxmox-mail-gateway-dbgsym | proxmox-mail-gateway-dbgsym | pmg-log-tracker-dbgsym | trixie | amd64 | explicit | manufacturer | no |
-| proxmox-datacenter-manager-dbgsym | proxmox-datacenter-manager-dbgsym | proxmox-datacenter-manager-dbgsym | trixie | amd64 | explicit | manufacturer | no |
 | proxmox-devel | proxmox-devel | debcargo | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | ceph-squid | ceph-squid | cephadm ceph-common | bookworm | amd64, arm64 | explicit | upstream | yes |
 | ceph-tentacle | ceph-tentacle | cephadm ceph-common | bookworm | amd64, arm64 | explicit | upstream | yes |
