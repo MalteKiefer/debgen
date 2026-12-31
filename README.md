@@ -28,7 +28,7 @@ Style and language are under Preferences in the main menu. Keyboard shortcuts:
 ## Features
 
 - Trixie, Bookworm, Bullseye (end of life), Forky and Sid, in DEB822; legacy list format for Bookworm and Bullseye
-- 127 products from 95 repositories, all but one run by the vendor or upstream project: no PPAs, no unsigned repositories, no `apt-key`
+- 126 products from 94 repositories, all but one run by the vendor or upstream project: no PPAs, no unsigned repositories, no `apt-key`
 - One keyring per source, referenced by `Signed-By`, checked against the vendor's published fingerprint where one exists; the script reports keys without one
 - A static versioned API under `/api/v1/` with the same data
 - Ten languages, light and dark style, keyboard shortcuts and a layout for phones
