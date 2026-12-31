@@ -40,7 +40,7 @@ Auxiliary trust files use a closed destination kind, never an arbitrary filesyst
 6. Verify whether the product shares a source before creating a new one. Add source-wide data once and product-specific packages or warnings to the product.
 7. Run focused catalog, compatibility, source, generator, and API tests, then `npm run check`.
 
-## Current 126-product matrix
+## Current 149-product matrix
 
 Columns are product ID, source, package set, supported releases, architectures, support level, provenance, and security-critical status. This is the authoritative maintenance snapshot; changes belong in `src/features/vendors/catalog.ts` and `src/features/vendors/sources.ts` together.
 
@@ -174,6 +174,29 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | throne | throne | throne | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
 | yazi | yazi | yazi | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | no |
 | zettlr | zettlr | zettlr | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | no |
+| chatgpt | chatgpt | chatgpt | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| wine | wine | winehq-stable | trixie, forky | amd64 | explicit | upstream | no |
+| llvm | llvm | clang-21 lld-21 lldb-21 | trixie, bookworm, forky, sid | amd64, arm64 | explicit | upstream | no |
+| jellyfin | jellyfin | jellyfin | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| ngrok | ngrok | ngrok | trixie, bookworm, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| doppler | doppler | doppler | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| infisical | infisical | infisical | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| stripe-cli | stripe-cli | stripe | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| heroku-cli | heroku-cli | heroku | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| openresty | openresty | openresty | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| varnish | varnish | varnish | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| weechat | weechat | weechat-curses weechat-plugins | trixie, bookworm, bullseye | amd64, arm64, armhf | explicit | upstream | yes |
+| nextdns | nextdns | nextdns | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | yes |
+| enpass | enpass | enpass | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
+| intel-oneapi | intel-oneapi | intel-oneapi-toolkit | trixie | amd64 | explicit | manufacturer | no |
+| amd-rocm | amd-rocm | amdrocm10.2 | trixie, bookworm | amd64 | explicit | manufacturer | yes |
+| nvidia-cuda | nvidia-cuda | cuda-toolkit | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| proxmox-backup-client | proxmox-backup-client | proxmox-backup-client | trixie, bookworm, bullseye | amd64 | explicit | manufacturer | yes |
+| cursor | cursor | cursor | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| devin-desktop | devin-desktop | devin-desktop | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
+| antigravity | antigravity | antigravity-app | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| keybase | keybase | keybase | trixie, bookworm, bullseye, forky, sid | amd64 | generic-debian | manufacturer | yes |
+| plex | plex | plexmediaserver | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | yes |
 
 ## Explicit exclusions
 

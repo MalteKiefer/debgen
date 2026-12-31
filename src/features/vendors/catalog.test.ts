@@ -131,11 +131,34 @@ const expectedProducts = [
   { id: 'throne', sourceId: 'throne', name: 'Throne', category: 'vpn-secure-networking', icon: 'mdi-vpn', packages: ['throne'], supportedReleases: ['trixie', 'bookworm', 'bullseye'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: [] },
   { id: 'yazi', sourceId: 'yazi', name: 'Yazi', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['yazi'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'upstream', securityCritical: false, warningKeys: [] },
   { id: 'zettlr', sourceId: 'zettlr', name: 'Zettlr', category: 'desktop-productivity', icon: 'mdi-leaf', packages: ['zettlr'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'upstream', securityCritical: false, warningKeys: [] },
+  { id: 'chatgpt', sourceId: 'chatgpt', name: 'ChatGPT', category: 'desktop-productivity', icon: 'mdi-code-tags', packages: ['chatgpt'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'wine', sourceId: 'wine', name: 'Wine (WineHQ)', category: 'desktop-productivity', icon: 'mdi-code-tags', packages: ['winehq-stable'], supportedReleases: ['trixie', 'forky'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: false, warningKeys: ['wine-needs-i386'] },
+  { id: 'llvm', sourceId: 'llvm', name: 'LLVM 21', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['clang-21', 'lld-21', 'lldb-21'], supportedReleases: ['trixie', 'bookworm', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: false, warningKeys: [] },
+  { id: 'jellyfin', sourceId: 'jellyfin', name: 'Jellyfin', category: 'web-servers', icon: 'mdi-code-tags', packages: ['jellyfin'], supportedReleases: ['trixie', 'bookworm', 'bullseye'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: [] },
+  { id: 'ngrok', sourceId: 'ngrok', name: 'ngrok', category: 'vpn-secure-networking', icon: 'mdi-code-tags', packages: ['ngrok'], supportedReleases: ['trixie', 'bookworm', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'doppler', sourceId: 'doppler', name: 'Doppler CLI', category: 'security-secrets', icon: 'mdi-code-tags', packages: ['doppler'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'infisical', sourceId: 'infisical', name: 'Infisical CLI', category: 'security-secrets', icon: 'mdi-code-tags', packages: ['infisical'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'stripe-cli', sourceId: 'stripe-cli', name: 'Stripe CLI', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['stripe'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'heroku-cli', sourceId: 'heroku-cli', name: 'Heroku CLI', category: 'cloud-edge', icon: 'mdi-code-tags', packages: ['heroku'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'openresty', sourceId: 'openresty', name: 'OpenResty', category: 'web-servers', icon: 'mdi-code-tags', packages: ['openresty'], supportedReleases: ['trixie', 'bookworm', 'bullseye'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: [] },
+  { id: 'varnish', sourceId: 'varnish', name: 'Varnish Cache', category: 'web-servers', icon: 'mdi-code-tags', packages: ['varnish'], supportedReleases: ['trixie', 'bookworm', 'bullseye'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: [] },
+  { id: 'weechat', sourceId: 'weechat', name: 'WeeChat', category: 'messaging-email', icon: 'mdi-code-tags', packages: ['weechat-curses', 'weechat-plugins'], supportedReleases: ['trixie', 'bookworm', 'bullseye'], supportedArchitectures: ['amd64', 'arm64', 'armhf'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: true, warningKeys: [] },
+  { id: 'nextdns', sourceId: 'nextdns', name: 'NextDNS CLI', category: 'vpn-secure-networking', icon: 'mdi-code-tags', packages: ['nextdns'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64', 'armhf'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'enpass', sourceId: 'enpass', name: 'Enpass', category: 'security-secrets', icon: 'mdi-code-tags', packages: ['enpass'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'intel-oneapi', sourceId: 'intel-oneapi', name: 'Intel oneAPI Toolkit', category: 'runtimes-sdks', icon: 'mdi-code-tags', packages: ['intel-oneapi-toolkit'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: false, warningKeys: [] },
+  { id: 'amd-rocm', sourceId: 'amd-rocm', name: 'AMD ROCm 10.2', category: 'runtimes-sdks', icon: 'mdi-code-tags', packages: ['amdrocm10.2'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'nvidia-cuda', sourceId: 'nvidia-cuda', name: 'NVIDIA CUDA Toolkit', category: 'runtimes-sdks', icon: 'mdi-code-tags', packages: ['cuda-toolkit'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'proxmox-backup-client', sourceId: 'proxmox-backup-client', name: 'Proxmox Backup Client', category: 'file-synchronization', icon: 'mdi-code-tags', packages: ['proxmox-backup-client'], supportedReleases: ['trixie', 'bookworm', 'bullseye'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'cursor', sourceId: 'cursor', name: 'Cursor', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['cursor'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'devin-desktop', sourceId: 'devin-desktop', name: 'Devin Desktop (Windsurf)', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['devin-desktop'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: ['devin-adds-microsoft-repository'] },
+  { id: 'antigravity', sourceId: 'antigravity', name: 'Antigravity', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['antigravity-app'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'keybase', sourceId: 'keybase', name: 'Keybase', category: 'messaging-email', icon: 'mdi-code-tags', packages: ['keybase'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
+  { id: 'plex', sourceId: 'plex', name: 'Plex Media Server', category: 'web-servers', icon: 'mdi-code-tags', packages: ['plexmediaserver'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64', 'armhf'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
 ] as const satisfies readonly VendorProduct[]
 
-describe('126-product vendor catalog', () => {
+describe('149-product vendor catalog', () => {
   it('matches the exact authoritative metadata table in approved order', () => {
-    expect(VENDOR_PRODUCTS).toHaveLength(126)
+    expect(VENDOR_PRODUCTS).toHaveLength(149)
     expect(VENDOR_PRODUCTS).toEqual(expectedProducts)
   })
 
@@ -183,23 +206,23 @@ describe('126-product vendor catalog', () => {
       VENDOR_PRODUCTS.filter((product) => product.category === category).length,
     ]))).toEqual({
       'web-browsers': 10,
-      'messaging-email': 4,
-      'vpn-secure-networking': 13,
+      'messaging-email': 6,
+      'vpn-secure-networking': 15,
       'containers-kubernetes': 5,
-      'cloud-edge': 4,
-      'developer-workstation': 13,
+      'cloud-edge': 5,
+      'developer-workstation': 18,
       'infrastructure-automation': 6,
       'data-platforms': 10,
       'observability-logging': 13,
-      'security-secrets': 8,
-      'runtimes-sdks': 19,
+      'security-secrets': 11,
+      'runtimes-sdks': 22,
       'remote-desktop': 2,
       'virtualization': 2,
       'development-platforms-cicd': 7,
-      'web-servers': 4,
-      'file-synchronization': 1,
+      'web-servers': 8,
+      'file-synchronization': 2,
       games: 2,
-      'desktop-productivity': 3,
+      'desktop-productivity': 5,
     })
   })
 
