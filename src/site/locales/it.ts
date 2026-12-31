@@ -2,15 +2,15 @@ import type { LocaleCopy } from './en'
 
 export const it = {
   skipLink: 'Vai alla configurazione',
-  hero: { title: 'Configuriamo {release}.', lead: 'Scegli la tua versione di Debian e il software che desideri. DebGen scrive i file delle sorgenti e mostra ogni comando prima che tu lo esegua.' },
+  hero: { title: 'Configuriamo {release}.', lead: 'Scegli la tua versione di Debian e il software che desideri. DebGen scrive i file delle fonti e mostra ogni comando prima che tu lo esegua.' },
   sections: { system: 'Il tuo sistema', software: 'Il tuo software', files: 'I tuoi file', install: 'Come installare' },
   software: { selected: 'Selezionati: {count}' },
   files: { downloadAll: 'Scarica tutti i file (.tar)' },
-  install: { debian: 'Installa le sorgenti Debian', vendor: 'Aggiungi i repository dei produttori', packages: 'Aggiorna e installa' },
+  install: { debian: 'Installa le fonti Debian', vendor: 'Aggiungi i repository dei produttori', packages: 'Aggiorna e installa' },
   footer: { notAffiliated: 'Creato per gli utenti Debian. Non affiliato al progetto Debian.', catalog: '{products} applicazioni da {sources} repository dei produttori.', source: 'Codice sorgente su GitHub', report: 'Segnala un problema' },
   actions: { copy: 'Copia', download: 'Scarica', copied: 'Copiato.', downloaded: 'Scaricato.' },
   errors: { copyFailed: 'Copia non riuscita. Copia il contenuto manualmente.', downloadFailed: 'Download non riuscito. Salva il file manualmente.' },
-  trust: { review: 'Verifica ogni sorgente, chiave e comando prima dell’uso.' },
+  trust: { review: 'Verifica ogni fonte, chiave e comando prima dell’uso.' },
   shell: {
     sections: 'Sezioni',
     software: 'Programmi',
@@ -34,7 +34,7 @@ export const it = {
     nothingSelectedHint: 'Attiva i programmi in una categoria.',
     selection: 'La tua selezione',
     noSoftware: 'Nessun programma selezionato',
-    onlyDebian: 'Vengono scritte solo le sorgenti Debian.',
+    onlyDebian: 'Vengono scritte solo le fonti Debian.',
     choose: 'Scegli',
     change: 'Modifica',
     remove: 'Rimuovi {product}',
@@ -42,7 +42,7 @@ export const it = {
     contribHint: 'Software libero che richiede parti non libere',
     nonFreeHint: 'Software senza licenza libera',
     firmwareHint: 'Firmware per Wi-Fi, grafica e altro',
-    tagline: 'Sorgenti APT Debian, generate nel browser',
+    tagline: 'Fonti APT Debian, generate nel browser',
     website: 'Sito web',
     previousNext: 'Sezione precedente o successiva',
     backToSections: 'Torna alle sezioni',
@@ -50,5 +50,5 @@ export const it = {
     toggle: 'Attiva o disattiva programma',
     closeOverlay: 'Chiudi ricerca o finestra',
   },
-  seo: { workbenchTitle: 'Workbench DebGen', workbenchDescription: 'Crea configurazioni trasparenti delle sorgenti di pacchetti Debian e verifica ogni repository prima dell’uso.', repositoryDescription: 'Verifica provenienza, chiavi di firma, pacchetti e compatibilità Debian di un repository.', sourceDescription: 'Ispeziona una sorgente di pacchetti, la chiave di firma e i sistemi Debian supportati.', categoryDescription: 'Esplora le sorgenti di pacchetti Debian verificate per categoria.' },
+  seo: { workbenchTitle: 'DebGen - Generatore di sources.list per Debian', workbenchDescription: 'Genera elenchi di fonti APT sicuri e configurazioni di repository firmati per Debian e oltre 100 repository di fornitori, da controllare prima di applicarli.', repositoryDescription: 'Verifica provenienza, chiavi di firma, pacchetti e compatibilità Debian di un repository.', sourceDescription: 'Ispeziona una fonte di pacchetti, la chiave di firma e i sistemi Debian supportati.', categoryDescription: 'Esplora le fonti di pacchetti Debian verificate per categoria.' },
 } satisfies LocaleCopy
