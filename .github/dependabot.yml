@@ -1,17 +1,20 @@
 version: 2
 updates:
+  # No target-branch: setting it would exclude security updates from these rules.
   - package-ecosystem: github-actions
     directory: /
-    target-branch: master
     schedule:
       interval: weekly
     # Only propose releases that have been public for at least 7 days.
     cooldown:
       default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
+        update-types: [minor, patch]
 
   - package-ecosystem: npm
     directory: /
-    target-branch: master
     schedule:
       interval: weekly
     cooldown:
@@ -22,11 +25,12 @@ updates:
         patterns:
           - vue
           - '@vue/*'
-      development-dependencies:
-        dependency-type: development
-        update-types:
-          - minor
-          - patch
+      minor-and-patch:
+        update-types: [minor, patch]
+      # One pull request for all fixes: single ones cannot pass npm audit.
+      security:
+        applies-to: security-updates
+        patterns: ['*']
     ignore:
       # typescript-eslint supports only typescript <6.1.0; drop once it supports 7.x.
       - dependency-name: typescript
