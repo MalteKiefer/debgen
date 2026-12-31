@@ -27,7 +27,7 @@ export const interfaceRu = {
   vendor: {
     eyebrow: 'Шаг 2 из 3', heading: 'Официальное ПО', description: 'Выберите проверенные источники пакетов, совместимые с вашей системой Debian.',
     searchLabel: 'Поиск ПО', searchPlaceholder: 'Например, Docker или Firefox', categoryGroup: 'Категории ПО', allCategories: 'Все категории', categoryAria: 'Категория {category}', catalog: 'Каталог продуктов', empty: 'Нет продуктов, соответствующих поиску и фильтрам.',
-    filters: { originLabel: 'Происхождение источника', compatibilityLabel: 'Совместимость', allOrigins: 'Все происхождения', allCompatibility: 'Любая совместимость', compatible: 'Совместимо', incompatible: 'Несовместимо' },
+    filters: { originLabel: 'Происхождение источника', compatibilityLabel: 'Совместимость', allOrigins: 'Любое происхождение', allCompatibility: 'Любая совместимость', compatible: 'Совместимо', incompatible: 'Несовместимо' },
     origins: { manufacturer: 'Производитель', upstream: 'Основной проект', communityEndorsed: 'Одобренное сообщество', maintainer: 'Сопровождающий DebGen', debianNative: 'Из Debian' },
     support: { explicit: 'Явная поддержка', genericDebian: 'Общая поддержка Debian', repositoryOnly: 'Только наличие репозитория' },
   },
@@ -39,7 +39,7 @@ export const interfaceRu = {
     'proton-vpn-supported-environment': 'Официально поддерживается только текущий стабильный выпуск Debian с GNOME и графической средой.',
     'tor-not-browser': 'Этот репозиторий предоставляет демон и клиент Tor, но не Tor Browser.',
     'wine-needs-i386': 'Перед установкой выполните `sudo dpkg --add-architecture i386`: пакетам WineHQ нужны и библиотеки i386.',
-    'devin-adds-microsoft-repository': 'Пакет Devin Desktop также добавляет репозиторий Visual Studio Code от Microsoft и его ключ; при неинтерактивной установке без запроса.',
+    'devin-adds-microsoft-repository': 'Пакет Devin Desktop также добавляет репозиторий Visual Studio Code от Microsoft и его ключ, а при неинтерактивной установке делает это без запроса.',
     'zen-browser-repackaged': 'Пакет собран из релиза upstream сопровождающим DebGen. Проект Zen Browser его не предоставляет и не одобряет.',
     'nvidia-container-toolkit-prerequisites': 'Требуются поддерживаемый GPU NVIDIA, установленный драйвер NVIDIA и поддерживаемая среда контейнеров.',
     'mariadb-no-setup-script': 'Официальный скрипт настройки MariaDB не запускается; используется только проверенный репозиторий.',
@@ -60,16 +60,16 @@ export const interfaceRu = {
     'yarn-classic-only': 'Этот репозиторий устанавливает Yarn Classic 1.x, а не современный Yarn под управлением Corepack.',
     unknown: 'Проверьте предупреждение источника с идентификатором {warningKey}.',
   },
-  summary: { ariaLabel: 'Текущий выбор', modes: { perVendor: 'По источникам', combined: 'Объединённо', byCategory: 'По категориям' } },
+  summary: { ariaLabel: 'Текущий выбор', modes: { perVendor: 'По источникам', combined: 'Всё вместе', byCategory: 'По категориям' } },
   review: {
     eyebrow: 'Шаг 3 из 3', heading: 'Проверка и экспорт', description: 'Проверьте каждый файл и команду перед использованием в системе Debian.', localGenerated: 'Создано локально',
     selectedSoftware: 'Выбранное ПО', emptySelection: 'Дополнительные источники пакетов не выбраны. Будет создан только файл Debian.', outputAria: 'Группировка вывода', outputLegend: 'Сгруппировать вывод',
-    modes: { perVendor: { label: 'По источникам', description: 'Один файл для каждого источника репозитория' }, combined: { label: 'Объединённо', description: 'Все источники поставщиков в одном файле' }, byCategory: { label: 'По категориям', description: 'Группировать файлы по назначению' } },
+    modes: { perVendor: { label: 'По источникам', description: 'Один файл для каждого источника репозитория' }, combined: { label: 'Всё вместе', description: 'Все источники производителей в одном файле' }, byCategory: { label: 'По категориям', description: 'Группировать файлы по назначению' } },
     warningsAria: 'Важные примечания', warningsTitle: 'Проверьте перед экспортом',
   },
-  artifacts: { descriptions: { debianSource: 'Источники пакетов Debian', repositorySource: 'Источник пакетов для {product}', preference: 'Приоритет пакетов для {product}', setupScript: 'Инструкции по установке выбранных источников поставщиков', combinedSources: 'Объединённые источники пакетов поставщиков', categorySources: 'Источники пакетов: {category}', generic: 'Созданный файл {filename}' } },
+  artifacts: { descriptions: { debianSource: 'Источники пакетов Debian', repositorySource: 'Источник пакетов для {product}', preference: 'Приоритет пакетов для {product}', setupScript: 'Инструкции по установке выбранных источников производителей', combinedSources: 'Объединённые источники пакетов производителей', categorySources: 'Источники пакетов: {category}', generic: 'Созданный файл {filename}' } },
   files: { eyebrow: 'Набор файлов', title: 'Созданные файлы', tabList: 'Созданные файлы', actions: 'Действия с выбранным файлом', copyAria: 'Копировать {filename}', downloadAria: 'Скачать {filename}', contentAria: 'Содержимое {filename}', copySuccess: 'Файл {filename} скопирован.', copyError: 'Не удалось скопировать. Скопируйте содержимое вручную из области просмотра.', downloadSuccess: 'Файл {filename} скачан.', downloadError: 'Не удалось скачать. Сохраните содержимое вручную из области просмотра.' },
-  install: { ariaLabel: 'Команды установки', eyebrow: 'Установка', title: 'Проверенные команды', warning: 'Проверяйте файлы и команды перед запуском. Запускайте их только в системе, которой управляете.', setupAria: 'Настройка репозиториев', setupTitle: '1. Настроить репозитории', setupDescription: 'Устанавливает ключи и файлы источников и обновляет индекс пакетов.', setupActions: 'Действия со скриптом настройки', setupCopyAria: 'Копировать настройку репозиториев', packagesAria: 'Установка пакетов', packagesTitle: '2. Установить выбранные пакеты', packagesDescription: 'Запускайте эту команду только после проверки новых источников пакетов.', packagesCopyAria: 'Копировать установку пакетов', packageCommandAria: 'Команда установки пакетов', copySuccess: '{label} скопировано.', copyError: 'Не удалось скопировать. Скопируйте {label} вручную.', downloadSuccess: 'Файл {filename} скачан.', downloadError: 'Не удалось скачать. Сохраните скрипт настройки вручную из области просмотра.', setupLabel: 'Настройка репозиториев', packageLabel: 'Установка пакетов' },
+  install: { ariaLabel: 'Команды установки', eyebrow: 'Установка', title: 'Проверенные команды', warning: 'Проверяйте файлы и команды перед запуском. Запускайте их только в системе, которой управляете.', setupAria: 'Настройка репозиториев', setupTitle: '1. Настроить репозитории', setupDescription: 'Устанавливает ключи и файлы источников и обновляет индекс пакетов.', setupActions: 'Действия со скриптом настройки', setupCopyAria: 'Копировать настройку репозиториев', packagesAria: 'Установка пакетов', packagesTitle: '2. Установить выбранные пакеты', packagesDescription: 'Запускайте эту команду только после проверки новых источников пакетов.', packagesCopyAria: 'Копировать установку пакетов', packageCommandAria: 'Команда установки пакетов', copySuccess: 'Скопировано: {label}.', copyError: 'Не удалось скопировать. Скопируйте вручную: {label}.', downloadSuccess: 'Файл {filename} скачан.', downloadError: 'Не удалось скачать. Сохраните скрипт настройки вручную из области просмотра.', setupLabel: 'Настройка репозиториев', packageLabel: 'Установка пакетов' },
   feedback: { generatedCopySuccess: 'Созданная конфигурация скопирована.', generatedCopyError: 'Не удалось скопировать. Выделите созданную конфигурацию и скопируйте её вручную.', generatedDownloadSuccess: 'Файл {filename} скачан.', generatedDownloadError: 'Не удалось скачать. Выделите созданную конфигурацию и сохраните её вручную.' },
 } satisfies InterfaceMessageSchema
 
@@ -100,7 +100,7 @@ export const interfacePl = {
   vendor: {
     eyebrow: 'Krok 2 z 3', heading: 'Oficjalne oprogramowanie', description: 'Wybierz zweryfikowane źródła pakietów zgodne z systemem Debian.',
     searchLabel: 'Szukaj oprogramowania', searchPlaceholder: 'Na przykład Docker lub Firefox', categoryGroup: 'Kategorie oprogramowania', allCategories: 'Wszystkie kategorie', categoryAria: 'Kategoria {category}', catalog: 'Katalog produktów', empty: 'Żaden produkt nie pasuje do wyszukiwania i filtrów.',
-    filters: { originLabel: 'Pochodzenie źródła', compatibilityLabel: 'Zgodność', allOrigins: 'Wszystkie pochodzenia', allCompatibility: 'Dowolna zgodność', compatible: 'Zgodne', incompatible: 'Niezgodne' },
+    filters: { originLabel: 'Pochodzenie źródła', compatibilityLabel: 'Zgodność', allOrigins: 'Dowolne pochodzenie', allCompatibility: 'Dowolna zgodność', compatible: 'Zgodne', incompatible: 'Niezgodne' },
     origins: { manufacturer: 'Producent', upstream: 'Projekt źródłowy', communityEndorsed: 'Zatwierdzona społeczność', maintainer: 'Opiekun DebGen', debianNative: 'Natywne dla Debiana' },
     support: { explicit: 'Wyraźne wsparcie', genericDebian: 'Ogólne wsparcie Debiana', repositoryOnly: 'Tylko dostępność repozytorium' },
   },
@@ -112,7 +112,7 @@ export const interfacePl = {
     'proton-vpn-supported-environment': 'Oficjalnie obsługiwane jest tylko bieżące stabilne wydanie Debiana z GNOME i środowiskiem graficznym.',
     'tor-not-browser': 'To repozytorium dostarcza demona i klienta Tor, ale nie Tor Browser.',
     'wine-needs-i386': 'Przed instalacją wykonaj `sudo dpkg --add-architecture i386`: pakiety WineHQ wymagają także bibliotek i386.',
-    'devin-adds-microsoft-repository': 'Pakiet Devin Desktop dodaje też repozytorium Visual Studio Code firmy Microsoft wraz z kluczem, a przy instalacji nieinteraktywnej bez pytania.',
+    'devin-adds-microsoft-repository': 'Pakiet Devin Desktop dodaje też repozytorium Visual Studio Code firmy Microsoft wraz z kluczem, a przy instalacji nieinteraktywnej robi to bez pytania.',
     'zen-browser-repackaged': 'Przepakowane z wydania upstream przez opiekuna DebGen. Projekt Zen Browser tego nie udostępnia ani nie popiera.',
     'nvidia-container-toolkit-prerequisites': 'Wymaga obsługiwanej karty NVIDIA, zainstalowanego sterownika NVIDIA i obsługiwanego środowiska kontenerowego.',
     'mariadb-no-setup-script': 'Oficjalny skrypt konfiguracji MariaDB nie jest uruchamiany; używane jest tylko sprawdzone repozytorium.',
@@ -137,12 +137,12 @@ export const interfacePl = {
   review: {
     eyebrow: 'Krok 3 z 3', heading: 'Sprawdź i eksportuj', description: 'Sprawdź każdy plik i polecenie przed użyciem w systemie Debian.', localGenerated: 'Wygenerowano lokalnie',
     selectedSoftware: 'Wybrane oprogramowanie', emptySelection: 'Nie wybrano dodatkowych źródeł pakietów. Zostanie wygenerowany tylko plik Debiana.', outputAria: 'Grupowanie wyjścia', outputLegend: 'Grupuj wyjście',
-    modes: { perVendor: { label: 'Według źródła', description: 'Jeden plik dla każdego źródła repozytorium' }, combined: { label: 'Łącznie', description: 'Wszystkie źródła dostawców w jednym pliku' }, byCategory: { label: 'Według kategorii', description: 'Grupuj pliki według zastosowania' } },
+    modes: { perVendor: { label: 'Według źródła', description: 'Jeden plik dla każdego źródła repozytorium' }, combined: { label: 'Łącznie', description: 'Wszystkie źródła producentów w jednym pliku' }, byCategory: { label: 'Według kategorii', description: 'Grupuj pliki według zastosowania' } },
     warningsAria: 'Ważne uwagi', warningsTitle: 'Sprawdź przed eksportem',
   },
-  artifacts: { descriptions: { debianSource: 'Źródła pakietów Debiana', repositorySource: 'Źródło pakietów dla {product}', preference: 'Priorytet pakietów dla {product}', setupScript: 'Instrukcje instalacji wybranych źródeł dostawców', combinedSources: 'Połączone źródła pakietów dostawców', categorySources: 'Źródła pakietów: {category}', generic: 'Wygenerowany plik {filename}' } },
+  artifacts: { descriptions: { debianSource: 'Źródła pakietów Debiana', repositorySource: 'Źródło pakietów dla {product}', preference: 'Priorytet pakietów dla {product}', setupScript: 'Instrukcje instalacji wybranych źródeł producentów', combinedSources: 'Połączone źródła pakietów producentów', categorySources: 'Źródła pakietów: {category}', generic: 'Wygenerowany plik {filename}' } },
   files: { eyebrow: 'Pakiet plików', title: 'Wygenerowane pliki', tabList: 'Wygenerowane pliki', actions: 'Działania dla wybranego pliku', copyAria: 'Kopiuj {filename}', downloadAria: 'Pobierz {filename}', contentAria: 'Zawartość {filename}', copySuccess: 'Skopiowano {filename}.', copyError: 'Kopiowanie nie powiodło się. Skopiuj zawartość ręcznie z podglądu.', downloadSuccess: 'Pobrano {filename}.', downloadError: 'Pobieranie nie powiodło się. Zapisz zawartość ręcznie z podglądu.' },
-  install: { ariaLabel: 'Polecenia instalacji', eyebrow: 'Instalacja', title: 'Sprawdzone polecenia', warning: 'Sprawdź pliki i polecenia przed uruchomieniem. Uruchamiaj je tylko w zarządzanym przez siebie systemie.', setupAria: 'Konfiguracja repozytoriów', setupTitle: '1. Skonfiguruj repozytoria', setupDescription: 'Instaluje klucze i pliki źródeł oraz aktualizuje indeks pakietów.', setupActions: 'Działania dla skryptu konfiguracji', setupCopyAria: 'Kopiuj konfigurację repozytoriów', packagesAria: 'Instalacja pakietów', packagesTitle: '2. Zainstaluj wybrane pakiety', packagesDescription: 'Uruchom to polecenie dopiero po sprawdzeniu nowych źródeł pakietów.', packagesCopyAria: 'Kopiuj instalację pakietów', packageCommandAria: 'Polecenie instalacji pakietów', copySuccess: 'Skopiowano {label}.', copyError: 'Kopiowanie nie powiodło się. Skopiuj ręcznie: {label}.', downloadSuccess: 'Pobrano {filename}.', downloadError: 'Pobieranie nie powiodło się. Zapisz skrypt konfiguracji ręcznie z podglądu.', setupLabel: 'Konfiguracja repozytoriów', packageLabel: 'Instalacja pakietów' },
+  install: { ariaLabel: 'Polecenia instalacji', eyebrow: 'Instalacja', title: 'Sprawdzone polecenia', warning: 'Sprawdź pliki i polecenia przed uruchomieniem. Uruchamiaj je tylko w zarządzanym przez siebie systemie.', setupAria: 'Konfiguracja repozytoriów', setupTitle: '1. Skonfiguruj repozytoria', setupDescription: 'Instaluje klucze i pliki źródeł oraz aktualizuje indeks pakietów.', setupActions: 'Działania dla skryptu konfiguracji', setupCopyAria: 'Kopiuj konfigurację repozytoriów', packagesAria: 'Instalacja pakietów', packagesTitle: '2. Zainstaluj wybrane pakiety', packagesDescription: 'Uruchom to polecenie dopiero po sprawdzeniu nowych źródeł pakietów.', packagesCopyAria: 'Kopiuj instalację pakietów', packageCommandAria: 'Polecenie instalacji pakietów', copySuccess: 'Skopiowano: {label}.', copyError: 'Kopiowanie nie powiodło się. Skopiuj ręcznie: {label}.', downloadSuccess: 'Pobrano {filename}.', downloadError: 'Pobieranie nie powiodło się. Zapisz skrypt konfiguracji ręcznie z podglądu.', setupLabel: 'Konfiguracja repozytoriów', packageLabel: 'Instalacja pakietów' },
   feedback: { generatedCopySuccess: 'Skopiowano wygenerowaną konfigurację.', generatedCopyError: 'Kopiowanie nie powiodło się. Zaznacz wygenerowaną konfigurację i skopiuj ją ręcznie.', generatedDownloadSuccess: 'Pobrano {filename}.', generatedDownloadError: 'Pobieranie nie powiodło się. Zaznacz wygenerowaną konfigurację i zapisz ją ręcznie.' },
 } satisfies InterfaceMessageSchema
 
@@ -210,19 +210,19 @@ export const interfaceZhCN = {
   review: {
     eyebrow: '第 3 步，共 3 步', heading: '检查并导出', description: '在 Debian 系统上使用前，请检查每个文件和命令。', localGenerated: '本地生成',
     selectedSoftware: '已选软件', emptySelection: '未选择附加软件包源。将仅生成 Debian 文件。', outputAria: '输出分组', outputLegend: '对输出进行分组',
-    modes: { perVendor: { label: '按来源', description: '每个仓库来源一个文件' }, combined: { label: '合并', description: '所有供应商来源合并到一个文件' }, byCategory: { label: '按类别', description: '按用途对文件分组' } },
+    modes: { perVendor: { label: '按来源', description: '每个软件仓库源一个文件' }, combined: { label: '合并', description: '所有供应商软件源合并到一个文件' }, byCategory: { label: '按类别', description: '按用途对文件分组' } },
     warningsAria: '重要提示', warningsTitle: '导出前请检查',
   },
-  artifacts: { descriptions: { debianSource: 'Debian 软件包源', repositorySource: '{product} 的软件包源', preference: '{product} 的软件包优先级', setupScript: '所选供应商来源的安装说明', combinedSources: '合并的供应商软件包源', categorySources: '软件包源：{category}', generic: '已生成文件 {filename}' } },
+  artifacts: { descriptions: { debianSource: 'Debian 软件包源', repositorySource: '{product} 的软件包源', preference: '{product} 的软件包优先级', setupScript: '所选供应商软件源的安装说明', combinedSources: '合并的供应商软件包源', categorySources: '软件包源：{category}', generic: '已生成文件 {filename}' } },
   files: { eyebrow: '文件包', title: '已生成文件', tabList: '已生成文件', actions: '所选文件的操作', copyAria: '复制 {filename}', downloadAria: '下载 {filename}', contentAria: '{filename} 的内容', copySuccess: '已复制 {filename}。', copyError: '复制失败。请从预览中手动复制内容。', downloadSuccess: '已下载 {filename}。', downloadError: '下载失败。请从预览中手动保存内容。' },
-  install: { ariaLabel: '安装命令', eyebrow: '安装', title: '已检查的命令', warning: '运行前请检查文件和命令。仅在您管理的系统上运行它们。', setupAria: '仓库设置', setupTitle: '1. 配置仓库', setupDescription: '安装密钥和来源文件并更新软件包索引。', setupActions: '设置脚本的操作', setupCopyAria: '复制仓库设置', packagesAria: '软件包安装', packagesTitle: '2. 安装所选软件包', packagesDescription: '请仅在检查新软件包源后运行此命令。', packagesCopyAria: '复制软件包安装命令', packageCommandAria: '软件包安装命令', copySuccess: '已复制{label}。', copyError: '复制失败。请手动复制{label}。', downloadSuccess: '已下载 {filename}。', downloadError: '下载失败。请从预览中手动保存设置脚本。', setupLabel: '仓库设置', packageLabel: '软件包安装' },
+  install: { ariaLabel: '安装命令', eyebrow: '安装', title: '已检查的命令', warning: '运行前请检查文件和命令。仅在你管理的系统上运行它们。', setupAria: '仓库设置', setupTitle: '1. 配置仓库', setupDescription: '安装密钥和软件源文件并更新软件包索引。', setupActions: '设置脚本的操作', setupCopyAria: '复制仓库设置', packagesAria: '软件包安装', packagesTitle: '2. 安装所选软件包', packagesDescription: '请仅在检查新软件包源后运行此命令。', packagesCopyAria: '复制软件包安装命令', packageCommandAria: '软件包安装命令', copySuccess: '已复制{label}。', copyError: '复制失败。请手动复制{label}。', downloadSuccess: '已下载 {filename}。', downloadError: '下载失败。请从预览中手动保存设置脚本。', setupLabel: '仓库设置', packageLabel: '软件包安装' },
   feedback: { generatedCopySuccess: '已复制生成的配置。', generatedCopyError: '复制失败。请选择生成的配置并手动复制。', generatedDownloadSuccess: '已下载 {filename}。', generatedDownloadError: '下载失败。请选择生成的配置并手动保存。' },
 } satisfies InterfaceMessageSchema
 
 export const interfaceJa = {
   header: { brand: 'DebGen', title: 'Debian Workbench', trust: '公式パッケージソースのみを使用し、透明な設定を使用前に確認できます。', projectLinks: 'プロジェクトリンク', liberapay: 'Liberapay でプロジェクトを支援', github: 'GitHub でプロジェクトを開く' },
   progress: { ariaLabel: 'Studio の手順', stepAria: '手順 {step}: {label}', steps: { system: 'Debian システム', software: '公式ソフトウェア', review: '確認とエクスポート' } },
-  system: { eyebrow: '3 手順中 1', heading: 'Debian システム', description: 'Debian リリース、アーキテクチャ、必要なパッケージソースを選択します。', currentSystem: '現在のシステム' },
+  system: { eyebrow: '手順 1/3', heading: 'Debian システム', description: 'Debian リリース、アーキテクチャ、必要なパッケージソースを選択します。', currentSystem: '現在のシステム' },
   controls: {
     title: 'パッケージソースを設定',
     releaseStatus: { stable: '安定版', oldstableLts: '以前の安定版 / LTS', oldoldstableEol: '旧版 / サポート終了', testing: 'テスト版', unstable: '不安定版' },
@@ -244,7 +244,7 @@ export const interfaceJa = {
   workspace: { ariaLabel: 'Debian Studio ワークスペース' },
   categories: { webBrowsers: 'ウェブブラウザー', messagingEmail: 'メッセージとメール', vpnSecureNetworking: 'VPN と安全なネットワーク', remoteDesktop: 'リモートデスクトップ', containersKubernetes: 'コンテナーと Kubernetes', cloudEdge: 'クラウドとエッジ', infrastructureAutomation: 'インフラ自動化', dataPlatforms: 'データプラットフォーム', observabilityLogging: '可観測性とログ', securitySecrets: 'セキュリティとシークレット', developerWorkstation: '開発者ワークステーション', runtimesSdks: 'ランタイムと SDK', developmentPlatformsCicd: '開発プラットフォームと CI/CD', webServers: 'Web サーバー', fileSynchronization: 'ファイル同期', virtualization: '仮想化', games: 'ゲーム', desktopProductivity: 'デスクトップ生産性' },
   vendor: {
-    eyebrow: '3 手順中 2', heading: '公式ソフトウェア', description: 'Debian システムと互換性のある検証済みパッケージソースを選択します。',
+    eyebrow: '手順 2/3', heading: '公式ソフトウェア', description: 'Debian システムと互換性のある検証済みパッケージソースを選択します。',
     searchLabel: 'ソフトウェアを検索', searchPlaceholder: '例: Docker または Firefox', categoryGroup: 'ソフトウェアカテゴリー', allCategories: 'すべてのカテゴリー', categoryAria: 'カテゴリー {category}', catalog: '製品カタログ', empty: '検索条件とフィルターに一致する製品はありません。',
     filters: { originLabel: 'ソースの提供元', compatibilityLabel: '互換性', allOrigins: 'すべての提供元', allCompatibility: 'すべての互換性', compatible: '互換', incompatible: '非互換' },
     origins: { manufacturer: 'メーカー', upstream: 'アップストリームプロジェクト', communityEndorsed: '承認済みコミュニティ', maintainer: 'DebGen メンテナー', debianNative: 'Debian 標準' },
@@ -281,13 +281,13 @@ export const interfaceJa = {
   },
   summary: { ariaLabel: '現在の選択', modes: { perVendor: 'ソース別', combined: '結合', byCategory: 'カテゴリー別' } },
   review: {
-    eyebrow: '3 手順中 3', heading: '確認とエクスポート', description: 'Debian システムで使用する前に、すべてのファイルとコマンドを確認してください。', localGenerated: 'ローカルで生成',
+    eyebrow: '手順 3/3', heading: '確認とエクスポート', description: 'Debian システムで使用する前に、すべてのファイルとコマンドを確認してください。', localGenerated: 'ローカルで生成',
     selectedSoftware: '選択したソフトウェア', emptySelection: '追加のパッケージソースは選択されていません。Debian ファイルのみを生成します。', outputAria: '出力のグループ化', outputLegend: '出力をグループ化',
     modes: { perVendor: { label: 'ソース別', description: 'リポジトリソースごとに 1 ファイル' }, combined: { label: '結合', description: 'すべてのベンダーソースを 1 ファイルにまとめる' }, byCategory: { label: 'カテゴリー別', description: '用途別にファイルをグループ化' } },
     warningsAria: '重要な注意事項', warningsTitle: 'エクスポート前に確認',
   },
   artifacts: { descriptions: { debianSource: 'Debian パッケージソース', repositorySource: '{product} のパッケージソース', preference: '{product} のパッケージ優先度', setupScript: '選択したベンダーソースのインストール手順', combinedSources: '結合されたベンダーパッケージソース', categorySources: 'パッケージソース: {category}', generic: '生成ファイル {filename}' } },
   files: { eyebrow: 'ファイル一式', title: '生成されたファイル', tabList: '生成されたファイル', actions: '選択したファイルの操作', copyAria: '{filename} をコピー', downloadAria: '{filename} をダウンロード', contentAria: '{filename} の内容', copySuccess: '{filename} をコピーしました。', copyError: 'コピーできませんでした。プレビューから内容を手動でコピーしてください。', downloadSuccess: '{filename} をダウンロードしました。', downloadError: 'ダウンロードできませんでした。プレビューから内容を手動で保存してください。' },
-  install: { ariaLabel: 'インストールコマンド', eyebrow: 'インストール', title: '確認済みコマンド', warning: '実行前にファイルとコマンドを確認してください。管理しているシステムでのみ実行してください。', setupAria: 'リポジトリ設定', setupTitle: '1. リポジトリを設定', setupDescription: 'キーとソースファイルをインストールし、パッケージインデックスを更新します。', setupActions: 'セットアップスクリプトの操作', setupCopyAria: 'リポジトリ設定をコピー', packagesAria: 'パッケージのインストール', packagesTitle: '2. 選択したパッケージをインストール', packagesDescription: '新しいパッケージソースを確認した後にのみ、このコマンドを実行してください。', packagesCopyAria: 'パッケージインストールをコピー', packageCommandAria: 'パッケージインストールコマンド', copySuccess: '{label} をコピーしました。', copyError: 'コピーできませんでした。{label} を手動でコピーしてください。', downloadSuccess: '{filename} をダウンロードしました。', downloadError: 'ダウンロードできませんでした。プレビューからセットアップスクリプトを手動で保存してください。', setupLabel: 'リポジトリ設定', packageLabel: 'パッケージインストール' },
+  install: { ariaLabel: 'インストールコマンド', eyebrow: 'インストール', title: '確認済みコマンド', warning: '実行前にファイルとコマンドを確認してください。管理しているシステムでのみ実行してください。', setupAria: 'リポジトリ設定', setupTitle: '1. リポジトリを設定', setupDescription: '鍵とソースファイルをインストールし、パッケージインデックスを更新します。', setupActions: 'セットアップスクリプトの操作', setupCopyAria: 'リポジトリ設定をコピー', packagesAria: 'パッケージのインストール', packagesTitle: '2. 選択したパッケージをインストール', packagesDescription: '新しいパッケージソースを確認した後にのみ、このコマンドを実行してください。', packagesCopyAria: 'パッケージインストールをコピー', packageCommandAria: 'パッケージインストールコマンド', copySuccess: '{label} をコピーしました。', copyError: 'コピーできませんでした。{label} を手動でコピーしてください。', downloadSuccess: '{filename} をダウンロードしました。', downloadError: 'ダウンロードできませんでした。プレビューからセットアップスクリプトを手動で保存してください。', setupLabel: 'リポジトリ設定', packageLabel: 'パッケージインストール' },
   feedback: { generatedCopySuccess: '生成された設定をコピーしました。', generatedCopyError: 'コピーできませんでした。生成された設定を選択して手動でコピーしてください。', generatedDownloadSuccess: '{filename} をダウンロードしました。', generatedDownloadError: 'ダウンロードできませんでした。生成された設定を選択して手動で保存してください。' },
 } satisfies InterfaceMessageSchema
