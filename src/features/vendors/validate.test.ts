@@ -71,6 +71,14 @@ describe('validateRepositoryCatalog', () => {
     expect(() => validateRepositoryCatalog(isSource ? entries as RepositorySource[] : [source()], isSource ? [product()] : entries as VendorProduct[])).toThrow(message)
   })
 
+  it('accepts the literal star suite and component, but no other glob', () => {
+    const at = (suite: string, component: string) => () => validateRepositoryCatalog(
+      [source({ locations: [{ ...source().locations[0], suite, components: [component] }] })], [product()])
+    expect(at('*', '*')).not.toThrow()
+    expect(at('book*', 'main')).toThrow(/suite/)
+    expect(at('bookworm', 'ma*')).toThrow(/components/)
+  })
+
   it('rejects non-HTTPS URLs', () => {
     expect(() => validateRepositoryCatalog([source({ locations: [{ ...source().locations[0], uri: 'http://vendor.example/debian' }] })], [product()]))
       .toThrow(/source.*location.*https/i)
