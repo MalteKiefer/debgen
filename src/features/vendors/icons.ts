@@ -1,4 +1,4 @@
-/** Icons verified against the bundled @mdi/font package by catalog.test.ts. */
+/** Material Design icon names, exposed by the static API. */
 export const VENDOR_MDI_ICONS = [
   'mdi-web',
   'mdi-message-text-outline',
