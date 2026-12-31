@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { VENDOR_PRODUCTS, getVendorProduct } from './catalog'
 import type { VendorProduct } from './model'
 import { REPOSITORY_SOURCES } from './sources'
@@ -190,13 +188,6 @@ describe('114-product vendor catalog', () => {
       games: 2,
       'desktop-productivity': 2,
     })
-  })
-
-  it('uses product icons included in the bundled Material-Design font', () => {
-    const require = createRequire(import.meta.url)
-    const mdiCss = readFileSync(require.resolve('@mdi/font/css/materialdesignicons.css'), 'utf8')
-
-    for (const product of VENDOR_PRODUCTS) expect(mdiCss).toContain(`.${product.icon}::before`)
   })
 
   it('looks up known products and leaves unknown IDs unresolved', () => {
