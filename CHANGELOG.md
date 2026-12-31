@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- JDK 25 from Azul Zulu and BellSoft Liberica.
+- arm64 for Google Chrome and TeamViewer; trixie for NetBird and Microsoft OpenJDK 25.
+- Zabbix and Wazuh link to the documentation of the configured version.
+
 ### Upgrade notes
 
 - **Breaking:** the static API no longer offers bullseye for Docker, CouchDB, Azure CLI, Icinga, MariaDB, Signal, NordVPN, MySQL, NGINX, OpenVPN and Neo4j, bookworm for Neo4j, or armhf for Visual Studio Code. The bullseye release status is `oldoldstable / EOL`.
