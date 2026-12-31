@@ -3,17 +3,17 @@
 [![CI](https://github.com/MalteKiefer/debgen/actions/workflows/ci.yml/badge.svg)](https://github.com/MalteKiefer/debgen/actions/workflows/ci.yml)
 [![GitHub Pages](https://github.com/MalteKiefer/debgen/actions/workflows/pages.yml/badge.svg)](https://github.com/MalteKiefer/debgen/actions/workflows/pages.yml)
 
-A Debian sources list generator. Pick a release, pick your repos, get reviewed DEB822 `.sources` files, signing keys, and install scripts. No blind `curl | sudo bash`, ever.
+A Debian APT source generator. Pick a release, an architecture and repositories, get `.sources` files, signing key setup and an install script to review before running.
 
-**Live at [debgen.org](https://debgen.org/)** (mirror: [maltekiefer.github.io/debgen](https://maltekiefer.github.io/debgen/)). Runs entirely client-side, nothing you configure leaves your browser.
+**Live at [debgen.org](https://debgen.org/).** Generation runs in the browser; nothing you select is sent to a server.
 
-## What's in the box
+## Features
 
-- Trixie, Bookworm, Bullseye, Forky, Sid, DEB822 everywhere
-- 114 verified vendor repos: manufacturer-operated or explicitly upstream-endorsed only, no PPAs, no unsigned mirrors, no `apt-key`
-- Every signing key in its own `Signed-By` keyring, checked against the vendor's published fingerprints where they exist; the script flags keys without one
-- A versioned static API at `/api/v1/`, same deterministic data the UI runs on
-- Ten languages, dark terminal UI, keyboard and vim navigation, works without JavaScript
+- Trixie, Bookworm, Bullseye (end of life), Forky and Sid, in DEB822; legacy list format for Bookworm and Bullseye
+- 114 products from 84 vendor and upstream repositories: no PPAs, no unsigned repositories, no `apt-key`
+- One keyring per source, referenced by `Signed-By`, checked against the vendor's published fingerprint where one exists; the script reports keys without one
+- A static versioned API under `/api/v1/` with the same data
+- Ten languages
 
 ## Quick curl
 
@@ -32,7 +32,7 @@ Manufacturer-operated or explicitly upstream-endorsed sources only. No PPAs, no 
 
 ```sh
 npm ci
-npm run dev      # local Vite server
+npm run dev      # build and preview the site
 npm run check    # tests, typecheck, lint, build
 ```
 
@@ -40,6 +40,6 @@ Node `>=24.15.0 <25`.
 
 ## Docs
 
-- [Catalog maintenance](docs/catalog-maintenance.md) — product matrix, admission policy, key rotation, vendor audits
-- [Translations](docs/translations.md) — locale schema, fallback, plural rules
-- [Static API](docs/api.md) — manifests, canonical sources, curl safety, relative URL resolution
+- [Catalog maintenance](docs/catalog-maintenance.md): product matrix, admission policy, key rotation, vendor audits
+- [Translations](docs/translations.md): locale schema, fallback, plural rules
+- [Static API](docs/api.md): manifests, canonical sources, curl safety, relative URL resolution
