@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { generateApi } from './generate-api'
-import { VENDOR_PRODUCTS } from '../src/features/vendors/catalog'
+import { SUPPORTED_PRODUCTS } from '../src/features/vendors/eol'
 import { RELEASES } from '../src/features/sources/releases'
 import type { SupportedLocale } from '../src/i18n/locales'
 import { OPENAPI } from '../src/site/api/openapi'
@@ -180,7 +180,7 @@ export async function buildSite({ outputDir, baseUrl, renderer }: BuildSiteOptio
       state: createDefaultState(),
       manifest: {
         releases: RELEASES,
-        products: VENDOR_PRODUCTS.map(toWorkbenchHydrationProduct),
+        products: SUPPORTED_PRODUCTS.map(toWorkbenchHydrationProduct),
       },
     }
     const rendered = await workbenchBuild.renderWorkbenchApp(payload)

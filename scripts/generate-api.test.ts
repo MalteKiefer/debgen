@@ -2,11 +2,11 @@ import { access, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { VENDOR_PRODUCTS } from '../src/features/vendors/catalog'
+import { SUPPORTED_PRODUCTS } from '../src/features/vendors/eol'
 import { getVendorCompatibility } from '../src/features/vendors/compatibility'
 import type { SystemArchitecture } from '../src/features/vendors/model'
 import { categoryMessageKey } from '../src/features/vendors/presentation'
-import { REPOSITORY_SOURCES } from '../src/features/vendors/sources'
+import { SUPPORTED_SOURCES } from '../src/features/vendors/eol'
 import { RELEASES } from '../src/features/sources/releases'
 import { assertManifestUrlsExist, generateApi, resolveManifestUrl } from './generate-api'
 
@@ -268,10 +268,10 @@ describe('versioned static API generation', () => {
       verifiedAt: string
       productIds: string[]
       warnings: string[]
-      locations: typeof REPOSITORY_SOURCES[number]['locations']
-      keys: typeof REPOSITORY_SOURCES[number]['keys']
-      auxiliaryTrustFiles: typeof REPOSITORY_SOURCES[number]['auxiliaryTrustFiles']
-      preferenceFiles: typeof REPOSITORY_SOURCES[number]['preferenceFiles']
+      locations: typeof SUPPORTED_SOURCES[number]['locations']
+      keys: typeof SUPPORTED_SOURCES[number]['keys']
+      auxiliaryTrustFiles: typeof SUPPORTED_SOURCES[number]['auxiliaryTrustFiles']
+      preferenceFiles: typeof SUPPORTED_SOURCES[number]['preferenceFiles']
       compatibility: Array<{
         release: string
         architecture: string
@@ -312,10 +312,10 @@ describe('versioned static API generation', () => {
       sources: { url: 'sources.json' },
       vendors: { url: 'vendors.json' },
     })
-    expect(sources.map((source) => source.id)).toEqual(REPOSITORY_SOURCES.map((source) => source.id).sort())
-    for (const repositorySource of REPOSITORY_SOURCES) {
+    expect(sources.map((source) => source.id)).toEqual(SUPPORTED_SOURCES.map((source) => source.id).sort())
+    for (const repositorySource of SUPPORTED_SOURCES) {
       const entry = sources.find((source) => source.id === repositorySource.id)
-      const products = VENDOR_PRODUCTS
+      const products = SUPPORTED_PRODUCTS
         .filter((product) => product.sourceId === repositorySource.id)
         .sort((left, right) => left.id.localeCompare(right.id, 'en'))
       expect(entry).toMatchObject({
@@ -383,10 +383,10 @@ describe('versioned static API generation', () => {
       join(firstOutputRoot, 'sources/onepassword/trixie/amd64/install.sh'),
       'utf8',
     )).resolves.toMatch(/\/etc\/debsig\/policies\/.+\/1password\.pol[\s\S]+\/usr\/share\/debsig\/keyrings\/.+\/debsig\.gpg/)
-    const repositoryProducts = VENDOR_PRODUCTS
+    const repositoryProducts = SUPPORTED_PRODUCTS
     expect(vendors.map((vendor) => vendor.id)).toEqual([...vendors.map((vendor) => vendor.id)].sort())
-    expect(vendors.map((vendor) => vendor.id)).toEqual(VENDOR_PRODUCTS.map((product) => product.id).sort())
-    expect(VENDOR_PRODUCTS.every((product) => typeof product.sourceId === 'string')).toBe(true)
+    expect(vendors.map((vendor) => vendor.id)).toEqual(SUPPORTED_PRODUCTS.map((product) => product.id).sort())
+    expect(SUPPORTED_PRODUCTS.every((product) => typeof product.sourceId === 'string')).toBe(true)
     expect(vendors.every((vendor) => typeof vendor.sourceId === 'string' && typeof vendor.documentationUrl === 'string')).toBe(true)
     for (const product of repositoryProducts) {
       const entry = vendors.find((vendor) => vendor.id === product.id)

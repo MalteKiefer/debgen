@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { version } from '../../../package.json'
-import { VENDOR_PRODUCTS } from '../../features/vendors/catalog'
-import { REPOSITORY_SOURCES } from '../../features/vendors/sources'
+import { SUPPORTED_PRODUCTS, SUPPORTED_SOURCES } from '../../features/vendors/eol'
 import { SUPPORTED_LOCALES, type SupportedLocale } from '../../i18n/locales'
 import type { SiteCopy } from '../../site/locales'
 import { sitePath } from '../../site/routes'
@@ -40,7 +39,7 @@ const links = computed(() => [
   { label: 'API', href: `${props.basePath}api/v1/catalog.json` },
 ])
 
-const catalog = computed(() => fill(props.copy.footer.catalog, { products: VENDOR_PRODUCTS.length, sources: REPOSITORY_SOURCES.length }))
+const catalog = computed(() => fill(props.copy.footer.catalog, { products: SUPPORTED_PRODUCTS.length, sources: SUPPORTED_SOURCES.length }))
 
 const shortcuts = computed(() => [
   [shell.value.preferences, 'Ctrl ,'],

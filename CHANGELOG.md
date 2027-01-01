@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Removed
+
+- **Breaking:** end-of-life versions are left out of the site and API automatically. This removes the Ceph Squid entries (end of life 2026-12-02); their API URLs return 404.
+
 ### Added
 
 - 67 products for further supported versions, offered side by side: among others Zabbix 6.0, 7.0 and 8.0, Kubernetes 1.35 to 1.38, MariaDB 10.11 to 13.1, MongoDB 7.0 to 9.0, HAProxy 2.6 to 3.5 and LLVM 22 and 23. Versioned families warn to add only one.
