@@ -16,7 +16,7 @@ The validator rejects unknown or unselected sources, duplicate IDs and package n
 
 Use a manufacturer-operated or upstream-project-operated HTTPS repository by default. `community-endorsed` is permitted only if the manufacturer or upstream explicitly recommends that exact repository, the product is not security critical, and the product is labelled `community-endorsed`. Security-critical products never use community infrastructure.
 
-One exception: `maintainer` marks a package built by the DebGen maintainer in [apt-repo](https://github.com/MalteKiefer/apt-repo). It is used only for `zen-browser`, which upstream does not offer as a Debian repository, and always carries the `zen-browser-repackaged` warning. Upstream does not endorse it. Do not use this provenance for further products without a documented decision.
+One exception: `maintainer` marks a package built by the DebGen maintainer in [apt-repo](https://github.com/MalteKiefer/apt-repo). The maintainer decided to offer every package of that repository except `kiefer-repo`, its own setup package. Each one carries the `apt-repo-repackaged` warning; upstream does not endorse it. This also covers programs named in the exclusion list at the end of this document (Bitwarden, RustDesk): the exclusion applies to their vendors' own delivery. Add or remove products as the repository's package index changes.
 
 Do not add PPAs, unendorsed mirrors, standalone DEB downloads, Snap, Flatpak, AppImage, HTTP repositories, opaque remote setup scripts, `apt-key`, or unsigned repositories. Yarn is specifically Yarn Classic 1.x; current Yarn is distributed through Corepack rather than a new APT source. NodeSource remains excluded.
 
@@ -40,7 +40,7 @@ Auxiliary trust files use a closed destination kind, never an arbitrary filesyst
 6. Verify whether the product shares a source before creating a new one. Add source-wide data once and product-specific packages or warnings to the product.
 7. Run focused catalog, compatibility, source, generator, and API tests, then `npm run check`.
 
-## Current 301-product matrix
+## Current 360-product matrix
 
 Columns are product ID, source, package set, supported releases, architectures, support level, provenance, and security-critical status. This is the authoritative maintenance snapshot; changes belong in `src/features/vendors/catalog.ts` and `src/features/vendors/sources.ts` together.
 
@@ -151,6 +151,65 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | librewolf | librewolf | librewolf | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
 | lutris | lutris | lutris | trixie | amd64 | explicit | community-endorsed | no |
 | zen-browser | kiefer-networks | zen-browser | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| affine | kiefer-networks | affine | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| appflowy | kiefer-networks | appflowy | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| aw-tauri | kiefer-networks | aw-tauri | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| balena-etcher | kiefer-networks | balena-etcher | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | yes |
+| bat | kiefer-networks | bat | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| beszel-agent | kiefer-networks | beszel-agent | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| bitwarden | kiefer-networks | bitwarden | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | yes |
+| cinny | kiefer-networks | cinny | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | yes |
+| code-server | kiefer-networks | code-server | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| dbgate | kiefer-networks | dbgate | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | yes |
+| dive | kiefer-networks | dive | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| draw-io | kiefer-networks | draw.io | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| ente | kiefer-networks | ente | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| espanso | kiefer-networks | espanso | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | yes |
+| fd | kiefer-networks | fd | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| feishin | kiefer-networks | feishin | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| filen | kiefer-networks | filen | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| fzf | kiefer-networks | fzf | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| gopeed | kiefer-networks | gopeed | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| grpcurl | kiefer-networks | grpcurl | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| headlamp | kiefer-networks | headlamp | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | yes |
+| headscale | kiefer-networks | headscale | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| hugo | kiefer-networks | hugo | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | no |
+| jan | kiefer-networks | jan | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | no |
+| jdownloader | kiefer-networks | jdownloader | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| joplin | kiefer-networks | joplin | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | no |
+| k9s | kiefer-networks | k9s | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| lan-mouse | kiefer-networks | lan-mouse | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| lapce | kiefer-networks | lapce | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| legcord | kiefer-networks | legcord | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| localsend | kiefer-networks | localsend | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| mailspring | kiefer-networks | mailspring | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| minikube | kiefer-networks | minikube | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| mockoon | kiefer-networks | mockoon | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| neo-htop | kiefer-networks | neo-htop | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| open-webui | kiefer-networks | open-webui | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| opendeck | kiefer-networks | opendeck | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| pandoc | kiefer-networks | pandoc | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| proton-pass | kiefer-networks | proton-pass | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | yes |
+| protonmail-bridge | kiefer-networks | protonmail-bridge | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | yes |
+| pulsar | kiefer-networks | pulsar | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| quarto | kiefer-networks | quarto | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| readest | kiefer-networks | readest | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| ripgrep | kiefer-networks | ripgrep | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | no |
+| rocketchat | kiefer-networks | rocketchat | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | yes |
+| rustdesk | kiefer-networks | rustdesk | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| simplenote | kiefer-networks | simplenote | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| simplex | kiefer-networks | simplex | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| siyuan | kiefer-networks | siyuan | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| sniffnet | kiefer-networks | sniffnet | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| sparrowwallet | kiefer-networks | sparrowwallet | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| switch-hosts | kiefer-networks | switch-hosts | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| tabularis | kiefer-networks | tabularis | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | yes |
+| tidal-hifi | kiefer-networks | tidal-hifi | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| trilium | kiefer-networks | trilium | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| upscayl | kiefer-networks | upscayl | trixie, bookworm, forky, sid | amd64 | explicit | maintainer | no |
+| watchexec-cli | kiefer-networks | watchexec-cli | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
+| windscribe | kiefer-networks | windscribe | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | yes |
+| zoxide | kiefer-networks | zoxide | trixie, bookworm, forky, sid | amd64, arm64 | explicit | maintainer | no |
 | pritunl-client | pritunl-client | pritunl-client | trixie, bookworm | amd64 | explicit | manufacturer | yes |
 | azure-functions-core-tools-4 | microsoft-prod | azure-functions-core-tools-4 | bookworm | amd64, arm64 | explicit | manufacturer | yes |
 | mysql-shell-8-4 | mysql-8-4 | mysql-shell | trixie, bookworm | amd64 | explicit | manufacturer | yes |
