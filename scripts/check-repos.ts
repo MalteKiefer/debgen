@@ -2,7 +2,8 @@
 // still exist, and does a vendor publish a newer version channel than the one we offer?
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { EOL } from '../src/features/vendors/eol'
+import { gunzipSync } from 'node:zlib'
+import { VENDOR_PRODUCTS } from '../src/features/vendors/catalog'
 import { REPOSITORY_SOURCES } from '../src/features/vendors/sources'
 import type { RepositoryLocation, RepositorySource } from '../src/features/vendors/model'
 
@@ -12,7 +13,7 @@ export const VERSIONED: Readonly<Record<string, { find: string, ignore?: readonl
   'elastic-9': { find: '9' },
   'opensearch-3': { find: '3' },
   'opensearch-dashboards-3': { find: '3' },
-  'odoo': { find: '19.0' },
+  'odoo': { find: '19.0', ignore: ['20.0'] },
   'emqx-enterprise': { find: '6' },
   'rudder': { find: '9.2' },
   'openproject': { find: '18' },
@@ -117,6 +118,42 @@ export const hasChannel = (release: string | undefined, location: RepositoryLoca
   )))
 }
 
+// True when every published build of our packages is marked alpha, beta or rc.
+export const isPreRelease = (index: string, names: readonly string[]): boolean => {
+  const versions = index.split(/\r?\n\r?\n/u)
+    .filter(entry => names.includes(/^Package: (\S+)/mu.exec(entry)?.[1] ?? ''))
+    .map(entry => /^Version: (\S+)/mu.exec(entry)?.[1] ?? '')
+  return versions.length > 0 && versions.every(version => /[~.+-](?:alpha|beta|rc)(?![a-z])/iu.test(version))
+}
+
+const fetchPackages = async ({ uri, suite, components, architectures }: RepositoryLocation): Promise<string> => {
+  const base = uri.replace(/\/*$/u, '/')
+  const urls = components.length === 0
+    ? [`${base}${suite === '/' || suite === './' ? '' : suite}Packages.gz`]
+    : components.map(component => `${base}dists/${suite}/${component}/binary-${architectures[0]}/Packages.gz`)
+  const indexes = await Promise.all(urls.map(async (url) => {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(90_000), headers: { 'user-agent': 'Debian APT-HTTP/1.3' } })
+      return response.ok ? gunzipSync(Buffer.from(await response.arrayBuffer())).toString() : ''
+    } catch {
+      // unreadable index: the channel is reported and a person decides
+      return ''
+    }
+  }))
+  return indexes.join('\n\n')
+}
+
+// MariaDB does not mark release candidates in package versions, so ask its release list.
+const unreleasedMariaDb = async (): Promise<string[]> => {
+  try {
+    const response = await fetch('https://downloads.mariadb.org/rest-api/mariadb/', { signal: AbortSignal.timeout(30_000) })
+    const { major_releases: releases } = await response.json() as { major_releases: { release_id: string, release_status: string }[] }
+    return releases.filter(release => release.release_status !== 'Stable').map(release => release.release_id)
+  } catch {
+    return []
+  }
+}
+
 const pool = async <T>(items: readonly T[], work: (item: T) => Promise<void>): Promise<void> => {
   const queue = [...items]
   await Promise.all(Array.from({ length: 8 }, async () => {
@@ -128,8 +165,7 @@ export const checkRepositories = async (sources: readonly RepositorySource[] = R
   const broken: string[] = []
   const unreachable: string[] = []
   const newer: string[] = []
-  const today = new Date().toISOString().slice(0, 10)
-  const ended = sources.filter(source => (EOL[source.id] ?? today) < today).map(source => `${source.id}: end of life since ${EOL[source.id]}`)
+  const unreleased = await unreleasedMariaDb()
   const offered = new Set(sources.flatMap(source => source.locations.map(channel)))
 
   await pool(sources, async (source) => {
@@ -147,24 +183,26 @@ export const checkRepositories = async (sources: readonly RepositorySource[] = R
     const found: string[] = []
     for (const version of candidates(watch.find)) {
       if (watch.ignore?.includes(version)) continue
+      if (source.id.startsWith('mariadb-community-') && unreleased.includes(version)) continue
       const next = replaceVersion(location, watch.find, version)
       if (offered.has(channel(next))) continue
       const release = await fetchRelease(releaseUrl(next))
-      if (release !== null && hasChannel(release, next)) found.push(version)
+      if (release === null || !hasChannel(release, next)) continue
+      const names = VENDOR_PRODUCTS.filter(product => product.sourceId === source.id).flatMap(product => product.packages)
+      if (!isPreRelease(await fetchPackages(next), names)) found.push(version)
     }
     if (found.length) newer.push(`${source.id}: offers ${watch.find}, also published: ${found.join(', ')}`)
   })
 
   const unique = (lines: string[]) => [...new Set(lines)].sort()
-  return { broken: unique(broken), unreachable: unique(unreachable), newer: unique(newer), ended: unique(ended) }
+  return { broken: unique(broken), unreachable: unique(unreachable), newer: unique(newer) }
 }
 
 const section = (title: string, lines: readonly string[]): string[] => (
   lines.length ? [`## ${title}`, '', ...lines.map(line => `- ${line}`), ''] : []
 )
 
-export const formatReport = ({ broken, unreachable, newer, ended }: Awaited<ReturnType<typeof checkRepositories>>): string => [
-  ...section('End of life, hidden from the site and API', ended),
+export const formatReport = ({ broken, unreachable, newer }: Awaited<ReturnType<typeof checkRepositories>>): string => [
   ...section('Newer version channels', newer),
   ...section('Release file missing, or no packages for our component', broken),
   ...section('Server did not answer', unreachable),

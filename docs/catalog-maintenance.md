@@ -492,8 +492,8 @@ Listed on request, with the `proxmox-subscription` warning. They answer 401 with
 
 ## Versions
 
-Every version a vendor still supports is offered side by side. An end-of-life version is left out of the site and API automatically: add its date to `src/features/vendors/eol.ts` and the daily Pages build does the rest. Versions without a published date stay. The weekly check reports hidden entries.
+Every version a vendor still supports is offered side by side. An end-of-life version is left out of the site and API automatically: add its date to `src/features/vendors/eol.ts` and the daily Pages build does the rest. Versions without a published date stay. The weekly check does not list hidden entries.
 
 ## Automated repository check
 
-`.github/workflows/repo-check.yml` runs `scripts/check-repos.ts` every Monday and keeps one issue with newer version channels and unreachable or missing Release files. It changes nothing. A source with a version in its URL, suite or component belongs in `VERSIONED` there, a test enforces it; add channels we reject (pre-releases, short-term releases) to `ignore`.
+`.github/workflows/repo-check.yml` runs `scripts/check-repos.ts` every Monday and keeps one issue with newer version channels and unreachable or missing Release files. It changes nothing. A source with a version in its URL, suite or component belongs in `VERSIONED` there, a test enforces it; channels with only alpha, beta or rc packages are skipped, add other rejected channels to `ignore`.
