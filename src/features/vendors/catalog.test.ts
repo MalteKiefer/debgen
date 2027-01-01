@@ -306,6 +306,12 @@ const expectedProducts = [
   { id: 'yaak', sourceId: 'kiefer-networks', name: 'Yaak', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['yaak'], supportedReleases: ['trixie', 'bookworm', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'maintainer', securityCritical: false, warningKeys: ['apt-repo-repackaged'] },
   { id: 'youtube-music', sourceId: 'kiefer-networks', name: 'Pear Desktop', category: 'desktop-productivity', icon: 'mdi-code-tags', packages: ['youtube-music'], supportedReleases: ['trixie', 'bookworm', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'maintainer', securityCritical: false, warningKeys: ['apt-repo-repackaged'] },
   { id: 'zero-claw', sourceId: 'kiefer-networks', name: 'ZeroClaw', category: 'desktop-productivity', icon: 'mdi-code-tags', packages: ['zero-claw'], supportedReleases: ['trixie', 'bookworm', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'maintainer', securityCritical: false, warningKeys: ['apt-repo-repackaged'] },
+  { id: 'clashmi', sourceId: 'kiefer-networks', name: 'Clash Mi', category: 'vpn-secure-networking', icon: 'mdi-code-tags', packages: ['clashmi'], supportedReleases: ['trixie', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'maintainer', securityCritical: true, warningKeys: ['apt-repo-repackaged'] },
+  { id: 'crossdesk', sourceId: 'kiefer-networks', name: 'CrossDesk', category: 'remote-desktop', icon: 'mdi-code-tags', packages: ['crossdesk'], supportedReleases: ['trixie', 'bookworm', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'maintainer', securityCritical: true, warningKeys: ['apt-repo-repackaged'] },
+  { id: 'deskflow', sourceId: 'kiefer-networks', name: 'Deskflow', category: 'remote-desktop', icon: 'mdi-code-tags', packages: ['deskflow'], supportedReleases: ['trixie', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'maintainer', securityCritical: true, warningKeys: ['apt-repo-repackaged', 'apt-repo-debian-first'] },
+  { id: 'helix', sourceId: 'kiefer-networks', name: 'Helix', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['helix'], supportedReleases: ['trixie', 'bookworm', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'maintainer', securityCritical: false, warningKeys: ['apt-repo-repackaged'] },
+  { id: 'karing', sourceId: 'kiefer-networks', name: 'Karing', category: 'vpn-secure-networking', icon: 'mdi-code-tags', packages: ['karing'], supportedReleases: ['trixie', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'maintainer', securityCritical: true, warningKeys: ['apt-repo-repackaged'] },
+  { id: 'tolaria', sourceId: 'kiefer-networks', name: 'Tolaria', category: 'desktop-productivity', icon: 'mdi-code-tags', packages: ['tolaria'], supportedReleases: ['trixie', 'bookworm', 'forky', 'sid'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'maintainer', securityCritical: false, warningKeys: ['apt-repo-repackaged'] },
   { id: 'librewolf', sourceId: 'librewolf', name: 'LibreWolf', category: 'web-browsers', icon: 'mdi-web', packages: ['librewolf'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'upstream', securityCritical: true, warningKeys: [] },
   { id: 'lutris', sourceId: 'lutris', name: 'Lutris', category: 'games', icon: 'mdi-code-tags', packages: ['lutris'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'community-endorsed', securityCritical: false, warningKeys: [] },
   { id: 'pritunl-client', sourceId: 'pritunl-client', name: 'Pritunl Client', category: 'vpn-secure-networking', icon: 'mdi-vpn', packages: ['pritunl-client'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
@@ -583,7 +589,7 @@ const expectedProducts = [
 
 describe('433-product vendor catalog', () => {
   it('matches the exact authoritative metadata table in approved order', () => {
-    expect(VENDOR_PRODUCTS).toHaveLength(574)
+    expect(VENDOR_PRODUCTS).toHaveLength(580)
     expect(VENDOR_PRODUCTS).toEqual(expectedProducts)
   })
 
@@ -632,22 +638,22 @@ describe('433-product vendor catalog', () => {
     ]))).toEqual({
       'web-browsers': 12,
       'messaging-email': 29,
-      'vpn-secure-networking': 41,
+      'vpn-secure-networking': 43,
       'containers-kubernetes': 23,
       'cloud-edge': 5,
-      'developer-workstation': 98,
+      'developer-workstation': 99,
       'infrastructure-automation': 20,
       'data-platforms': 62,
       'observability-logging': 48,
       'security-secrets': 38,
       'runtimes-sdks': 24,
-      'remote-desktop': 8,
+      'remote-desktop': 10,
       'virtualization': 11,
       'development-platforms-cicd': 13,
       'web-servers': 32,
       'file-synchronization': 25,
       games: 3,
-      'desktop-productivity': 82,
+      'desktop-productivity': 83,
     })
   })
 

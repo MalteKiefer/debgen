@@ -204,6 +204,12 @@ export const WEBSITES: Readonly<Record<string, string>> = {
   'yaak': 'https://github.com/mountain-loop/yaak',
   'youtube-music': 'https://github.com/pear-devs/pear-desktop',
   'zero-claw': 'https://github.com/zeroclaw-labs/zeroclaw',
+  'clashmi': 'https://github.com/KaringX/clashmi',
+  'crossdesk': 'https://github.com/kunkundi/crossdesk',
+  'deskflow': 'https://github.com/deskflow/deskflow',
+  'helix': 'https://github.com/helix-editor/helix',
+  'karing': 'https://github.com/KaringX/karing',
+  'tolaria': 'https://github.com/refactoringhq/tolaria',
 }
 
 export const websiteOf = ({ id, sourceId }: Pick<VendorProduct, 'id' | 'sourceId'>): string => (
