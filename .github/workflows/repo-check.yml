@@ -1,0 +1,61 @@
+# Opens or updates one issue when a vendor publishes a newer version channel
+# or a Release file we point to is gone.
+name: Repository check
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: repo-check
+
+jobs:
+  check:
+    name: Check repositories
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      issues: write # one report issue
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check repositories
+        run: |
+          status=0
+          npx --no-install tsx scripts/check-repos.ts > report.md || status=$?
+          # 1 means findings; anything else is a crash.
+          test "$status" -le 1
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update the report issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="Repository check: newer versions or broken sources"
+          number=$(gh issue list --state open --author "app/github-actions" --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -s report.md ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file report.md
+            else
+              gh issue create --title "$title" --body-file report.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "No findings in the latest run."
+          fi
