@@ -328,6 +328,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           <span>{{ group.title }}</span>
           <span v-if="picked(group.category)" class="count">{{ picked(group.category) }}</span>
         </a>
+        <hr>
+        <a :href="`${initialState.basePath}api/`">
+          <span class="sym sym--api" aria-hidden="true" />
+          <span>API</span>
+        </a>
       </nav>
       <footer>DebGen {{ version }}</footer>
     </aside>

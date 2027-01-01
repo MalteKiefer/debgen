@@ -1,5 +1,7 @@
 # Static API
 
+Interactive reference (Swagger UI): <https://debgen.org/api/>, OpenAPI file: <https://debgen.org/api/openapi.json>.
+
 The public API is static and language-neutral. The primary origin is `https://debgen.org/api/v1/`; a fork has its own Pages origin and repository path. Consumers must resolve every manifest `url` relative to the manifest URL, not concatenate a hard-coded host. This keeps direct downloads correct for the primary site, forks, custom Pages paths, and local previews.
 
 ## Manifests and Debian files
