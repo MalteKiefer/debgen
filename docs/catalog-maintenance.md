@@ -290,17 +290,23 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | fish-shell | fish-shell | fish | trixie, bookworm, sid | amd64, arm64, armhf | explicit | upstream | no |
 | metasploit-framework | metasploit-framework | metasploit-framework | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
 | proxmox-ve | proxmox-ve | proxmox-ve | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| proxmox-ve-enterprise | proxmox-ve-enterprise | proxmox-ve | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | proxmox-ve-test | proxmox-ve-test | proxmox-ve | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | proxmox-backup-server | proxmox-backup-server | proxmox-backup-server | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-backup-server-enterprise | proxmox-backup-server-enterprise | proxmox-backup-server | trixie | amd64 | explicit | manufacturer | yes |
 | proxmox-backup-server-test | proxmox-backup-server-test | proxmox-backup-server | trixie | amd64 | explicit | manufacturer | yes |
 | proxmox-mail-gateway | proxmox-mail-gateway | proxmox-mailgateway | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-mail-gateway-enterprise | proxmox-mail-gateway-enterprise | proxmox-mailgateway | trixie | amd64 | explicit | manufacturer | yes |
 | proxmox-mail-gateway-test | proxmox-mail-gateway-test | proxmox-mailgateway | trixie | amd64 | explicit | manufacturer | yes |
 | proxmox-datacenter-manager | proxmox-datacenter-manager | proxmox-datacenter-manager-meta | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-datacenter-manager-enterprise | proxmox-datacenter-manager-enterprise | proxmox-datacenter-manager-meta | trixie | amd64 | explicit | manufacturer | yes |
 | proxmox-datacenter-manager-test | proxmox-datacenter-manager-test | proxmox-datacenter-manager-meta | trixie | amd64 | explicit | manufacturer | yes |
 | proxmox-backup-client-test | proxmox-backup-client-test | proxmox-backup-client | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | proxmox-ceph-squid | proxmox-ceph-squid | ceph-common | trixie | amd64 | explicit | manufacturer | yes |
+| proxmox-ceph-squid-enterprise | proxmox-ceph-squid-enterprise | ceph-common | trixie | amd64 | explicit | manufacturer | yes |
 | proxmox-ceph-squid-test | proxmox-ceph-squid-test | ceph-common | trixie | amd64 | explicit | manufacturer | yes |
 | proxmox-ceph-tentacle | proxmox-ceph-tentacle | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
+| proxmox-ceph-tentacle-enterprise | proxmox-ceph-tentacle-enterprise | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | proxmox-ceph-tentacle-test | proxmox-ceph-tentacle-test | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | proxmox-ceph-umbrella | proxmox-ceph-umbrella | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
 | proxmox-ceph-umbrella-test | proxmox-ceph-umbrella-test | ceph-common | trixie | amd64, arm64 | explicit | manufacturer | yes |
@@ -412,6 +418,10 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 ## Explicit exclusions
 
 Do not add Tor Browser, Docker Desktop, Discord, Zoom, Slack, JetBrains Toolbox, Postman, Bitwarden Desktop, GitKraken, RustDesk, OBS Studio, Dropbox, or Spotify. Also exclude RabbitMQ, Percona, Puppet Core, Netdata, New Relic, TimescaleDB, CockroachDB, Kopia, OpenVPN Access Server, and Helm. Their delivery, transport, key, community provenance, support policy, or version coupling does not meet this release policy. Helm is particularly excluded because its documented APT infrastructure is community operated while its use is security critical.
+
+## Proxmox enterprise repositories
+
+Listed on request, with the `proxmox-subscription` warning. They answer 401 without a subscription, so URIs and components come from the Proxmox documentation, are not verified by fetching, and the weekly check skips them.
 
 ## Automated repository check
 

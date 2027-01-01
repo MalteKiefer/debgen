@@ -247,17 +247,23 @@ const expectedProducts = [
   { id: 'fish-shell', sourceId: 'fish-shell', name: 'fish', category: 'developer-workstation', icon: 'mdi-code-tags', packages: ['fish'], supportedReleases: ['trixie', 'bookworm', 'sid'], supportedArchitectures: ['amd64', 'arm64', 'armhf'], supportLevel: 'explicit', provenance: 'upstream', securityCritical: false, warningKeys: [] },
   { id: 'metasploit-framework', sourceId: 'metasploit-framework', name: 'Metasploit Framework', category: 'security-secrets', icon: 'mdi-code-tags', packages: ['metasploit-framework'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
   { id: 'proxmox-ve', sourceId: 'proxmox-ve', name: 'Proxmox VE', category: 'virtualization', icon: 'mdi-code-tags', packages: ['proxmox-ve'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-server-install'] },
+  { id: 'proxmox-ve-enterprise', sourceId: 'proxmox-ve-enterprise', name: 'Proxmox VE (enterprise)', category: 'virtualization', icon: 'mdi-code-tags', packages: ['proxmox-ve-enterprise'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-subscription', 'proxmox-server-install'] },
   { id: 'proxmox-ve-test', sourceId: 'proxmox-ve-test', name: 'Proxmox VE (test)', category: 'virtualization', icon: 'mdi-code-tags', packages: ['proxmox-ve'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-server-install', 'test-repository'] },
   { id: 'proxmox-backup-server', sourceId: 'proxmox-backup-server', name: 'Proxmox Backup Server', category: 'file-synchronization', icon: 'mdi-code-tags', packages: ['proxmox-backup-server'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-server-install'] },
+  { id: 'proxmox-backup-server-enterprise', sourceId: 'proxmox-backup-server-enterprise', name: 'Proxmox Backup Server (enterprise)', category: 'file-synchronization', icon: 'mdi-code-tags', packages: ['proxmox-backup-server-enterprise'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-subscription', 'proxmox-server-install'] },
   { id: 'proxmox-backup-server-test', sourceId: 'proxmox-backup-server-test', name: 'Proxmox Backup Server (test)', category: 'file-synchronization', icon: 'mdi-code-tags', packages: ['proxmox-backup-server'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-server-install', 'test-repository'] },
   { id: 'proxmox-mail-gateway', sourceId: 'proxmox-mail-gateway', name: 'Proxmox Mail Gateway', category: 'messaging-email', icon: 'mdi-code-tags', packages: ['proxmox-mailgateway'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-server-install'] },
+  { id: 'proxmox-mail-gateway-enterprise', sourceId: 'proxmox-mail-gateway-enterprise', name: 'Proxmox Mail Gateway (enterprise)', category: 'messaging-email', icon: 'mdi-code-tags', packages: ['proxmox-mailgateway'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-subscription', 'proxmox-server-install'] },
   { id: 'proxmox-mail-gateway-test', sourceId: 'proxmox-mail-gateway-test', name: 'Proxmox Mail Gateway (test)', category: 'messaging-email', icon: 'mdi-code-tags', packages: ['proxmox-mailgateway'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-server-install', 'test-repository'] },
   { id: 'proxmox-datacenter-manager', sourceId: 'proxmox-datacenter-manager', name: 'Proxmox Datacenter Manager', category: 'infrastructure-automation', icon: 'mdi-code-tags', packages: ['proxmox-datacenter-manager-meta'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-server-install'] },
+  { id: 'proxmox-datacenter-manager-enterprise', sourceId: 'proxmox-datacenter-manager-enterprise', name: 'Proxmox Datacenter Manager (enterprise)', category: 'infrastructure-automation', icon: 'mdi-code-tags', packages: ['proxmox-datacenter-manager-meta'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-subscription', 'proxmox-server-install'] },
   { id: 'proxmox-datacenter-manager-test', sourceId: 'proxmox-datacenter-manager-test', name: 'Proxmox Datacenter Manager (test)', category: 'infrastructure-automation', icon: 'mdi-code-tags', packages: ['proxmox-datacenter-manager-meta'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-server-install', 'test-repository'] },
   { id: 'proxmox-backup-client-test', sourceId: 'proxmox-backup-client-test', name: 'Proxmox Backup Client (test)', category: 'file-synchronization', icon: 'mdi-code-tags', packages: ['proxmox-backup-client'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['test-repository'] },
   { id: 'proxmox-ceph-squid', sourceId: 'proxmox-ceph-squid', name: 'Ceph Squid for Proxmox VE', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['ceph-common'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['ceph-one-release'] },
+  { id: 'proxmox-ceph-squid-enterprise', sourceId: 'proxmox-ceph-squid-enterprise', name: 'Ceph Squid for Proxmox VE (enterprise)', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['ceph-common'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-subscription', 'ceph-one-release'] },
   { id: 'proxmox-ceph-squid-test', sourceId: 'proxmox-ceph-squid-test', name: 'Ceph Squid for Proxmox VE (test)', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['ceph-common'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['test-repository', 'ceph-one-release'] },
   { id: 'proxmox-ceph-tentacle', sourceId: 'proxmox-ceph-tentacle', name: 'Ceph Tentacle for Proxmox VE', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['ceph-common'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['ceph-one-release'] },
+  { id: 'proxmox-ceph-tentacle-enterprise', sourceId: 'proxmox-ceph-tentacle-enterprise', name: 'Ceph Tentacle for Proxmox VE (enterprise)', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['ceph-common'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['proxmox-subscription', 'ceph-one-release'] },
   { id: 'proxmox-ceph-tentacle-test', sourceId: 'proxmox-ceph-tentacle-test', name: 'Ceph Tentacle for Proxmox VE (test)', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['ceph-common'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['test-repository', 'ceph-one-release'] },
   { id: 'proxmox-ceph-umbrella', sourceId: 'proxmox-ceph-umbrella', name: 'Ceph Umbrella for Proxmox VE', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['ceph-common'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['ceph-one-release'] },
   { id: 'proxmox-ceph-umbrella-test', sourceId: 'proxmox-ceph-umbrella-test', name: 'Ceph Umbrella for Proxmox VE (test)', category: 'data-platforms', icon: 'mdi-code-tags', packages: ['ceph-common'], supportedReleases: ['trixie'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['test-repository', 'ceph-one-release'] },
@@ -367,9 +373,9 @@ const expectedProducts = [
   { id: 'pyroscope', sourceId: 'grafana', name: 'Grafana Pyroscope', category: 'observability-logging', icon: 'mdi-code-tags', packages: ['pyroscope'], supportedReleases: ['trixie', 'bookworm', 'bullseye', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: [] },
 ] as const satisfies readonly VendorProduct[]
 
-describe('360-product vendor catalog', () => {
+describe('366-product vendor catalog', () => {
   it('matches the exact authoritative metadata table in approved order', () => {
-    expect(VENDOR_PRODUCTS).toHaveLength(360)
+    expect(VENDOR_PRODUCTS).toHaveLength(366)
     expect(VENDOR_PRODUCTS).toEqual(expectedProducts)
   })
 
@@ -417,21 +423,21 @@ describe('360-product vendor catalog', () => {
       VENDOR_PRODUCTS.filter((product) => product.category === category).length,
     ]))).toEqual({
       'web-browsers': 12,
-      'messaging-email': 26,
+      'messaging-email': 27,
       'vpn-secure-networking': 27,
       'containers-kubernetes': 12,
       'cloud-edge': 5,
       'developer-workstation': 50,
-      'infrastructure-automation': 16,
-      'data-platforms': 32,
+      'infrastructure-automation': 17,
+      'data-platforms': 34,
       'observability-logging': 34,
       'security-secrets': 25,
       'runtimes-sdks': 24,
       'remote-desktop': 8,
-      'virtualization': 7,
+      'virtualization': 8,
       'development-platforms-cicd': 13,
       'web-servers': 20,
-      'file-synchronization': 14,
+      'file-synchronization': 15,
       games: 2,
       'desktop-productivity': 33,
     })

@@ -119,7 +119,8 @@ export const checkRepositories = async (sources: readonly RepositorySource[] = R
   const newer: string[] = []
 
   await pool(sources, async (source) => {
-    for (const location of source.locations) {
+    // Subscription repositories answer 401 to everyone else, so they cannot be checked.
+    for (const location of source.warnings.includes('proxmox-subscription') ? [] : source.locations) {
       const url = releaseUrl(location)
       const release = await fetchRelease(url)
       if (release === null) unreachable.push(`${source.id}: ${url}`)
