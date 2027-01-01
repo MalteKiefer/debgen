@@ -50,5 +50,5 @@ export const pt = {
     toggle: 'Ativar ou desativar programa',
     closeOverlay: 'Fechar a pesquisa ou o diálogo',
   },
-  seo: { workbenchTitle: 'DebGen - Gerador de sources.list para Debian', workbenchDescription: 'Gere listas de fontes APT seguras e configurações de repositórios assinados para o Debian e mais de 100 repositórios de fornecedores, e reveja-as antes de as aplicar.', repositoryDescription: 'Reveja a proveniência, chaves de assinatura, pacotes e compatibilidade com o Debian de um repositório.', sourceDescription: 'Inspecione uma fonte de pacotes, a respetiva chave de assinatura e os sistemas Debian suportados.', categoryDescription: 'Explore fontes de pacotes Debian verificadas por categoria.' },
+  seo: { workbenchTitle: 'DebGen - Gerador de sources.list para Debian', workbenchDescription: 'Gere listas de fontes APT seguras e configurações de repositórios assinados para o Debian e mais de 300 repositórios de fornecedores, e reveja-as antes de as aplicar.', repositoryDescription: 'Reveja a proveniência, chaves de assinatura, pacotes e compatibilidade com o Debian de um repositório.', sourceDescription: 'Inspecione uma fonte de pacotes, a respetiva chave de assinatura e os sistemas Debian suportados.', categoryDescription: 'Explore fontes de pacotes Debian verificadas por categoria.' },
 } satisfies LocaleCopy

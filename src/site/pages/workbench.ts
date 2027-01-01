@@ -41,7 +41,7 @@ export const renderWorkbenchPage = ({
       }
     : localizedMetadata
   const body = `<a class="skip-link" href="#setup">${escapeHtml(copy.skipLink)}</a>
-<noscript><p class="notice">${escapeHtml(copy.ui.meta.noScript)}</p></noscript>
+<noscript><p class="notice">${escapeHtml(copy.ui.meta.noScript)} <a href="/software/">Debian APT repositories for software</a></p></noscript>
 <div id="workbench">${workbenchHtml}</div>
 <script id="workbench-state" type="application/json">${serializedState}</script>`
 

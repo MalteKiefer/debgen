@@ -50,5 +50,5 @@ export const de = {
     toggle: 'Programm umschalten',
     closeOverlay: 'Suche oder Dialog schließen',
   },
-  seo: { workbenchTitle: 'DebGen - Generator für Debian-Paketquellen', workbenchDescription: 'Erzeuge sichere APT-Paketquellen und signierte Repository-Konfigurationen für Debian und über 100 Hersteller-Repositories und prüfe sie vor dem Anwenden.', repositoryDescription: 'Prüfe Herkunft, Signaturschlüssel, Pakete und Debian-Kompatibilität eines Repositorys.', sourceDescription: 'Untersuche eine Paketquelle, ihren Signaturschlüssel und unterstützte Debian-Systeme.', categoryDescription: 'Entdecke geprüfte Debian-Paketquellen nach Kategorie.' },
+  seo: { workbenchTitle: 'DebGen - Generator für Debian-Paketquellen', workbenchDescription: 'Erzeuge sichere APT-Paketquellen und signierte Repository-Konfigurationen für Debian und über 300 Hersteller-Repositories und prüfe sie vor dem Anwenden.', repositoryDescription: 'Prüfe Herkunft, Signaturschlüssel, Pakete und Debian-Kompatibilität eines Repositorys.', sourceDescription: 'Untersuche eine Paketquelle, ihren Signaturschlüssel und unterstützte Debian-Systeme.', categoryDescription: 'Entdecke geprüfte Debian-Paketquellen nach Kategorie.' },
 } satisfies LocaleCopy

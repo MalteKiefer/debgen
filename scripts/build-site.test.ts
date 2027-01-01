@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import vue from '@vitejs/plugin-vue'
 import { build as viteBuild } from 'vite'
 import { buildSite } from './build-site'
+import { SUPPORTED_PRODUCTS } from '../src/features/vendors/eol'
 import { renderWorkbenchApp } from '../src/workbench/server'
 
 const temporaryDirectories: string[] = []
@@ -46,6 +47,25 @@ afterEach(async () => {
 })
 
 describe('static site build', () => {
+  it('publishes a crawlable page and Markdown twin per program', async () => {
+    const outputDir = await createTemporaryOutput()
+    await prepareBundles(outputDir)
+    await buildSite({ outputDir, baseUrl: 'https://debgen.org/', renderer: renderWorkbenchApp })
+    const sitemap = await readFile(join(outputDir, 'sitemap.xml'), 'utf8')
+    for (const { id } of SUPPORTED_PRODUCTS) {
+      await access(join(outputDir, 'software', id, 'index.md'))
+      expect(sitemap).toContain(`<loc>https://debgen.org/software/${id}/</loc>`)
+    }
+    const page = await readFile(join(outputDir, 'software', 'brave-browser', 'index.html'), 'utf8')
+    expect(page).toContain('<h1>Install Brave Browser on Debian</h1>')
+    expect(page).toContain('<link rel="canonical" href="https://debgen.org/software/brave-browser/">')
+    expect(page).toContain('api/v1/vendors/brave-browser/trixie/amd64/install.sh')
+    expect(page).toContain('Signed-By:')
+    expect(page).not.toContain('<script type="module"')
+    expect(await readFile(join(outputDir, 'llms.txt'), 'utf8')).toContain('https://debgen.org/software/brave-browser/index.md')
+    expect(await readFile(join(outputDir, 'index.html'), 'utf8')).toContain('href="/software/"')
+  }, 60_000)
+
   it('publishes the API docs with paths that match generated files', async () => {
     const outputDir = await createTemporaryOutput()
     await prepareBundles(outputDir)

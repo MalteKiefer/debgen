@@ -333,6 +333,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           <span class="sym sym--api" aria-hidden="true" />
           <span>API</span>
         </a>
+        <a :href="`${initialState.basePath}software/`">
+          <span class="sym sym--all" aria-hidden="true" />
+          <span>A-Z</span>
+        </a>
       </nav>
       <footer>DebGen {{ version }}</footer>
     </aside>

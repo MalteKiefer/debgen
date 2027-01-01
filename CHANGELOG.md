@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- A static page and Markdown version for every program and category under `/software/`, `llms.txt`, `llms-full.txt`, Open Graph metadata, structured data, a 404 page and a complete sitemap.
+
 ### Removed
 
 - **Breaking:** end-of-life versions are left out of the site and API automatically. This removes the Ceph Squid entries (end of life 2026-12-02); their API URLs return 404.

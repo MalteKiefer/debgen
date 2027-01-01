@@ -66,7 +66,7 @@ describe('SEO discovery artifacts', () => {
   it('builds website and breadcrumb structured data for localized content', () => {
     expect(buildWebsiteJsonLd('de', SITE_COPY.de)).toMatchObject({
       '@context': 'https://schema.org',
-      '@type': 'WebSite',
+      '@type': ['WebSite', 'WebApplication'],
       inLanguage: 'de',
       url: 'https://debgen.org/de/',
     })

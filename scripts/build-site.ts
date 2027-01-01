@@ -6,6 +6,7 @@ import { generateApi } from './generate-api'
 import { SUPPORTED_PRODUCTS } from '../src/features/vendors/eol'
 import { RELEASES } from '../src/features/sources/releases'
 import type { SupportedLocale } from '../src/i18n/locales'
+import { PAGES_CSS, renderCatalogDocuments, renderLlmsTxt } from '../src/site/pages/catalog'
 import { OPENAPI } from '../src/site/api/openapi'
 import { getSiteCopyForBuild, siteLocales } from '../src/site/locales'
 import { renderWorkbenchPage } from '../src/site/pages/workbench'
@@ -136,6 +137,27 @@ const writeApiDocs = async (outputDir: string): Promise<void> => {
   ])
 }
 
+const writeCatalogPages = async (outputDir: string, basePath: string): Promise<{ path: string, lastModified?: string }[]> => {
+  const documents = renderCatalogDocuments(getSiteCopyForBuild('en'))
+  await Promise.all(documents.map(async ({ directory, page, markdown }) => {
+    await mkdir(join(outputDir, directory), { recursive: true })
+    await writeFile(join(outputDir, directory, 'index.html'), applyDeploymentBasePath(renderDocument(page), basePath), 'utf8')
+    await writeFile(join(outputDir, directory, 'index.md'), markdown, 'utf8')
+  }))
+  await Promise.all([
+    writeFile(join(outputDir, 'assets', 'pages.css'), PAGES_CSS, 'utf8'),
+    writeFile(join(outputDir, 'llms.txt'), renderLlmsTxt(documents), 'utf8'),
+    writeFile(join(outputDir, 'llms-full.txt'), documents.filter(document => !document.directory.startsWith('software/category') && document.directory !== 'software').map(document => document.markdown).join('\n---\n\n'), 'utf8'),
+    copyFile(join(projectRoot, 'docs', 'screenshots', 'software.png'), join(outputDir, 'og.png')),
+    writeFile(join(outputDir, '404.html'), applyDeploymentBasePath(renderDocument({
+      lang: 'en', path: '/404.html', title: 'Page not found | DebGen', description: 'This page does not exist.', canonical: 'https://debgen.org/', alternates: [], scripts: [], stylesheet: '/assets/pages.css',
+      body: '<main><h1>Page not found</h1><p><a href="/">Open the generator</a> or browse <a href="/software/">all software</a>.</p></main>',
+    }), basePath), 'utf8'),
+  ])
+
+  return documents.map(({ directory, lastModified }) => ({ path: `/${directory}/`, ...(lastModified ? { lastModified } : {}) }))
+}
+
 const writeVersionedApi = async (outputDir: string): Promise<void> => {
   const temporaryRoot = await mkdtemp(join(tmpdir(), 'debgen-site-api-'))
   const generatedApiRoot = join(temporaryRoot, 'v1')
@@ -204,9 +226,10 @@ export async function buildSite({ outputDir, baseUrl, renderer }: BuildSiteOptio
     }))
 
     await writeFile(join(resolvedOutputDir, 'index.html'), await renderPage('en', true), 'utf8')
+    const catalogPages = await writeCatalogPages(resolvedOutputDir, basePath)
     await writeFile(
       join(resolvedOutputDir, 'sitemap.xml'),
-      renderSitemap(['/', ...locales.map(locale => sitePath(locale))].map(path => ({ path }))),
+      renderSitemap([...['/', ...locales.map(locale => sitePath(locale))].map(path => ({ path })), ...catalogPages]),
       'utf8',
     )
     await writeFile(join(resolvedOutputDir, 'robots.txt'), renderRobots(), 'utf8')

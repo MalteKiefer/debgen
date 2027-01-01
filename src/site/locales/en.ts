@@ -138,5 +138,5 @@ export const en = {
     toggle: 'Toggle software',
     closeOverlay: 'Close search or dialog',
   },
-  seo: { workbenchTitle: 'DebGen - Debian Sources List Generator', workbenchDescription: 'Generate secure Debian APT sources lists and signed repository configurations for Debian and 100+ vendor repositories, reviewed before you apply them.', repositoryDescription: 'Review repository provenance, signing keys, packages, and Debian compatibility.', sourceDescription: 'Inspect a package source, its signing key, and supported Debian systems.', categoryDescription: 'Explore verified Debian package sources by category.' },
+  seo: { workbenchTitle: 'DebGen - Debian Sources List Generator', workbenchDescription: 'Generate secure Debian APT sources lists and signed repository configurations for Debian and 300+ vendor repositories, reviewed before you apply them.', repositoryDescription: 'Review repository provenance, signing keys, packages, and Debian compatibility.', sourceDescription: 'Inspect a package source, its signing key, and supported Debian systems.', categoryDescription: 'Explore verified Debian package sources by category.' },
 } satisfies LocaleCopy
