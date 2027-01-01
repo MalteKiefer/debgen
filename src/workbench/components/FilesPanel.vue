@@ -8,6 +8,7 @@ import {
   generateInstallScript,
   generatePackageInstallCommand,
   generateRepositoryArtifacts,
+  generateUpgradeCommands,
 } from '../../features/vendors/generate'
 import { formatPlural } from '../../i18n/format'
 import type { SupportedLocale } from '../../i18n/locales'
@@ -123,6 +124,12 @@ const installSteps = computed(() => {
   ]
 })
 
+const upgradeSteps = computed(() => {
+  if (!hasVendorFiles.value) return []
+  const commands = generateUpgradeCommands(vendorConfig.value)
+  return (['disable', 'enable', 'remove'] as const).map(id => ({ id, title: props.copy.upgrade[id], command: commands[id] }))
+})
+
 // Feedback describes content that was copied or downloaded; once the files change it is no longer true.
 watch(files, () => emit('feedback', null))
 
@@ -203,6 +210,22 @@ const downloadAll = (): void => download(
           </li>
         </ol>
         <p class="desc">{{ copy.trust.review }}</p>
+      </section>
+
+      <section v-if="upgradeSteps.length" class="group install" aria-labelledby="upgrade-title">
+        <h2 id="upgrade-title">{{ copy.upgrade.title }}</h2>
+        <p class="desc">{{ copy.upgrade.description }}</p>
+        <ul class="boxed">
+          <li v-for="step in upgradeSteps" :key="step.id" :data-upgrade="step.id">
+            <details>
+              <summary class="row"><span class="row__title">{{ step.title }}</span><span class="sym sym--down" aria-hidden="true" /></summary>
+              <div class="command">
+                <pre><code>{{ step.command }}</code></pre>
+                <button type="button" class="btn flat" :aria-label="`${copy.actions.copy}: ${step.title}`" :title="copy.actions.copy" @click="copyContent(step.command)"><span class="sym sym--copy" aria-hidden="true" /></button>
+              </div>
+            </details>
+          </li>
+        </ul>
       </section>
 
       <section class="group files" aria-labelledby="files-title">

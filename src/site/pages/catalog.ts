@@ -2,7 +2,7 @@
 // one per category, an index, and Markdown twins listed in llms.txt.
 import { SUPPORTED_PRODUCTS } from '../../features/vendors/eol'
 import { getVendorCompatibility } from '../../features/vendors/compatibility'
-import { generateVendorArtifacts } from '../../features/vendors/generate'
+import { generateUpgradeCommands, generateVendorArtifacts } from '../../features/vendors/generate'
 import type { SystemArchitecture, VendorCategory, VendorProduct } from '../../features/vendors/model'
 import { categoryMessageKey } from '../../features/vendors/presentation'
 import { getRepositorySource } from '../../features/vendors/sources'
@@ -83,8 +83,18 @@ const productDocument = (product: VendorProduct, copy: SiteCopy): CatalogDocumen
     const artifacts = generateVendorArtifacts({ release, architecture, productIds: [product.id] })
     const sources = artifacts.find(artifact => artifact.filename === `${product.id}.sources`)!.content.trimEnd()
     const url = `${SITE_ORIGIN}/api/v1/vendors/${product.id}/${release}/${architecture}/install.sh`
-    return [{ release, architecture, sources, commands: `curl -fsSLo install.sh ${url}\nless install.sh   # read it before running\nsudo bash install.sh` }]
+    const upgrade = generateUpgradeCommands({ release, architecture, productIds: [product.id] })
+    return [{ release, architecture, sources, upgrade, commands: `curl -fsSLo install.sh ${url}\nless install.sh   # read it before running\nsudo bash install.sh` }]
   })
+  // Key files can differ by release, so the removal covers all of them.
+  const removal = [...new Set(installs.flatMap(install => install.upgrade.remove.split('\n').slice(0, -1)))]
+  const upgrade = [
+    ['Disable before a Debian release upgrade', installs[0]!.upgrade.disable],
+    ['Enable again', installs[0]!.upgrade.enable],
+    ['Remove the repository and its key', [...removal, 'sudo apt-get update'].join('\n')],
+  ] as const
+  const shared = SUPPORTED_PRODUCTS.filter(other => other.sourceId === product.sourceId && other.id !== product.id).length
+  const upgradeNote = `Installed packages stay.${shared ? ` This repository also serves ${shared} other listed programs.` : ''} Some packages add their own source file in /etc/apt/sources.list.d/.`
   const releases = list(installs.map(install => install.release))
   const title = `Install ${product.name} on Debian (APT repository) | DebGen`
   const summary = `Install ${product.name} on Debian ${releases} from its APT repository: signing key, deb822 .sources file and install commands.`
@@ -108,6 +118,9 @@ ${installs.map(({ release, architecture, sources, commands }) => `<h2 id="${rele
 <pre><code>${escapeHtml(commands)}</code></pre>
 <p>The script adds the signing key and this source (${architecture}), then installs <code>${escapeHtml(product.packages.join(' '))}</code>.</p>
 <pre><code>${escapeHtml(sources)}</code></pre>`).join('\n')}
+<h2>Release upgrade and removal</h2>
+<p>${escapeHtml(upgradeNote)}</p>
+${upgrade.map(([name, command]) => `<h3>${name}</h3>\n<pre><code>${escapeHtml(command)}</code></pre>`).join('\n')}
 <h2>Links</h2>
 <ul><li><a href="${escapeHtml(websiteOf(product))}" rel="noopener">${escapeHtml(product.name)} website</a></li>${websiteOf(product) === source.documentationUrl ? '' : `<li><a href="${escapeHtml(source.documentationUrl)}" rel="noopener">Repository</a></li>`}<li><a href="/">Combine ${escapeHtml(product.name)} with other software in the generator</a></li></ul>
 ${related.length ? `<h2>Related</h2><ul>${related.map(other => `<li><a href="/${productDirectory(other.id)}/">${escapeHtml(other.name)}</a></li>`).join('')}</ul>` : ''}`
@@ -120,6 +133,12 @@ ${facts.map(([name, value]) => `- ${name}: ${value}`).join('\n')}
 ${warnings.map(warning => `- Note: ${warning}`).join('\n')}
 
 ${installs.map(({ release, architecture, sources, commands }) => `## Debian ${release} (${architecture})\n\n\`\`\`sh\n${commands}\n\`\`\`\n\n\`\`\`\n${sources}\n\`\`\``).join('\n\n')}
+
+## Release upgrade and removal
+
+${upgradeNote}
+
+${upgrade.map(([name, command]) => `### ${name}\n\n\`\`\`sh\n${command}\n\`\`\``).join('\n\n')}
 
 Website: ${websiteOf(product)}
 Repository documentation: ${source.documentationUrl}

@@ -245,6 +245,31 @@ function packageCommand(products: readonly VendorProduct[]): string {
   const packages = [...new Set(products.flatMap((product) => product.packages))].sort(compare)
   return packages.length ? `apt-get install -y --no-remove -- ${packages.map(quote).join(' ')}\n` : ''
 }
+export interface UpgradeCommands {
+  readonly disable: string
+  readonly enable: string
+  readonly remove: string
+}
+
+// For the files install-vendor-repositories.sh writes. Packages stay installed.
+export function generateUpgradeCommands(config: VendorGenerationConfig): UpgradeCommands {
+  const catalog = generationCatalog(config)
+  const selections = repositorySelections(selectedProducts(config, catalog.products), catalog.sources)
+  const artifacts = generateRepositoryArtifacts(config)
+  const path = (name: string) => `${name.endsWith('.pref') ? '/etc/apt/preferences.d' : '/etc/apt/sources.list.d'}/${name}`
+  const sources = artifacts.filter(({ filename }) => filename.endsWith('.sources')).map(({ filename }) => path(filename)).join(' ')
+  const update = 'sudo apt-get update'
+  // A key stays while any other source file still names it.
+  const keys = selectedKeys(selections, config.release)
+    .map(({ key }) => `grep -rqF ${quote(key.keyringPath)} /etc/apt/sources.list* || sudo rm -f ${quote(key.keyringPath)}`)
+  const auxiliary = [...new Set(selections.flatMap(({ source }) => source.auxiliaryTrustFiles.map(auxiliaryTrustDestinationPath)))]
+  return {
+    disable: [`sudo sed -i -e '/^Enabled:/d' -e '/^Types:/a Enabled: no' ${sources}`, update].join('\n'),
+    enable: [`sudo sed -i '/^Enabled: no$/d' ${sources}`, update].join('\n'),
+    remove: [`sudo rm -f ${[...artifacts.map(({ filename }) => path(filename)), ...auxiliary].join(' ')}`, ...keys, update].join('\n'),
+  }
+}
+
 export function generatePackageInstallCommand(config: VendorGenerationConfig): string { const catalog = generationCatalog(config); return packageCommand(selectedProducts(config, catalog.products)) }
 function keyCommands(key: RepositoryKey, productName: string, index: number): string[] {
   const lines = [`# Signing key for ${comment(productName)}`, ...(key.fingerprints.length ? [] : ['# WARNING: no published fingerprint; this key is trusted on first use over HTTPS.']), `temporary_key="$temporary_directory/key-${index}"`, `curl --fail --location --proto '=https' --tlsv1.2 --output "$temporary_key" ${quote(key.url)}`]

@@ -7,6 +7,7 @@ export const de = {
   software: { selected: '{count} ausgewählt' },
   files: { downloadAll: 'Alle Dateien herunterladen (.tar)' },
   install: { debian: 'Debian-Quellen installieren', vendor: 'Herstellerquellen hinzufügen', packages: 'Aktualisieren und installieren' },
+  upgrade: { title: 'Vor einem Release-Upgrade', description: 'Deaktiviere fremde Paketquellen, bevor du Debian aktualisierst. Richte sie danach für das neue Release neu ein oder aktiviere sie wieder, wenn sie nicht vom Codenamen abhängen. Beim Entfernen bleiben installierte Pakete erhalten. Manche Pakete legen eine eigene Quelldatei an.', disable: 'Deaktivieren', enable: 'Wieder aktivieren', remove: 'Entfernen' },
   footer: { notAffiliated: 'Für Debian-Nutzer gemacht. Nicht mit dem Debian-Projekt verbunden.', catalog: '{products} Programme aus {sources} Herstellerquellen.', source: 'Quellcode auf GitHub', report: 'Problem melden' },
   actions: { copy: 'Kopieren', download: 'Herunterladen', copied: 'Kopiert.', downloaded: 'Heruntergeladen.' },
   errors: { copyFailed: 'Kopieren fehlgeschlagen. Kopiere den Inhalt manuell.', downloadFailed: 'Herunterladen fehlgeschlagen. Speichere die Datei manuell.' },

@@ -7,6 +7,7 @@ export const pt = {
   software: { selected: 'Selecionados: {count}' },
   files: { downloadAll: 'Transferir todos os ficheiros (.tar)' },
   install: { debian: 'Instalar as fontes do Debian', vendor: 'Adicionar os repositórios dos fabricantes', packages: 'Atualizar e instalar' },
+  upgrade: { title: 'Antes de atualizar a versão', description: 'Desative os repositórios de terceiros antes de atualizar o Debian. Depois, instale-os novamente para a nova versão, ou reative-os se não dependerem do nome de código. A remoção mantém os pacotes instalados. Alguns pacotes adicionam o seu próprio ficheiro de fontes.', disable: 'Desativar', enable: 'Reativar', remove: 'Remover' },
   footer: { notAffiliated: 'Feito para utilizadores do Debian. Sem ligação ao projeto Debian.', catalog: '{products} aplicações de {sources} repositórios de fabricantes.', source: 'Código-fonte no GitHub', report: 'Comunicar um problema' },
   actions: { copy: 'Copiar', download: 'Transferir', copied: 'Copiado.', downloaded: 'Transferido.' },
   errors: { copyFailed: 'Falha ao copiar. Copie o conteúdo manualmente.', downloadFailed: 'Falha na transferência. Guarde o ficheiro manualmente.' },

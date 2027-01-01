@@ -7,6 +7,7 @@ export const ja = {
   software: { selected: '{count} 件選択中' },
   files: { downloadAll: 'すべてのファイルをダウンロード（.tar）' },
   install: { debian: 'Debian のソースをインストール', vendor: 'ベンダーのリポジトリを追加', packages: '更新してインストール' },
+  upgrade: { title: 'リリースのアップグレード前に', description: 'Debian をアップグレードする前に、サードパーティのリポジトリを無効にしてください。アップグレード後は新しいリリース向けに再インストールするか、コード名に依存しない場合は再び有効にします。削除してもインストール済みパッケージは残ります。独自のソースファイルを追加するパッケージもあります。', disable: '無効にする', enable: '再び有効にする', remove: '削除' },
   footer: { notAffiliated: 'Debian ユーザーのために作成。Debian プロジェクトとは無関係です。', catalog: '{sources} 個のベンダーリポジトリから {products} 個のソフトウェア。', source: 'GitHub のソースコード', report: '問題を報告' },
   actions: { copy: 'コピー', download: 'ダウンロード', copied: 'コピーしました。', downloaded: 'ダウンロードしました。' },
   errors: { copyFailed: 'コピーに失敗しました。内容を手動でコピーしてください。', downloadFailed: 'ダウンロードに失敗しました。ファイルを手動で保存してください。' },
