@@ -4,6 +4,8 @@ import { computed } from 'vue'
 import { getVendorCompatibility } from '../../features/vendors/compatibility'
 import type { SupportedLocale } from '../../i18n/locales'
 import { matchesSearch } from '../../i18n/format'
+import { publisherOf } from '../../features/vendors/publishers'
+import { activeFilters, matchesFilters, type Filters } from '../filters'
 import type { SiteCopy } from '../../site/locales'
 import type { WorkbenchState } from '../state'
 import { camelKey, categoryGroups, fill } from '../text'
@@ -17,10 +19,12 @@ const props = defineProps<{
   /** A sidebar page: 'all', 'selected', 'search', a category, or one that does not filter the list. */
   view: string
   query: string
+  filters: Filters
 }>()
 
 const emit = defineEmits<{
   toggle: [id: string, checked: boolean]
+  clearFilters: []
 }>()
 
 const ui = computed(() => props.copy.ui)
@@ -41,13 +45,14 @@ const groups = computed(() => categoryGroups(props.products, ui.value.categories
   rows: products.map(product => ({ product, reason: unavailableReason(product), title })),
 })))
 
-const visible = (product: WorkbenchHydrationProduct, category: string): boolean => {
-  if (props.view === 'search') return matchesSearch(props.query, [product.name, category], [product.id, ...product.packages], props.locale)
+const visible = (product: WorkbenchHydrationProduct, category: string, compatible: boolean): boolean => {
   if (props.view === 'selected') return selected(product.id)
+  if (!matchesFilters(product, props.filters, compatible)) return false
+  if (props.view === 'search') return matchesSearch(props.query, [product.name, category, publisherOf(product.sourceId) ?? ''], [product.id, ...product.packages], props.locale)
   return !groups.value.some(group => group.category === props.view) || product.category === props.view
 }
 
-const shown = computed(() => new Set(groups.value.flatMap(group => group.rows.filter(row => visible(row.product, row.title)).map(row => row.product.id))))
+const shown = computed(() => new Set(groups.value.flatMap(group => group.rows.filter(row => visible(row.product, row.title, !row.reason)).map(row => row.product.id))))
 
 const selected = (id: string): boolean => props.state.repositories.includes(id)
 
@@ -82,6 +87,7 @@ const reportIssueUrl = (product: WorkbenchHydrationProduct): string => {
       <span class="sym" :class="view === 'selected' ? 'sym--selected' : 'sym--search'" aria-hidden="true" />
       <h2>{{ view === 'selected' ? copy.shell.nothingSelected : ui.vendor.empty }}</h2>
       <p v-if="view === 'selected'">{{ copy.shell.nothingSelectedHint }}</p>
+      <button v-else-if="activeFilters(filters)" type="button" class="btn pill" @click="emit('clearFilters')">{{ ui.vendor.filters.clear }}</button>
     </div>
     <div v-for="group in groups" :key="group.category" class="group" :class="{ 'is-off': !group.rows.some(row => shown.has(row.product.id)) }">
       <h3>{{ group.title }}</h3>

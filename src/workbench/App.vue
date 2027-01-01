@@ -7,8 +7,10 @@ import { readStoredLocale, resolveLocale, LOCALE_STORAGE_KEY, writeStoredLocale,
 import { sitePath } from '../site/routes'
 import AppDialogs, { type Theme } from './components/AppDialogs.vue'
 import ComboRow from './components/ComboRow.vue'
+import FilterBar from './components/FilterBar.vue'
 import FilesPanel from './components/FilesPanel.vue'
 import SoftwarePicker from './components/SoftwarePicker.vue'
+import { activeFilters, NO_FILTERS, type Filters } from './filters'
 import { placePopover } from './popover'
 import { reduceWorkbenchState, type WorkbenchAction, type WorkbenchState } from './state'
 import { camelKey, categoryGroups, fill } from './text'
@@ -138,6 +140,11 @@ const searchOpen = ref(false)
 const sidebarOpen = ref(false)
 const view = computed(() => query.value.trim() ? 'search' : page.value)
 const isSoftware = computed(() => view.value !== 'system' && view.value !== 'review')
+
+// The "selected" page always lists the whole selection, so filters do not apply there.
+const canFilter = computed(() => isSoftware.value && view.value !== 'selected')
+const filters = ref<Filters>(NO_FILTERS)
+const filtersOpen = ref(false)
 
 const title = computed(() => {
   if (view.value === 'search') return ui.value.vendor.searchLabel
@@ -331,6 +338,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         <p class="headerbar__title">{{ title }}</p>
         <span>
           <button type="button" class="btn flat search-toggle" :aria-label="ui.vendor.searchLabel" :title="`${ui.vendor.searchLabel} (Ctrl+F)`" :aria-pressed="searchOpen" @click="searchOpen ? closeSearch() : openSearch()"><span class="sym sym--search" aria-hidden="true" /></button>
+          <button type="button" class="btn flat filter-toggle" :class="{ 'is-off': !canFilter, active: activeFilters(filters) }" :aria-label="ui.vendor.filters.title" :title="ui.vendor.filters.title" :aria-pressed="filtersOpen" @click="filtersOpen = !filtersOpen"><span class="sym sym--filter" aria-hidden="true" /></button>
           <button type="button" class="btn suggested review-button" :class="{ 'is-off': view === 'review' }" @click="go('review')">{{ reviewLabel }}</button>
         </span>
       </header>
@@ -338,6 +346,15 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         <label for="software-search" class="visually-hidden">{{ ui.vendor.searchLabel }}</label>
         <input id="software-search" type="search" name="q" :placeholder="ui.vendor.searchPlaceholder" autocomplete="off" :value="query" @input="onQueryInput">
       </div>
+
+      <FilterBar
+        :class="{ 'is-off': !canFilter || !filtersOpen }"
+        :copy="copy"
+        :locale="initialState.locale"
+        :products="initialState.manifest.products"
+        :filters="filters"
+        @change="filters = $event"
+      />
 
       <form id="setup" class="setup scroll" :action="initialState.path" method="get" autocomplete="off" @submit.prevent>
         <div id="content" class="clamp">
@@ -424,7 +441,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
             :state="state"
             :view="view"
             :query="query"
+            :filters="filters"
             @toggle="toggleRepository"
+            @clear-filters="filters = NO_FILTERS"
           />
           <FilesPanel
             id="page-review"
