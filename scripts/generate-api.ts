@@ -5,12 +5,12 @@ import { generateSources, getOutputFilename } from '../src/features/sources/gene
 import type { ReleaseCodename, SourceFormat } from '../src/features/sources/model'
 import { resolveManifestUrl } from '../src/features/sources/public-url'
 import { RELEASES } from '../src/features/sources/releases'
-import { VENDOR_PRODUCTS } from '../src/features/vendors/catalog'
+import { SUPPORTED_PRODUCTS, SUPPORTED_SOURCES } from '../src/features/vendors/eol'
 import { getVendorCompatibility } from '../src/features/vendors/compatibility'
 import { generateInstallScript, generateRepositoryArtifacts, generateVendorArtifacts } from '../src/features/vendors/generate'
 import type { RepositorySource, SystemArchitecture, VendorProduct } from '../src/features/vendors/model'
 import { categoryMessageKey } from '../src/features/vendors/presentation'
-import { getRepositorySource, REPOSITORY_SOURCES } from '../src/features/vendors/sources'
+import { getRepositorySource } from '../src/features/vendors/sources'
 
 interface ManifestFile {
   format: SourceFormat
@@ -133,8 +133,8 @@ async function writeSourceResources(outputRoot: string): Promise<SourceManifestE
   const releases = [...RELEASES].map((release) => release.codename).sort(compareText)
   const architectures = [...API_ARCHITECTURES].sort(compareText)
 
-  for (const repositorySource of [...REPOSITORY_SOURCES].sort((left, right) => compareText(left.id, right.id))) {
-    const products = VENDOR_PRODUCTS
+  for (const repositorySource of [...SUPPORTED_SOURCES].sort((left, right) => compareText(left.id, right.id))) {
+    const products = SUPPORTED_PRODUCTS
       .filter((product) => product.sourceId === repositorySource.id)
       .sort((left, right) => compareText(left.id, right.id))
     const compatibility: SourceManifestResource[] = []
@@ -199,7 +199,7 @@ async function writeVendorResources(outputRoot: string): Promise<VendorManifestE
   const entries: VendorManifestEntry[] = []
   const releases = [...RELEASES].map((release) => release.codename).sort(compareText)
 
-  for (const product of [...VENDOR_PRODUCTS].sort((left, right) => compareText(left.id, right.id))) {
+  for (const product of [...SUPPORTED_PRODUCTS].sort((left, right) => compareText(left.id, right.id))) {
     const repository = getRepositorySource(product.sourceId)
     if (!repository) throw new Error('Repository source is missing for ' + product.id + '.')
     const compatibility: VendorResource[] = []

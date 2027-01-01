@@ -2,6 +2,7 @@
 // still exist, and does a vendor publish a newer version channel than the one we offer?
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { EOL } from '../src/features/vendors/eol'
 import { REPOSITORY_SOURCES } from '../src/features/vendors/sources'
 import type { RepositoryLocation, RepositorySource } from '../src/features/vendors/model'
 
@@ -52,45 +53,6 @@ export const VERSIONED: Readonly<Record<string, { find: string, ignore?: readonl
 export const OLDER: readonly string[] = [
   'beegfs-8', 'beegfs-8-4', 'centreon-monitoring-agent-24-10', 'clickhouse-lts', 'confluent-platform-7-9', 'confluent-platform-8-2', 'confluent-platform-8-3', 'cri-o-1-36', 'cri-o-1-37', 'dnsdist', 'dovecot-ce-2-3', 'elastic-8', 'emqx-enterprise-5', 'graylog-server-7-1', 'haproxy-debian-2-6', 'haproxy-debian-2-8', 'haproxy-debian-3-0', 'haproxy-debian-3-2', 'haproxy-debian-3-4', 'incus-6-0', 'incus-7-0', 'isc-kea-3-0', 'kubernetes-v1-35', 'kubernetes-v1-36', 'kubernetes-v1-37', 'llvm', 'llvm-22', 'mariadb-community-10-11', 'mariadb-community-11-4', 'mariadb-community-11-8', 'mariadb-community-12-3', 'mongodb-community-7-0', 'mongodb-community-8-0', 'mongodb-community-8-3', 'mysql-8-4', 'mysql-innovation', 'odoo-18-0', 'opensearch-2', 'opensearch-dashboards-2', 'opensips-3-6', 'powerdns-auth', 'powerdns-recursor', 'rudder-9-1', 'scylladb-2025-1', 'scylladb-2026-1', 'scylladb-2026-3', 'symas-openldap-2-5', 'symas-openldap-2-7', 'teleport-18', 'wazuh', 'zabbix-6-0', 'zabbix-7-0', 'zabbix-7-4',
 ]
-
-// Vendor end-of-life dates. A source past its date is reported for removal.
-export const EOL: Readonly<Record<string, string>> = {
-  'centreon-monitoring-agent': '2027-04-30',
-  'centreon-monitoring-agent-24-10': '2027-10-31',
-  'centreon-monitoring-agent-26-10': '2029-10-31',
-  'ceph-squid': '2026-12-02',
-  'clickhouse-lts': '2027-08-27',
-  'confluent-platform-7-9': '2027-02-19',
-  'confluent-platform-8-2': '2027-03-04',
-  'confluent-platform-8-3': '2027-06-17',
-  'dnsdist': '2027-07-02',
-  'elastic-8': '2027-07-15',
-  'graylog-server': '2027-10-13',
-  'graylog-server-7-1': '2027-05-04',
-  'haproxy-debian-2-6': '2027-04-01',
-  'haproxy-debian-2-8': '2028-04-01',
-  'haproxy-debian-3-0': '2029-04-01',
-  'haproxy-debian-3-4': '2031-04-01',
-  'haproxy-debian-3-5': '2028-01-01',
-  'kubernetes-v1-35': '2027-02-28',
-  'kubernetes-v1-37': '2027-10-28',
-  'kubernetes-v1-38': '2028-02-28',
-  'mariadb-community-10-11': '2028-02-16',
-  'mariadb-community-11-4': '2029-05-29',
-  'mariadb-community-12-3': '2029-06-12',
-  'mariadb-community-13-1': '2027-03-31',
-  'mongodb-community-7-0': '2027-08-31',
-  'mongodb-community-8-3': '2029-10-31',
-  'mongodb-community-9-0': '2031-10-31',
-  'mysql-9-7': '2034-04-30',
-  'proxmox-ceph-squid': '2026-12-02',
-  'proxmox-ceph-squid-test': '2026-12-02',
-  'rudder-9-1': '2027-04-22',
-  'teleport-19': '2028-11-30',
-  'zabbix-6-0': '2027-02-28',
-  'zabbix-7-0': '2029-06-30',
-  'zabbix-8-0': '2031-11-30',
-}
 
 // Digits that are not a product version.
 export const UNVERSIONED: readonly string[] = [
@@ -202,7 +164,7 @@ const section = (title: string, lines: readonly string[]): string[] => (
 )
 
 export const formatReport = ({ broken, unreachable, newer, ended }: Awaited<ReturnType<typeof checkRepositories>>): string => [
-  ...section('End of life, remove from the catalog', ended),
+  ...section('End of life, hidden from the site and API', ended),
   ...section('Newer version channels', newer),
   ...section('Release file missing, or no packages for our component', broken),
   ...section('Server did not answer', unreachable),

@@ -492,7 +492,7 @@ Listed on request, with the `proxmox-subscription` warning. They answer 401 with
 
 ## Versions
 
-Every version a vendor still supports is offered side by side. An entry is removed only when it is end of life; the weekly check reports dates listed in `EOL`.
+Every version a vendor still supports is offered side by side. An end-of-life version is left out of the site and API automatically: add its date to `src/features/vendors/eol.ts` and the daily Pages build does the rest. Versions without a published date stay. The weekly check reports hidden entries.
 
 ## Automated repository check
 
