@@ -30,7 +30,7 @@ Style and language are under Preferences in the main menu. Keyboard shortcuts:
 - Trixie, Bookworm, Bullseye (end of life), Forky and Sid, in DEB822; legacy list format for Bookworm and Bullseye
 - 360 products from 259 repositories, run by the vendor or upstream project except for the 60 packages from the maintainer's [apt-repo](https://github.com/MalteKiefer/apt-repo): no PPAs, no unsigned repositories, no `apt-key`
 - One keyring per source, referenced by `Signed-By`, checked against the vendor's published fingerprint where one exists; the script reports keys without one
-- A static versioned API under `/api/v1/` with the same data
+- A static versioned API under `/api/v1/` with the same data, documented at [debgen.org/api](https://debgen.org/api/)
 - Ten languages, light and dark style, keyboard shortcuts and a layout for phones
 
 ## Quick curl

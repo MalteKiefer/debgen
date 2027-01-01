@@ -46,6 +46,23 @@ afterEach(async () => {
 })
 
 describe('static site build', () => {
+  it('publishes the API docs with paths that match generated files', async () => {
+    const outputDir = await createTemporaryOutput()
+    await prepareBundles(outputDir)
+    await buildSite({ outputDir, baseUrl: 'https://debgen.org/', renderer: renderWorkbenchApp })
+    const spec = JSON.parse(await readFile(join(outputDir, 'api', 'openapi.json'), 'utf8')) as {
+      paths: Record<string, { get: { parameters: { name: string, schema: { example: string } }[] } }>
+    }
+    for (const [template, { get }] of Object.entries(spec.paths)) {
+      const path = get.parameters.reduce((url, { name, schema }) => url.replaceAll(`{${name}}`, schema.example), template)
+      await expect(access(join(outputDir, 'api', 'v1', path)), path).resolves.toBeUndefined()
+    }
+    for (const file of ['index.html', 'init.js', 'swagger-ui.css', 'swagger-ui-bundle.js', 'LICENSE']) {
+      await access(join(outputDir, 'api', file))
+    }
+    expect(await readFile(join(outputDir, 'index.html'), 'utf8')).toContain('href="/api/"')
+  }, 30_000)
+
   it('publishes the Structured Workbench at the project root', async () => {
     const outputDir = await createTemporaryOutput()
     await prepareBundles(outputDir)

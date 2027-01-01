@@ -6,6 +6,7 @@ import { generateApi } from './generate-api'
 import { VENDOR_PRODUCTS } from '../src/features/vendors/catalog'
 import { RELEASES } from '../src/features/sources/releases'
 import type { SupportedLocale } from '../src/i18n/locales'
+import { OPENAPI } from '../src/site/api/openapi'
 import { getSiteCopyForBuild, siteLocales } from '../src/site/locales'
 import { renderWorkbenchPage } from '../src/site/pages/workbench'
 import { renderDocument } from '../src/site/render'
@@ -123,6 +124,18 @@ const readWorkbenchBuild = async (outputDir: string, renderer?: WorkbenchRendere
   }
 }
 
+// Swagger UI is served from our own origin; no CDN.
+const writeApiDocs = async (outputDir: string): Promise<void> => {
+  const destination = join(outputDir, 'api')
+  const swagger = join(projectRoot, 'node_modules', 'swagger-ui-dist')
+  await mkdir(destination, { recursive: true })
+  await Promise.all([
+    ...['index.html', 'init.js'].map(file => copyFile(join(projectRoot, 'src', 'site', 'api', file), join(destination, file))),
+    ...['swagger-ui.css', 'swagger-ui-bundle.js', 'LICENSE', 'NOTICE'].map(file => copyFile(join(swagger, file), join(destination, file))),
+    writeFile(join(destination, 'openapi.json'), `${JSON.stringify(OPENAPI, null, 2)}\n`, 'utf8'),
+  ])
+}
+
 const writeVersionedApi = async (outputDir: string): Promise<void> => {
   const temporaryRoot = await mkdtemp(join(tmpdir(), 'debgen-site-api-'))
   const generatedApiRoot = join(temporaryRoot, 'v1')
@@ -198,6 +211,7 @@ export async function buildSite({ outputDir, baseUrl, renderer }: BuildSiteOptio
     )
     await writeFile(join(resolvedOutputDir, 'robots.txt'), renderRobots(), 'utf8')
     await writeVersionedApi(resolvedOutputDir)
+    await writeApiDocs(resolvedOutputDir)
   } finally {
     await rm(join(resolvedOutputDir, '.ssr'), { force: true, recursive: true })
   }
