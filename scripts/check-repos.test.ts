@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { REPOSITORY_SOURCES } from '../src/features/vendors/sources'
-import { candidates, hasChannel, replaceVersion, UNVERSIONED, VERSIONED } from './check-repos'
+import { candidates, hasChannel, replaceVersion, OLDER, UNVERSIONED, VERSIONED } from './check-repos'
 
 const versionsIn = (id: string): string[] => REPOSITORY_SOURCES.find(source => source.id === id)!.locations
   .flatMap(location => [location.uri, location.suite, ...location.components])
@@ -8,7 +8,7 @@ const versionsIn = (id: string): string[] => REPOSITORY_SOURCES.find(source => s
 describe('repository check', () => {
   it('watches every source that names a version', () => {
     const unlisted = REPOSITORY_SOURCES
-      .filter(source => !(source.id in VERSIONED) && !UNVERSIONED.includes(source.id))
+      .filter(source => !(source.id in VERSIONED) && !UNVERSIONED.includes(source.id) && !OLDER.includes(source.id))
       .filter(source => versionsIn(source.id).some(value => /(?<=[-_/. v])\d+\.(?:\d+|x)(?=$|[-_/.])|\/\d+(?=$|\/)/u.test(value)))
       .map(source => source.id)
     expect(unlisted).toEqual([])

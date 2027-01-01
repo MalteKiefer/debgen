@@ -4,6 +4,7 @@
 
 ### Added
 
+- 67 products for further supported versions, offered side by side: among others Zabbix 6.0, 7.0 and 8.0, Kubernetes 1.35 to 1.38, MariaDB 10.11 to 13.1, MongoDB 7.0 to 9.0, HAProxy 2.6 to 3.5 and LLVM 22 and 23. Versioned families warn to add only one.
 - Proxmox enterprise repositories for VE, Backup Server, Mail Gateway, Datacenter Manager and Ceph Squid and Tentacle (subscription required).
 - API reference with Swagger UI at `/api/`, linked in the sidebar; OpenAPI file at `/api/openapi.json`.
 - Every other package from the maintainer's signed repository (repo.kiefer-networks.de): AFFiNE, AppFlowy, ActivityWatch, balenaEtcher, bat, Beszel Agent, Bitwarden, Cinny, code-server, DbGate, dive, draw.io, Ente Photos, Espanso, fd, Feishin, Filen, fzf, Gopeed, grpcurl, Headlamp, Headscale, Hugo, Jan, JDownloader, Joplin, K9s, Lan Mouse, Lapce, Legcord, LocalSend, Mailspring, minikube, Mockoon, NeoHtop, Open WebUI Desktop, OpenDeck, Pandoc, Proton Pass, Proton Mail Bridge, Pulsar, Quarto, Readest, ripgrep, Rocket.Chat, RustDesk, Simplenote, SimpleX Chat, SiYuan, Sniffnet, Sparrow Wallet, SwitchHosts, Tabularis, TIDAL Hi-Fi, Trilium Notes, Upscayl, watchexec, Windscribe, zoxide. They are repackaged from upstream releases, not endorsed by upstream, and labelled with a warning.

@@ -214,6 +214,7 @@ describe('vendor artifact generation', () => {
     expect(elasticArtifacts).toHaveLength(1)
     expect(elasticArtifacts[0]?.riskNotes).toEqual([
       'Elastic Agent must be enrolled with a trusted Fleet or Elasticsearch deployment.',
+      'Several versions are listed. Add only one of them.',
       'Elastic Stack services require deliberate memory, storage, and security configuration.',
     ])
     expect(nginxArtifacts.filter(({ filename }) => filename === 'nginx.pref')).toHaveLength(1)
@@ -597,7 +598,7 @@ describe('vendor artifact generation', () => {
     const payload = entries.sort().join('\n====\n')
     expect(entries).toHaveLength(159)
     expect(createHash('sha256').update(payload).digest('hex'))
-      .toBe('bb6c38d33b5d698a0f3811fd8b682844a1101f8cc294d79bf3581cf41d0a0e67')
+      .toBe('43cb41ebcc4eff20eb0332a2bad83c689501160ff2b713242eba7717910a2697')
   })
 
   it.each([

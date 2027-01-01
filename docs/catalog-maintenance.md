@@ -414,6 +414,73 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 | sftpgo | sftpgo | sftpgo | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
 | arcane-cli | arcane-cli | arcane-cli | trixie, bookworm, bullseye, forky, sid | amd64, arm64, armhf | generic-debian | upstream | yes |
 | pyroscope | grafana | pyroscope | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | manufacturer | yes |
+| beegfs-8-4 | beegfs-8-4 | beegfs-mgmtd beegfs-storage | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| beegfs-8-5 | beegfs-8-5 | beegfs-mgmtd beegfs-storage | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| bird-3 | bird-3 | bird3 | trixie, bookworm, bullseye, forky | amd64, arm64, armhf | explicit | upstream | yes |
+| centreon-monitoring-agent-24-10 | centreon-monitoring-agent-24-10 | centreon-monitoring-agent | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| centreon-monitoring-agent-26-10 | centreon-monitoring-agent-26-10 | centreon-monitoring-agent | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| clickhouse-lts | clickhouse-lts | clickhouse-server clickhouse-client | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| confluent-platform-7-9 | confluent-platform-7-9 | confluent-community-2.13 | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| confluent-platform-8-2 | confluent-platform-8-2 | confluent-community-2.13 | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| confluent-platform-8-3 | confluent-platform-8-3 | confluent-community-2.13 | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| cri-o-1-36 | cri-o-1-36 | cri-o | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| cri-o-1-37 | cri-o-1-37 | cri-o | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| dnsdist-2-1 | dnsdist-2-1 | dnsdist | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| dovecot-ce-2-3 | dovecot-ce-2-3 | dovecot-core | bullseye | amd64 | explicit | manufacturer | yes |
+| elastic-stack-8 | elastic-8 | elasticsearch kibana logstash filebeat | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| elastic-agent-8 | elastic-8 | elastic-agent | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| elastic-metricbeat-8 | elastic-8 | metricbeat | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| emqx-enterprise-5 | emqx-enterprise-5 | emqx-enterprise | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| graylog-server-7-1 | graylog-server-7-1 | graylog-server | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| haproxy-debian-2-6 | haproxy-debian-2-6 | haproxy | bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| haproxy-debian-2-8 | haproxy-debian-2-8 | haproxy | bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| haproxy-debian-3-0 | haproxy-debian-3-0 | haproxy | bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| haproxy-debian-3-4 | haproxy-debian-3-4 | haproxy | trixie | amd64, arm64 | explicit | upstream | yes |
+| haproxy-debian-3-5 | haproxy-debian-3-5 | haproxy | trixie | amd64, arm64 | explicit | upstream | yes |
+| incus-6-0 | incus-6-0 | incus | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| incus-7-0 | incus-7-0 | incus | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| isc-kea-3-0 | isc-kea-3-0 | isc-kea | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| kubernetes-tools-v1-35 | kubernetes-v1-35 | kubectl | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | upstream | yes |
+| kubernetes-node-tools-v1-35 | kubernetes-v1-35 | kubelet kubeadm | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | upstream | yes |
+| kubernetes-tools-v1-37 | kubernetes-v1-37 | kubectl | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | upstream | yes |
+| kubernetes-node-tools-v1-37 | kubernetes-v1-37 | kubelet kubeadm | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | upstream | yes |
+| kubernetes-tools-v1-38 | kubernetes-v1-38 | kubectl | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | upstream | yes |
+| kubernetes-node-tools-v1-38 | kubernetes-v1-38 | kubelet kubeadm | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | explicit | upstream | yes |
+| llvm-22 | llvm-22 | clang-22 lld-22 lldb-22 | trixie, bookworm, bullseye, sid | amd64, arm64 | explicit | upstream | no |
+| llvm-23 | llvm-23 | clang-23 lld-23 lldb-23 | trixie, bookworm, bullseye, sid | amd64, arm64 | explicit | upstream | no |
+| mariadb-community-10-11 | mariadb-community-10-11 | mariadb-server | bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| mariadb-community-11-4 | mariadb-community-11-4 | mariadb-server | bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| mariadb-community-12-3 | mariadb-community-12-3 | mariadb-server | trixie, bookworm, sid | amd64, arm64 | explicit | manufacturer | yes |
+| mariadb-community-13-1 | mariadb-community-13-1 | mariadb-server | trixie, bookworm, sid | amd64, arm64 | explicit | manufacturer | yes |
+| mongodb-community-7-0 | mongodb-community-7-0 | mongodb-org | bookworm, bullseye | amd64 | explicit | manufacturer | yes |
+| mongodb-community-8-3 | mongodb-community-8-3 | mongodb-org | bookworm | amd64 | explicit | manufacturer | yes |
+| mongodb-community-9-0 | mongodb-community-9-0 | mongodb-org | trixie, bookworm | amd64 | explicit | manufacturer | yes |
+| mysql-community-server-9-7 | mysql-9-7 | mysql-server | trixie, bookworm | amd64 | explicit | manufacturer | yes |
+| mysql-shell-9-7 | mysql-9-7 | mysql-shell | trixie, bookworm | amd64 | explicit | manufacturer | yes |
+| mysql-community-server-innovation | mysql-innovation | mysql-server | trixie, bookworm | amd64 | explicit | manufacturer | yes |
+| mysql-shell-innovation | mysql-innovation | mysql-shell | trixie, bookworm | amd64 | explicit | manufacturer | yes |
+| odoo-18-0 | odoo-18-0 | odoo | trixie, bookworm, forky, sid | amd64, arm64, armhf | generic-debian | manufacturer | yes |
+| opensearch-2 | opensearch-2 | opensearch | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| opensearch-dashboards-2 | opensearch-dashboards-2 | opensearch-dashboards | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | upstream | yes |
+| opensips-3-6 | opensips-3-6 | opensips | trixie, bookworm, bullseye | amd64 | explicit | upstream | yes |
+| openvox-agent-9 | openvox-agent-9 | openvox-agent | trixie, bookworm | amd64, arm64 | explicit | upstream | yes |
+| powerdns-auth-5-1 | powerdns-auth-5-1 | pdns-server | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| powerdns-recursor-5-4 | powerdns-recursor-5-4 | pdns-recursor | trixie, bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| rudder-9-1 | rudder-9-1 | rudder-agent | trixie, bookworm | amd64 | explicit | manufacturer | yes |
+| scylladb-2025-1 | scylladb-2025-1 | scylla | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| scylladb-2026-1 | scylladb-2026-1 | scylla | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| scylladb-2026-3 | scylladb-2026-3 | scylla | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| symas-openldap-2-5 | symas-openldap-2-5 | symas-openldap-server symas-openldap-clients | bookworm, bullseye | amd64, arm64 | explicit | manufacturer | yes |
+| symas-openldap-2-7 | symas-openldap-2-7 | symas-openldap-servers symas-openldap-clients | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| teleport-community-19 | teleport-19 | teleport | trixie, bookworm, bullseye | amd64, arm64 | explicit | upstream | yes |
+| wazuh-agent-5 | wazuh-5 | wazuh-agent | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| wazuh-manager-5 | wazuh-5 | wazuh-manager | trixie, bookworm, bullseye, forky, sid | amd64, arm64 | generic-debian | manufacturer | yes |
+| zabbix-6-0 | zabbix-6-0 | zabbix-agent2 | trixie, bookworm, bullseye | amd64 | explicit | manufacturer | yes |
+| zabbix-server-6-0 | zabbix-6-0 | zabbix-server-pgsql zabbix-proxy-sqlite3 | trixie, bookworm, bullseye | amd64 | explicit | manufacturer | yes |
+| zabbix-7-0 | zabbix-7-0 | zabbix-agent2 | trixie, bookworm, bullseye | amd64 | explicit | manufacturer | yes |
+| zabbix-server-7-0 | zabbix-7-0 | zabbix-server-pgsql zabbix-proxy-sqlite3 | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
+| zabbix-8-0 | zabbix-8-0 | zabbix-agent2 | trixie, bookworm, bullseye | amd64 | explicit | manufacturer | yes |
+| zabbix-server-8-0 | zabbix-8-0 | zabbix-server-pgsql zabbix-proxy-sqlite3 | trixie, bookworm | amd64, arm64 | explicit | manufacturer | yes |
 
 ## Explicit exclusions
 
@@ -422,6 +489,10 @@ Do not add Tor Browser, Docker Desktop, Discord, Zoom, Slack, JetBrains Toolbox,
 ## Proxmox enterprise repositories
 
 Listed on request, with the `proxmox-subscription` warning. They answer 401 without a subscription, so URIs and components come from the Proxmox documentation, are not verified by fetching, and the weekly check skips them.
+
+## Versions
+
+Every version a vendor still supports is offered side by side. An entry is removed only when it is end of life; the weekly check reports dates listed in `EOL`.
 
 ## Automated repository check
 
