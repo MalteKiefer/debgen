@@ -412,3 +412,7 @@ The latest additions are OpenVPN Community in `vpn-secure-networking` with expli
 ## Explicit exclusions
 
 Do not add Tor Browser, Docker Desktop, Discord, Zoom, Slack, JetBrains Toolbox, Postman, Bitwarden Desktop, GitKraken, RustDesk, OBS Studio, Dropbox, or Spotify. Also exclude RabbitMQ, Percona, Puppet Core, Netdata, New Relic, TimescaleDB, CockroachDB, Kopia, OpenVPN Access Server, and Helm. Their delivery, transport, key, community provenance, support policy, or version coupling does not meet this release policy. Helm is particularly excluded because its documented APT infrastructure is community operated while its use is security critical.
+
+## Automated repository check
+
+`.github/workflows/repo-check.yml` runs `scripts/check-repos.ts` every Monday and keeps one issue with newer version channels and unreachable or missing Release files. It changes nothing. A source with a version in its URL, suite or component belongs in `VERSIONED` there, a test enforces it; add channels we reject (pre-releases, short-term releases) to `ignore`.
