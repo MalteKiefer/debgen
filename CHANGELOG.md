@@ -4,6 +4,7 @@
 
 ### Added
 
+- Proxmox enterprise repositories for VE, Backup Server, Mail Gateway, Datacenter Manager and Ceph Squid and Tentacle (subscription required).
 - API reference with Swagger UI at `/api/`, linked in the sidebar; OpenAPI file at `/api/openapi.json`.
 - Every other package from the maintainer's signed repository (repo.kiefer-networks.de): AFFiNE, AppFlowy, ActivityWatch, balenaEtcher, bat, Beszel Agent, Bitwarden, Cinny, code-server, DbGate, dive, draw.io, Ente Photos, Espanso, fd, Feishin, Filen, fzf, Gopeed, grpcurl, Headlamp, Headscale, Hugo, Jan, JDownloader, Joplin, K9s, Lan Mouse, Lapce, Legcord, LocalSend, Mailspring, minikube, Mockoon, NeoHtop, Open WebUI Desktop, OpenDeck, Pandoc, Proton Pass, Proton Mail Bridge, Pulsar, Quarto, Readest, ripgrep, Rocket.Chat, RustDesk, Simplenote, SimpleX Chat, SiYuan, Sniffnet, Sparrow Wallet, SwitchHosts, Tabularis, TIDAL Hi-Fi, Trilium Notes, Upscayl, watchexec, Windscribe, zoxide. They are repackaged from upstream releases, not endorsed by upstream, and labelled with a warning.
 - Filters for the software lists: publisher, source origin, support level, compatible with the chosen system, and without notes. Search also finds publishers.
