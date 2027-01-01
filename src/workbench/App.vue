@@ -335,7 +335,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         </a>
         <a :href="`${initialState.basePath}software/`">
           <span class="sym sym--all" aria-hidden="true" />
-          <span>A-Z</span>
+          <span>{{ copy.shell.guides }}</span>
         </a>
       </nav>
       <footer>DebGen {{ version }}</footer>

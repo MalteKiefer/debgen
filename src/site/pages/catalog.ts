@@ -6,6 +6,7 @@ import { generateVendorArtifacts } from '../../features/vendors/generate'
 import type { SystemArchitecture, VendorCategory, VendorProduct } from '../../features/vendors/model'
 import { categoryMessageKey } from '../../features/vendors/presentation'
 import { getRepositorySource } from '../../features/vendors/sources'
+import { websiteOf } from '../../features/vendors/websites'
 import type { SiteCopy } from '../locales'
 import type { SitePage } from '../model'
 import { escapeHtml } from '../render'
@@ -108,7 +109,7 @@ ${installs.map(({ release, architecture, sources, commands }) => `<h2 id="${rele
 <p>The script adds the signing key and this source (${architecture}), then installs <code>${escapeHtml(product.packages.join(' '))}</code>.</p>
 <pre><code>${escapeHtml(sources)}</code></pre>`).join('\n')}
 <h2>Links</h2>
-<ul><li><a href="${escapeHtml(source.documentationUrl)}" rel="noopener">Vendor documentation</a></li><li><a href="/">Combine ${escapeHtml(product.name)} with other software in the generator</a></li></ul>
+<ul><li><a href="${escapeHtml(websiteOf(product))}" rel="noopener">${escapeHtml(product.name)} website</a></li>${websiteOf(product) === source.documentationUrl ? '' : `<li><a href="${escapeHtml(source.documentationUrl)}" rel="noopener">Repository</a></li>`}<li><a href="/">Combine ${escapeHtml(product.name)} with other software in the generator</a></li></ul>
 ${related.length ? `<h2>Related</h2><ul>${related.map(other => `<li><a href="/${productDirectory(other.id)}/">${escapeHtml(other.name)}</a></li>`).join('')}</ul>` : ''}`
 
   const markdown = `# Install ${product.name} on Debian
@@ -120,7 +121,8 @@ ${warnings.map(warning => `- Note: ${warning}`).join('\n')}
 
 ${installs.map(({ release, architecture, sources, commands }) => `## Debian ${release} (${architecture})\n\n\`\`\`sh\n${commands}\n\`\`\`\n\n\`\`\`\n${sources}\n\`\`\``).join('\n\n')}
 
-Vendor documentation: ${source.documentationUrl}
+Website: ${websiteOf(product)}
+Repository documentation: ${source.documentationUrl}
 `
 
   return {

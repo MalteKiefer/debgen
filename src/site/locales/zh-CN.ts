@@ -43,7 +43,7 @@ export const zhCN = {
     nonFreeHint: '没有自由许可证的软件',
     firmwareHint: 'Wi-Fi、显卡等硬件的固件',
     tagline: '在浏览器中生成 Debian APT 软件源',
-    website: '网站',
+    guides: '安装指南', website: '网站',
     previousNext: '上一个或下一个栏目',
     backToSections: '返回栏目列表',
     moveRows: '在行之间移动',

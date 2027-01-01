@@ -43,7 +43,7 @@ export const it = {
     nonFreeHint: 'Software senza licenza libera',
     firmwareHint: 'Firmware per Wi-Fi, grafica e altro',
     tagline: 'Fonti APT Debian, generate nel browser',
-    website: 'Sito web',
+    guides: 'Guide di installazione', website: 'Sito web',
     previousNext: 'Sezione precedente o successiva',
     backToSections: 'Torna alle sezioni',
     moveRows: 'Spostati tra le righe',

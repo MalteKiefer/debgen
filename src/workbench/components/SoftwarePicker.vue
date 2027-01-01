@@ -5,6 +5,7 @@ import { getVendorCompatibility } from '../../features/vendors/compatibility'
 import type { SupportedLocale } from '../../i18n/locales'
 import { matchesSearch } from '../../i18n/format'
 import { publisherOf } from '../../features/vendors/publishers'
+import { websiteOf } from '../../features/vendors/websites'
 import { activeFilters, matchesFilters, type Filters } from '../filters'
 import type { SiteCopy } from '../../site/locales'
 import type { WorkbenchState } from '../state'
@@ -121,7 +122,15 @@ const reportIssueUrl = (product: WorkbenchHydrationProduct): string => {
             >
           </label>
           <a
-            class="product__report"
+            class="product__link"
+            :href="websiteOf(product)"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="fill(ui.vendorCard.websiteAria, { product: product.name })"
+            :title="ui.vendorCard.website"
+          ><span class="sym sym--website" aria-hidden="true" /></a>
+          <a
+            class="product__link"
             :href="reportIssueUrl(product)"
             target="_blank"
             rel="noopener noreferrer"
