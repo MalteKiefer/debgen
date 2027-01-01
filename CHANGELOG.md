@@ -4,6 +4,7 @@
 
 ### Added
 
+- 141 more programs from the maintainer's apt-repo, with websites and 68 logos. For the 17 that Debian also ships, the source now comes with the apt-repo's pin, so Debian's version is kept.
 - Commands to disable, re-enable and remove the added repositories and their keys, on the review page and every program page, for use before a release upgrade.
 - A globe link on every program in the software list that opens its website.
 - The sidebar link to the program pages is named "Install guides" instead of "A-Z".
