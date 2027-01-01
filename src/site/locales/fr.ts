@@ -7,6 +7,7 @@ export const fr = {
   software: { selected: 'Sélection : {count}' },
   files: { downloadAll: 'Télécharger tous les fichiers (.tar)' },
   install: { debian: 'Installer les sources Debian', vendor: 'Ajouter les dépôts des éditeurs', packages: 'Mettre à jour et installer' },
+  upgrade: { title: 'Avant une mise à niveau', description: 'Désactivez les dépôts tiers avant de mettre à niveau Debian. Ensuite, réinstallez-les pour la nouvelle version, ou réactivez-les s’ils ne dépendent pas du nom de code. La suppression conserve les paquets installés. Certains paquets ajoutent leur propre fichier de sources.', disable: 'Désactiver', enable: 'Réactiver', remove: 'Supprimer' },
   footer: { notAffiliated: 'Conçu pour les utilisateurs de Debian. Sans lien avec le projet Debian.', catalog: '{products} applications issues de {sources} dépôts d’éditeurs.', source: 'Code source sur GitHub', report: 'Signaler un problème' },
   actions: { copy: 'Copier', download: 'Télécharger', copied: 'Copié.', downloaded: 'Téléchargé.' },
   errors: { copyFailed: 'La copie a échoué. Copiez le contenu manuellement.', downloadFailed: 'Le téléchargement a échoué. Enregistrez le fichier manuellement.' },

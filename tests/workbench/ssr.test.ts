@@ -11,7 +11,7 @@ describe('Workbench SSR boundary', () => {
     const headings = [...result.html.matchAll(/<h2 id="([^"]+)"/gu)].map(match => match[1])
 
     expect(headings).toEqual([
-      'system-title', 'software-title', 'selection-title', 'install-title', 'files-title',
+      'system-title', 'software-title', 'selection-title', 'install-title', 'upgrade-title', 'files-title',
       'prefs-title', 'keys-title', 'about-title',
     ])
     expect(result.html).toContain('<form id="setup"')

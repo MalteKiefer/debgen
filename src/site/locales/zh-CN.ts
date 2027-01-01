@@ -7,6 +7,7 @@ export const zhCN = {
   software: { selected: '已选择 {count} 个' },
   files: { downloadAll: '下载全部文件（.tar）' },
   install: { debian: '安装 Debian 软件源', vendor: '添加供应商软件仓库', packages: '更新并安装' },
+  upgrade: { title: '版本升级之前', description: '升级 Debian 前请停用第三方软件仓库。升级后为新版本重新安装；如果仓库不依赖版本代号，也可以直接重新启用。移除仓库不会卸载已安装的软件包。部分软件包会添加自己的软件源文件。', disable: '停用', enable: '重新启用', remove: '移除' },
   footer: { notAffiliated: '为 Debian 用户打造，与 Debian 项目无关。', catalog: '来自 {sources} 个供应商仓库的 {products} 个软件。', source: 'GitHub 上的源代码', report: '报告问题' },
   actions: { copy: '复制', download: '下载', copied: '已复制。', downloaded: '已下载。' },
   errors: { copyFailed: '复制失败。请手动复制内容。', downloadFailed: '下载失败。请手动保存文件。' },

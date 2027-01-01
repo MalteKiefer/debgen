@@ -7,6 +7,7 @@ export const pl = {
   software: { selected: 'Wybrane: {count}' },
   files: { downloadAll: 'Pobierz wszystkie pliki (.tar)' },
   install: { debian: 'Zainstaluj źródła Debiana', vendor: 'Dodaj repozytoria producentów', packages: 'Zaktualizuj i zainstaluj' },
+  upgrade: { title: 'Przed aktualizacją wydania', description: 'Wyłącz zewnętrzne repozytoria przed aktualizacją Debiana. Potem zainstaluj je ponownie dla nowego wydania albo włącz, jeśli nie zależą od nazwy kodowej. Usunięcie zostawia zainstalowane pakiety. Niektóre pakiety dodają własny plik źródeł.', disable: 'Wyłącz', enable: 'Włącz ponownie', remove: 'Usuń' },
   footer: { notAffiliated: 'Stworzone dla użytkowników Debiana. Niezwiązane z projektem Debian.', catalog: 'Programy: {products}, repozytoria producentów: {sources}.', source: 'Kod źródłowy na GitHubie', report: 'Zgłoś problem' },
   actions: { copy: 'Kopiuj', download: 'Pobierz', copied: 'Skopiowano.', downloaded: 'Pobrano.' },
   errors: { copyFailed: 'Kopiowanie nie powiodło się. Skopiuj zawartość ręcznie.', downloadFailed: 'Pobieranie nie powiodło się. Zapisz plik ręcznie.' },

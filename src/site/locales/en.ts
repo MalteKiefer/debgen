@@ -21,6 +21,13 @@ export interface LocaleCopy {
     vendor: string
     packages: string
   }
+  upgrade: {
+    title: string
+    description: string
+    disable: string
+    enable: string
+    remove: string
+  }
   footer: {
     notAffiliated: string
     catalog: string
@@ -96,6 +103,7 @@ export const en = {
   software: { selected: '{count} selected' },
   files: { downloadAll: 'Download all files (.tar)' },
   install: { debian: 'Install the Debian sources', vendor: 'Add the vendor repositories', packages: 'Update and install' },
+  upgrade: { title: 'Before a release upgrade', description: 'Disable third-party repositories before you upgrade Debian. After the upgrade, install them again for the new release, or enable them if they do not depend on the codename. Removing keeps installed packages. Some packages add their own source file.', disable: 'Disable', enable: 'Enable again', remove: 'Remove' },
   footer: { notAffiliated: 'Made for Debian users. Not affiliated with the Debian project.', catalog: '{products} apps from {sources} vendor repositories.', source: 'Source on GitHub', report: 'Report a problem' },
   actions: { copy: 'Copy', download: 'Download', copied: 'Copied.', downloaded: 'Downloaded.' },
   errors: { copyFailed: 'Copy failed. Copy the content manually.', downloadFailed: 'Download failed. Save the file manually.' },

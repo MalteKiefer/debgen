@@ -7,6 +7,7 @@ export const it = {
   software: { selected: 'Selezionati: {count}' },
   files: { downloadAll: 'Scarica tutti i file (.tar)' },
   install: { debian: 'Installa le fonti Debian', vendor: 'Aggiungi i repository dei produttori', packages: 'Aggiorna e installa' },
+  upgrade: { title: 'Prima di un aggiornamento di versione', description: 'Disattiva i repository di terze parti prima di aggiornare Debian. Dopo, installali di nuovo per la nuova versione oppure riattivali se non dipendono dal nome in codice. La rimozione mantiene i pacchetti installati. Alcuni pacchetti aggiungono un proprio file di fonti.', disable: 'Disattiva', enable: 'Riattiva', remove: 'Rimuovi' },
   footer: { notAffiliated: 'Creato per gli utenti Debian. Non affiliato al progetto Debian.', catalog: '{products} applicazioni da {sources} repository dei produttori.', source: 'Codice sorgente su GitHub', report: 'Segnala un problema' },
   actions: { copy: 'Copia', download: 'Scarica', copied: 'Copiato.', downloaded: 'Scaricato.' },
   errors: { copyFailed: 'Copia non riuscita. Copia il contenuto manualmente.', downloadFailed: 'Download non riuscito. Salva il file manualmente.' },

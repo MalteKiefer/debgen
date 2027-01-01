@@ -4,6 +4,7 @@
 
 ### Added
 
+- Commands to disable, re-enable and remove the added repositories and their keys, on the review page and every program page, for use before a release upgrade.
 - A globe link on every program in the software list that opens its website.
 - The sidebar link to the program pages is named "Install guides" instead of "A-Z".
 - A static page and Markdown version for every program and category under `/software/`, `llms.txt`, `llms-full.txt`, Open Graph metadata, structured data, a 404 page and a complete sitemap.

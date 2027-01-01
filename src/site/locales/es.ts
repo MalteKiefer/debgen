@@ -7,6 +7,7 @@ export const es = {
   software: { selected: 'Seleccionados: {count}' },
   files: { downloadAll: 'Descargar todos los archivos (.tar)' },
   install: { debian: 'Instalar las fuentes de Debian', vendor: 'Añadir los repositorios de los fabricantes', packages: 'Actualizar e instalar' },
+  upgrade: { title: 'Antes de actualizar la versión', description: 'Desactiva los repositorios de terceros antes de actualizar Debian. Después, vuelve a instalarlos para la nueva versión, o actívalos si no dependen del nombre en clave. Al eliminarlos, los paquetes instalados se conservan. Algunos paquetes añaden su propio archivo de fuentes.', disable: 'Desactivar', enable: 'Activar de nuevo', remove: 'Eliminar' },
   footer: { notAffiliated: 'Hecho para usuarios de Debian. Sin relación con el proyecto Debian.', catalog: '{products} aplicaciones de {sources} repositorios de fabricantes.', source: 'Código fuente en GitHub', report: 'Informar de un problema' },
   actions: { copy: 'Copiar', download: 'Descargar', copied: 'Copiado.', downloaded: 'Descargado.' },
   errors: { copyFailed: 'Error al copiar. Copia el contenido manualmente.', downloadFailed: 'Error al descargar. Guarda el archivo manualmente.' },
