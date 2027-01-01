@@ -43,7 +43,7 @@ export const ru = {
     nonFreeHint: 'ПО без свободной лицензии',
     firmwareHint: 'Прошивки для Wi-Fi, графики и другого',
     tagline: 'Источники APT для Debian, созданные в вашем браузере',
-    website: 'Сайт',
+    guides: 'Инструкции по установке', website: 'Сайт',
     previousNext: 'Предыдущий или следующий раздел',
     backToSections: 'Назад к разделам',
     moveRows: 'Переход между строками',

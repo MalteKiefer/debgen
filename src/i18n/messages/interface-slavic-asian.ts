@@ -33,7 +33,7 @@ export const interfaceRu = {
     support: { explicit: 'Явная поддержка', genericDebian: 'Общая поддержка Debian', repositoryOnly: 'Только наличие репозитория' },
   },
   selection: { checked: 'Выбор проверен', releaseChanged: 'Выпуск {release}', architectureChanged: 'Архитектура {architecture}', updated: 'Выбор обновлён', incompatibleRemoved: '{products} удалён из выбора из-за несовместимости.', incompatibleRemovedMany: '{products} удалены из выбора из-за несовместимости.', unknownRemoved: 'Один неизвестный элемент удалён.', unknownRemovedMany: 'Удалено неизвестных элементов: {count}.' },
-  vendorCard: { officialSource: 'Официальный источник', select: 'Выбрать', selected: 'Выбрано', selectAria: 'Выбрать {product}', documentation: 'Инструкция', documentationAria: '{product}: официальная инструкция (откроется в новой вкладке)', reportIssue: 'Сообщить о проблеме', reportIssueAria: 'Сообщить о проблеме с {product} (откроется в новой вкладке)', source: 'Источник: {source}', sharedSource: 'Общий источник: {source} ({products})' },
+  vendorCard: { officialSource: 'Официальный источник', select: 'Выбрать', selected: 'Выбрано', selectAria: 'Выбрать {product}', documentation: 'Инструкция', documentationAria: '{product}: официальная инструкция (откроется в новой вкладке)', website: 'Сайт', websiteAria: '{product}: сайт (откроется в новой вкладке)', reportIssue: 'Сообщить о проблеме', reportIssueAria: 'Сообщить о проблеме с {product} (откроется в новой вкладке)', source: 'Источник: {source}', sharedSource: 'Общий источник: {source} ({products})' },
   compatibility: { unsupportedRelease: 'Выпуск "{release}" не поддерживается продуктом {product}. Поддерживаемые выпуски: {supported}.', unsupportedArchitecture: 'Архитектура "{architecture}" не поддерживается продуктом {product}. Поддерживаемые архитектуры: {supported}.' },
   warnings: {
     'docker-firewall': 'Docker может изменять правила межсетевого экрана и обходить его политику.',
@@ -112,7 +112,7 @@ export const interfacePl = {
     support: { explicit: 'Wyraźne wsparcie', genericDebian: 'Ogólne wsparcie Debiana', repositoryOnly: 'Tylko dostępność repozytorium' },
   },
   selection: { checked: 'Wybór został sprawdzony', releaseChanged: 'Wydanie {release}', architectureChanged: 'Architektura {architecture}', updated: 'Wybór zaktualizowany', incompatibleRemoved: '{products} usunięto z wyboru z powodu niezgodności.', incompatibleRemovedMany: '{products} usunięto z wyboru z powodu niezgodności.', unknownRemoved: 'Usunięto jeden nieznany wybór.', unknownRemovedMany: 'Usunięto nieznane wybory: {count}.' },
-  vendorCard: { officialSource: 'Oficjalne źródło', select: 'Wybierz', selected: 'Wybrano', selectAria: 'Wybierz {product}', documentation: 'Instrukcja', documentationAria: '{product}: oficjalna instrukcja (otwiera się w nowej karcie)', reportIssue: 'Zgłoś problem', reportIssueAria: 'Zgłoś problem z {product} (otwiera się w nowej karcie)', source: 'Źródło: {source}', sharedSource: 'Wspólne źródło: {source} ({products})' },
+  vendorCard: { officialSource: 'Oficjalne źródło', select: 'Wybierz', selected: 'Wybrano', selectAria: 'Wybierz {product}', documentation: 'Instrukcja', documentationAria: '{product}: oficjalna instrukcja (otwiera się w nowej karcie)', website: 'Strona', websiteAria: '{product}: strona (otwiera się w nowej karcie)', reportIssue: 'Zgłoś problem', reportIssueAria: 'Zgłoś problem z {product} (otwiera się w nowej karcie)', source: 'Źródło: {source}', sharedSource: 'Wspólne źródło: {source} ({products})' },
   compatibility: { unsupportedRelease: 'Wydanie "{release}" nie jest obsługiwane przez {product}. Obsługiwane wydania: {supported}.', unsupportedArchitecture: 'Architektura "{architecture}" nie jest obsługiwana przez {product}. Obsługiwane architektury: {supported}.' },
   warnings: {
     'docker-firewall': 'Docker może zmieniać reguły zapory i omijać jej zasady.',
@@ -191,7 +191,7 @@ export const interfaceZhCN = {
     support: { explicit: '明确支持', genericDebian: '通用 Debian 支持', repositoryOnly: '仅仓库可用' },
   },
   selection: { checked: '已检查选择', releaseChanged: '版本 {release}', architectureChanged: '架构 {architecture}', updated: '选择已更新', incompatibleRemoved: '由于不兼容，已从选择中移除 {products}。', incompatibleRemovedMany: '由于不兼容，已从选择中移除 {products}。', unknownRemoved: '已移除一个未知选择。', unknownRemovedMany: '已移除 {count} 个未知选择。' },
-  vendorCard: { officialSource: '官方来源', select: '选择', selected: '已选择', selectAria: '选择 {product}', documentation: '指南', documentationAria: '{product}：官方指南（在新标签页中打开）', reportIssue: '报告问题', reportIssueAria: '报告 {product} 的问题（在新标签页中打开）', source: '来源：{source}', sharedSource: '共享来源：{source}（{products}）' },
+  vendorCard: { officialSource: '官方来源', select: '选择', selected: '已选择', selectAria: '选择 {product}', documentation: '指南', documentationAria: '{product}：官方指南（在新标签页中打开）', website: '网站', websiteAria: '{product}：网站（在新标签页中打开）', reportIssue: '报告问题', reportIssueAria: '报告 {product} 的问题（在新标签页中打开）', source: '来源：{source}', sharedSource: '共享来源：{source}（{products}）' },
   compatibility: { unsupportedRelease: '{product} 不支持版本“{release}”。支持的版本：{supported}。', unsupportedArchitecture: '{product} 不支持架构“{architecture}”。支持的架构：{supported}。' },
   warnings: {
     'docker-firewall': 'Docker 可以修改防火墙规则，并可能绕过防火墙策略。',
@@ -270,7 +270,7 @@ export const interfaceJa = {
     support: { explicit: '明示的なサポート', genericDebian: '一般的な Debian サポート', repositoryOnly: 'リポジトリ提供のみ' },
   },
   selection: { checked: '選択を確認しました', releaseChanged: 'リリース {release}', architectureChanged: 'アーキテクチャ {architecture}', updated: '選択を更新しました', incompatibleRemoved: '互換性がないため {products} を選択から削除しました。', incompatibleRemovedMany: '互換性がないため {products} を選択から削除しました。', unknownRemoved: '不明な選択項目を 1 件削除しました。', unknownRemovedMany: '不明な選択項目を {count} 件削除しました。' },
-  vendorCard: { officialSource: '公式ソース', select: '選択', selected: '選択済み', selectAria: '{product} を選択', documentation: 'ガイド', documentationAria: '{product}: 公式ガイド（新しいタブで開きます）', reportIssue: '問題を報告', reportIssueAria: '{product} の問題を報告（新しいタブで開きます）', source: 'ソース: {source}', sharedSource: '共有ソース: {source}（{products}）' },
+  vendorCard: { officialSource: '公式ソース', select: '選択', selected: '選択済み', selectAria: '{product} を選択', documentation: 'ガイド', documentationAria: '{product}: 公式ガイド（新しいタブで開きます）', website: 'ウェブサイト', websiteAria: '{product}: ウェブサイト（新しいタブで開きます）', reportIssue: '問題を報告', reportIssueAria: '{product} の問題を報告（新しいタブで開きます）', source: 'ソース: {source}', sharedSource: '共有ソース: {source}（{products}）' },
   compatibility: { unsupportedRelease: '{product} はリリース「{release}」をサポートしていません。対応リリース: {supported}。', unsupportedArchitecture: '{product} はアーキテクチャ「{architecture}」をサポートしていません。対応アーキテクチャ: {supported}。' },
   warnings: {
     'docker-firewall': 'Docker はファイアウォール規則を変更し、ポリシーを回避する可能性があります。',

@@ -43,7 +43,7 @@ export const ja = {
     nonFreeHint: 'フリーライセンスではないソフトウェア',
     firmwareHint: 'Wi-Fi やグラフィックなどのファームウェア',
     tagline: 'ブラウザーで生成する Debian APT ソース',
-    website: 'ウェブサイト',
+    guides: 'インストールガイド', website: 'ウェブサイト',
     previousNext: '前後のセクション',
     backToSections: 'セクション一覧に戻る',
     moveRows: '行の間を移動',

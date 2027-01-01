@@ -73,6 +73,7 @@ export interface LocaleCopy {
     firmwareHint: string
     tagline: string
     website: string
+    guides: string
     previousNext: string
     backToSections: string
     moveRows: string
@@ -131,7 +132,7 @@ export const en = {
     nonFreeHint: 'Software without a free licence',
     firmwareHint: 'Firmware for Wi-Fi, graphics and more',
     tagline: 'Debian APT sources, generated in your browser',
-    website: 'Website',
+    guides: 'Install guides', website: 'Website',
     previousNext: 'Previous or next section',
     backToSections: 'Back to sections',
     moveRows: 'Move between rows',

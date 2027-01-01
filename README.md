@@ -42,7 +42,7 @@ Pick your release and your software. Get `.sources` files, signing keys and an i
 
 | API reference | On the phone |
 | --- | --- |
-| ![Swagger UI of the static API](docs/screenshots/api.png) | <img src="docs/screenshots/mobile.png" alt="System page on a phone" width="260"> |
+| ![Swagger UI of the static API](docs/screenshots/api.png) | <img src="docs/screenshots/mobile.png" alt="Software list on a phone" width="260"> |
 
 ## 🚀 Three steps
 

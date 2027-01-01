@@ -43,7 +43,7 @@ export const pl = {
     nonFreeHint: 'Oprogramowanie bez wolnej licencji',
     firmwareHint: 'Firmware dla Wi-Fi, grafiki i innych',
     tagline: 'Źródła APT Debiana generowane w przeglądarce',
-    website: 'Strona internetowa',
+    guides: 'Instrukcje instalacji', website: 'Strona internetowa',
     previousNext: 'Poprzednia lub następna sekcja',
     backToSections: 'Wróć do sekcji',
     moveRows: 'Przechodzenie między wierszami',
