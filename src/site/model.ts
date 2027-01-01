@@ -11,4 +11,7 @@ export interface SitePage extends SeoMetadata {
   path: string
   body: string
   scripts?: readonly string[]
+  stylesheet?: string
+  /** Markdown version of the same content. */
+  markdown?: string
 }

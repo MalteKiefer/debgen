@@ -40,8 +40,11 @@ export const buildSeoMetadata = ({
 
 export const buildWebsiteJsonLd = (locale: SupportedLocale, copy: SiteCopy) => ({
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
+  '@type': ['WebSite', 'WebApplication'],
   name: 'DebGen',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Debian',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   description: copy.seo.workbenchDescription,
   inLanguage: locale,
   url: canonicalUrl(sitePath(locale)),

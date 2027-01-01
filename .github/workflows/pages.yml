@@ -63,6 +63,8 @@ jobs:
           test -s dist/api/v1/releases.json
           test -s dist/api/index.html
           test -s dist/api/openapi.json
+          test -s dist/llms.txt
+          test -s dist/software/index.html
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

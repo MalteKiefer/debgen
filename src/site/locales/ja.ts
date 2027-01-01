@@ -50,5 +50,5 @@ export const ja = {
     toggle: 'ソフトウェアのオン/オフ',
     closeOverlay: '検索やダイアログを閉じる',
   },
-  seo: { workbenchTitle: 'DebGen - Debian sources.list ジェネレーター', workbenchDescription: 'Debian と 100 以上のベンダーリポジトリ向けに、安全な APT ソースリストと署名付きリポジトリ構成を生成し、適用前に確認できます。', repositoryDescription: 'リポジトリの出所、署名鍵、パッケージ、Debian 互換性を確認します。', sourceDescription: 'パッケージソース、署名鍵、対応する Debian システムを確認します。', categoryDescription: 'カテゴリー別に検証済みの Debian パッケージソースを調べます。' },
+  seo: { workbenchTitle: 'DebGen - Debian sources.list ジェネレーター', workbenchDescription: 'Debian と 300 以上のベンダーリポジトリ向けに、安全な APT ソースリストと署名付きリポジトリ構成を生成し、適用前に確認できます。', repositoryDescription: 'リポジトリの出所、署名鍵、パッケージ、Debian 互換性を確認します。', sourceDescription: 'パッケージソース、署名鍵、対応する Debian システムを確認します。', categoryDescription: 'カテゴリー別に検証済みの Debian パッケージソースを調べます。' },
 } satisfies LocaleCopy

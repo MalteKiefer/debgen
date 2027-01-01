@@ -50,5 +50,5 @@ export const zhCN = {
     toggle: '开启或关闭软件',
     closeOverlay: '关闭搜索或对话框',
   },
-  seo: { workbenchTitle: 'DebGen - Debian 软件源列表生成器', workbenchDescription: '为 Debian 和 100 多个供应商软件仓库生成安全的 APT 软件源列表与签名仓库配置，应用前可先审查。', repositoryDescription: '审查软件仓库的来源、签名密钥、软件包及 Debian 兼容性。', sourceDescription: '检查软件包源、其签名密钥和受支持的 Debian 系统。', categoryDescription: '按类别浏览已验证的 Debian 软件包源。' },
+  seo: { workbenchTitle: 'DebGen - Debian 软件源列表生成器', workbenchDescription: '为 Debian 和 300 多个供应商软件仓库生成安全的 APT 软件源列表与签名仓库配置，应用前可先审查。', repositoryDescription: '审查软件仓库的来源、签名密钥、软件包及 Debian 兼容性。', sourceDescription: '检查软件包源、其签名密钥和受支持的 Debian 系统。', categoryDescription: '按类别浏览已验证的 Debian 软件包源。' },
 } satisfies LocaleCopy
