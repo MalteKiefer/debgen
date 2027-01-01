@@ -8,21 +8,10 @@ import type { RepositoryLocation, RepositorySource } from '../src/features/vendo
 // Sources that carry a version in their URL, suite or component.
 // `find` is that version as written there; `ignore` lists newer channels we reject.
 export const VERSIONED: Readonly<Record<string, { find: string, ignore?: readonly string[] }>> = {
-  'kubernetes-v1-36': { find: '1.36' },
-  'mongodb-community-8-0': { find: '8.0' },
-  'mariadb-community-11-8': { find: '11.8' },
-  'zabbix-7-4': { find: '7.4' },
   'elastic-9': { find: '9' },
-  'teleport-18': { find: '18' },
-  'wazuh': { find: '4' },
-  'mysql-8-4': { find: '8.4' },
   'opensearch-3': { find: '3' },
   'opensearch-dashboards-3': { find: '3' },
   'odoo': { find: '19.0' },
-  'haproxy-debian-3-2': { find: '3.2' },
-  'powerdns-auth': { find: '50' },
-  'powerdns-recursor': { find: '53' },
-  'dnsdist': { find: '20' },
   'emqx-enterprise': { find: '6' },
   'rudder': { find: '9.2' },
   'openproject': { find: '18' },
@@ -35,14 +24,72 @@ export const VERSIONED: Readonly<Record<string, { find: string, ignore?: readonl
   'isc-kea-3-2': { find: '3-2' },
   'cri-o': { find: '1.35' },
   'netxms': { find: '7' },
-  'beegfs-8': { find: '8.3' },
   'graylog-server': { find: '7.2' },
   'centreon-monitoring-agent': { find: '25.10' },
   'defguard-client': { find: '2.0' },
   'linbit-drbd-proxmox': { find: '9' },
-  'llvm': { find: '21' },
-  'moosefs': { find: '4' },
+  'moosefs': { find: '4', ignore: ['5'] },
   'fish-shell': { find: '4' },
+  'beegfs-8-5': { find: '8.5' },
+  'bird-3': { find: '3' },
+  'centreon-monitoring-agent-26-10': { find: '26.10' },
+  'dnsdist-2-1': { find: '21' },
+  'kubernetes-v1-38': { find: '1.38' },
+  'llvm-23': { find: '23' },
+  'mariadb-community-13-1': { find: '13.1' },
+  'mongodb-community-9-0': { find: '9.0' },
+  'mysql-9-7': { find: '9.7' },
+  'powerdns-auth-5-1': { find: '51' },
+  'powerdns-recursor-5-4': { find: '54' },
+  'teleport-19': { find: '19' },
+  'zabbix-8-0': { find: '8.0' },
+  'haproxy-debian-3-5': { find: '3.5' },
+  'openvox-agent-9': { find: '9' },
+  'wazuh-5': { find: '5' },
+}
+
+// Older channels we still offer. Only the newest of a product is probed.
+export const OLDER: readonly string[] = [
+  'beegfs-8', 'beegfs-8-4', 'centreon-monitoring-agent-24-10', 'clickhouse-lts', 'confluent-platform-7-9', 'confluent-platform-8-2', 'confluent-platform-8-3', 'cri-o-1-36', 'cri-o-1-37', 'dnsdist', 'dovecot-ce-2-3', 'elastic-8', 'emqx-enterprise-5', 'graylog-server-7-1', 'haproxy-debian-2-6', 'haproxy-debian-2-8', 'haproxy-debian-3-0', 'haproxy-debian-3-2', 'haproxy-debian-3-4', 'incus-6-0', 'incus-7-0', 'isc-kea-3-0', 'kubernetes-v1-35', 'kubernetes-v1-36', 'kubernetes-v1-37', 'llvm', 'llvm-22', 'mariadb-community-10-11', 'mariadb-community-11-4', 'mariadb-community-11-8', 'mariadb-community-12-3', 'mongodb-community-7-0', 'mongodb-community-8-0', 'mongodb-community-8-3', 'mysql-8-4', 'mysql-innovation', 'odoo-18-0', 'opensearch-2', 'opensearch-dashboards-2', 'opensips-3-6', 'powerdns-auth', 'powerdns-recursor', 'rudder-9-1', 'scylladb-2025-1', 'scylladb-2026-1', 'scylladb-2026-3', 'symas-openldap-2-5', 'symas-openldap-2-7', 'teleport-18', 'wazuh', 'zabbix-6-0', 'zabbix-7-0', 'zabbix-7-4',
+]
+
+// Vendor end-of-life dates. A source past its date is reported for removal.
+export const EOL: Readonly<Record<string, string>> = {
+  'centreon-monitoring-agent': '2027-04-30',
+  'centreon-monitoring-agent-24-10': '2027-10-31',
+  'centreon-monitoring-agent-26-10': '2029-10-31',
+  'ceph-squid': '2026-12-02',
+  'clickhouse-lts': '2027-08-27',
+  'confluent-platform-7-9': '2027-02-19',
+  'confluent-platform-8-2': '2027-03-04',
+  'confluent-platform-8-3': '2027-06-17',
+  'dnsdist': '2027-07-02',
+  'elastic-8': '2027-07-15',
+  'graylog-server': '2027-10-13',
+  'graylog-server-7-1': '2027-05-04',
+  'haproxy-debian-2-6': '2027-04-01',
+  'haproxy-debian-2-8': '2028-04-01',
+  'haproxy-debian-3-0': '2029-04-01',
+  'haproxy-debian-3-4': '2031-04-01',
+  'haproxy-debian-3-5': '2028-01-01',
+  'kubernetes-v1-35': '2027-02-28',
+  'kubernetes-v1-37': '2027-10-28',
+  'kubernetes-v1-38': '2028-02-28',
+  'mariadb-community-10-11': '2028-02-16',
+  'mariadb-community-11-4': '2029-05-29',
+  'mariadb-community-12-3': '2029-06-12',
+  'mariadb-community-13-1': '2027-03-31',
+  'mongodb-community-7-0': '2027-08-31',
+  'mongodb-community-8-3': '2029-10-31',
+  'mongodb-community-9-0': '2031-10-31',
+  'mysql-9-7': '2034-04-30',
+  'proxmox-ceph-squid': '2026-12-02',
+  'proxmox-ceph-squid-test': '2026-12-02',
+  'rudder-9-1': '2027-04-22',
+  'teleport-19': '2028-11-30',
+  'zabbix-6-0': '2027-02-28',
+  'zabbix-7-0': '2029-06-30',
+  'zabbix-8-0': '2031-11-30',
 }
 
 // Digits that are not a product version.
@@ -72,6 +119,8 @@ export const replaceVersion = (location: RepositoryLocation, from: string, to: s
   const swap = (value: string): string => value.replace(pattern, to)
   return { ...location, uri: swap(location.uri), suite: swap(location.suite), components: location.components.map(swap) }
 }
+
+const channel = ({ uri, suite, components }: RepositoryLocation): string => [uri, suite, ...components].join(' ')
 
 // `undefined`: the server says the file is not there. `null`: it did not answer properly.
 const fetchRelease = async (url: string): Promise<string | undefined | null> => {
@@ -117,6 +166,9 @@ export const checkRepositories = async (sources: readonly RepositorySource[] = R
   const broken: string[] = []
   const unreachable: string[] = []
   const newer: string[] = []
+  const today = new Date().toISOString().slice(0, 10)
+  const ended = sources.filter(source => (EOL[source.id] ?? today) < today).map(source => `${source.id}: end of life since ${EOL[source.id]}`)
+  const offered = new Set(sources.flatMap(source => source.locations.map(channel)))
 
   await pool(sources, async (source) => {
     // Subscription repositories answer 401 to everyone else, so they cannot be checked.
@@ -134,6 +186,7 @@ export const checkRepositories = async (sources: readonly RepositorySource[] = R
     for (const version of candidates(watch.find)) {
       if (watch.ignore?.includes(version)) continue
       const next = replaceVersion(location, watch.find, version)
+      if (offered.has(channel(next))) continue
       const release = await fetchRelease(releaseUrl(next))
       if (release !== null && hasChannel(release, next)) found.push(version)
     }
@@ -141,14 +194,15 @@ export const checkRepositories = async (sources: readonly RepositorySource[] = R
   })
 
   const unique = (lines: string[]) => [...new Set(lines)].sort()
-  return { broken: unique(broken), unreachable: unique(unreachable), newer: unique(newer) }
+  return { broken: unique(broken), unreachable: unique(unreachable), newer: unique(newer), ended: unique(ended) }
 }
 
 const section = (title: string, lines: readonly string[]): string[] => (
   lines.length ? [`## ${title}`, '', ...lines.map(line => `- ${line}`), ''] : []
 )
 
-export const formatReport = ({ broken, unreachable, newer }: Awaited<ReturnType<typeof checkRepositories>>): string => [
+export const formatReport = ({ broken, unreachable, newer, ended }: Awaited<ReturnType<typeof checkRepositories>>): string => [
+  ...section('End of life, remove from the catalog', ended),
   ...section('Newer version channels', newer),
   ...section('Release file missing, or no packages for our component', broken),
   ...section('Server did not answer', unreachable),

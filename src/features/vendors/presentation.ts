@@ -30,6 +30,7 @@ const knownWarningKeys = new Set<WarningKey>([
   'proxmox-server-install',
   'test-repository',
   'ceph-one-release',
+  'one-version',
   'proxmox-subscription',
   'apt-repo-repackaged',
   'wazuh-manager-enrollment',
