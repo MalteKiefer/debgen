@@ -32,7 +32,7 @@ const knownWarningKeys = new Set<WarningKey>([
   'ceph-one-release',
   'one-version',
   'proxmox-subscription',
-  'apt-repo-repackaged',
+  'apt-repo-repackaged', 'apt-repo-debian-first',
   'wazuh-manager-enrollment',
   'yarn-classic-only',
 ])

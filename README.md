@@ -14,7 +14,7 @@ Pick your release and your software. Get `.sources` files, signing keys and an i
 [![CI](https://github.com/MalteKiefer/debgen/actions/workflows/ci.yml/badge.svg)](https://github.com/MalteKiefer/debgen/actions/workflows/ci.yml)
 [![GitHub Pages](https://github.com/MalteKiefer/debgen/actions/workflows/pages.yml/badge.svg)](https://github.com/MalteKiefer/debgen/actions/workflows/pages.yml)
 [![Repository check](https://github.com/MalteKiefer/debgen/actions/workflows/repo-check.yml/badge.svg)](https://github.com/MalteKiefer/debgen/actions/workflows/repo-check.yml)
-![Products](https://img.shields.io/badge/products-400%2B-1c71d8)
+![Products](https://img.shields.io/badge/products-500%2B-1c71d8)
 ![Repositories](https://img.shields.io/badge/repositories-300%2B-1c71d8)
 ![Debian](https://img.shields.io/badge/debian-trixie%20%7C%20bookworm%20%7C%20bullseye%20%7C%20forky%20%7C%20sid-a81d33?logo=debian&logoColor=white)
 ![Languages](https://img.shields.io/badge/languages-10-2ec27e)
@@ -25,7 +25,7 @@ Pick your release and your software. Get `.sources` files, signing keys and an i
 
 ## ✨ Why DebGen
 
-- 📦 **Over 400 products from over 300 repositories**: browsers, databases, Kubernetes, Proxmox, monitoring, developer tools and more
+- 📦 **Over 500 products from over 300 repositories**: browsers, databases, Kubernetes, Proxmox, monitoring, developer tools and more
 - 🔐 **One keyring per source**, referenced by `Signed-By`, checked against the published fingerprint where one exists. No `apt-key`
 - 🧾 **Nothing hidden**: every file and command is shown before you run it
 - 🔀 **Supported versions side by side**: Zabbix 6.0 to 8.0, Kubernetes 1.35 to 1.38, MariaDB 10.11 to 13.1
