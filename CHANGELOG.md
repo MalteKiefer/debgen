@@ -4,6 +4,7 @@
 
 ### Added
 
+- A link to the maintainer's blog in the footer of the program and category pages.
 - Ladybird from its own APT repository, for Trixie and newer. The packages are built for Ubuntu 24.04, and the program says so.
 - Clash Mi, CrossDesk, Deskflow, Helix, Karing and Tolaria from the maintainer's apt-repo.
 - 141 more programs from the maintainer's apt-repo, with websites and 68 logos. For the 17 that Debian also ships, the source now comes with the apt-repo's pin, so Debian's version is kept.

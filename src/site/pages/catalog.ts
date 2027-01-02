@@ -69,7 +69,7 @@ const page = (
 <main>
 ${body}
 </main>
-<footer><p><a href="/">Open the generator</a> · <a href="/software/">All software</a> · <a href="/api/">API</a> · <a href="https://github.com/MalteKiefer/debgen">Source</a></p><p>DebGen is not affiliated with the Debian project or the listed vendors.</p></footer>`,
+<footer><p><a href="/">Open the generator</a> · <a href="/software/">All software</a> · <a href="/api/">API</a> · <a href="https://github.com/MalteKiefer/debgen">Source</a> · <a href="https://pinlo.me/">Blog</a></p><p>DebGen is not affiliated with the Debian project or the listed vendors.</p></footer>`,
   }
 }
 
