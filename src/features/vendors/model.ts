@@ -72,7 +72,7 @@ export interface RepositorySource {
   readonly id: string
   readonly name: string
   readonly documentationUrl: string
-  readonly verifiedAt: '2026-08-29' | '2026-12-31'
+  readonly verifiedAt: '2026-08-29' | '2026-12-31' | '2027-01-02'
   readonly locations: readonly RepositoryLocation[]
   readonly keys: readonly RepositoryKey[]
   readonly auxiliaryTrustFiles: readonly AuxiliaryTrustFile[]

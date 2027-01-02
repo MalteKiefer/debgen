@@ -18,6 +18,7 @@ const knownWarningKeys = new Set<WarningKey>([
   'gitlab-server-prerequisites',
   'jenkins-java-prerequisite',
   'kubernetes-node-configuration',
+  'ladybird-ubuntu-build',
   'mariadb-no-setup-script',
   'mysql-interactive-configuration',
   'nvidia-container-toolkit-prerequisites',
