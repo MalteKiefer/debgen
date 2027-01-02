@@ -585,11 +585,12 @@ const expectedProducts = [
   { id: 'zabbix-server-7-0', sourceId: 'zabbix-7-0', name: 'Zabbix 7.0 server and proxy', category: 'observability-logging', icon: 'mdi-code-tags', packages: ['zabbix-server-pgsql', 'zabbix-proxy-sqlite3'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['one-version'] },
   { id: 'zabbix-8-0', sourceId: 'zabbix-8-0', name: 'Zabbix 8.0', category: 'observability-logging', icon: 'mdi-server-security', packages: ['zabbix-agent2'], supportedReleases: ['trixie', 'bookworm', 'bullseye'], supportedArchitectures: ['amd64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['one-version'] },
   { id: 'zabbix-server-8-0', sourceId: 'zabbix-8-0', name: 'Zabbix 8.0 server and proxy', category: 'observability-logging', icon: 'mdi-code-tags', packages: ['zabbix-server-pgsql', 'zabbix-proxy-sqlite3'], supportedReleases: ['trixie', 'bookworm'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'explicit', provenance: 'manufacturer', securityCritical: true, warningKeys: ['one-version'] },
+  { id: 'ladybird', sourceId: 'ladybird', name: 'Ladybird', category: 'web-browsers', icon: 'mdi-web', packages: ['ladybird'], supportedReleases: ['trixie', 'forky', 'sid'], supportedArchitectures: ['amd64', 'arm64'], supportLevel: 'generic-debian', provenance: 'upstream', securityCritical: true, warningKeys: ['ladybird-ubuntu-build'] },
 ] as const satisfies readonly VendorProduct[]
 
 describe('433-product vendor catalog', () => {
   it('matches the exact authoritative metadata table in approved order', () => {
-    expect(VENDOR_PRODUCTS).toHaveLength(580)
+    expect(VENDOR_PRODUCTS).toHaveLength(581)
     expect(VENDOR_PRODUCTS).toEqual(expectedProducts)
   })
 
@@ -636,7 +637,7 @@ describe('433-product vendor catalog', () => {
       category,
       VENDOR_PRODUCTS.filter((product) => product.category === category).length,
     ]))).toEqual({
-      'web-browsers': 12,
+      'web-browsers': 13,
       'messaging-email': 29,
       'vpn-secure-networking': 43,
       'containers-kubernetes': 23,

@@ -229,6 +229,7 @@ export const APP_ICONS: Readonly<Record<string, 'svg' | 'png'>> = {
   'kubernetes-tools-v1-37': 'svg',
   'kubernetes-tools-v1-38': 'svg',
   'kubescape': 'png',
+  'ladybird': 'png',
   'lan-mouse': 'png',
   'lantern': 'png',
   'lapce': 'png',
