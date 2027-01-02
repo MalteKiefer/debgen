@@ -68,6 +68,7 @@ export const APP_ICONS: Readonly<Record<string, 'svg' | 'png'>> = {
   'cloudflared': 'png',
   'cloudstack': 'png',
   'code-server': 'png',
+  'coffer': 'svg',
   'collabora-code': 'png',
   'confluent-platform-7-9': 'png',
   'confluent-platform-8-2': 'png',
