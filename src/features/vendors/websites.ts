@@ -210,6 +210,7 @@ export const WEBSITES: Readonly<Record<string, string>> = {
   'helix': 'https://github.com/helix-editor/helix',
   'karing': 'https://github.com/KaringX/karing',
   'tolaria': 'https://github.com/refactoringhq/tolaria',
+  'coffer': 'https://github.com/MalteKiefer/coffer',
 }
 
 export const websiteOf = ({ id, sourceId }: Pick<VendorProduct, 'id' | 'sourceId'>): string => (

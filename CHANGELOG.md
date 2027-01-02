@@ -4,6 +4,7 @@
 
 ### Added
 
+- Coffer, the maintainer's encrypted restic backup app, for Trixie and newer.
 - A link to the maintainer's blog in the footer of the program and category pages.
 - Ladybird from its own APT repository, for Trixie and newer. The packages are built for Ubuntu 24.04, and the program says so.
 - Clash Mi, CrossDesk, Deskflow, Helix, Karing and Tolaria from the maintainer's apt-repo.
