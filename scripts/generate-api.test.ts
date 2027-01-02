@@ -494,5 +494,5 @@ Signed-By: /usr/share/keyrings/mullvad-keyring.asc
         .map((vendor) => ({ id: vendor.id, compatibility: vendor.compatibility })),
     }).toMatchSnapshot()
     expect(await readFileTree(secondOutputRoot)).toEqual(await readFileTree(firstOutputRoot))
-  }, 30_000)
+  }, 120_000) // writes the whole API twice, so it grows with the catalog
 })
